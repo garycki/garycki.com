@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><!-- preview: remove at launch --><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Gauss-type mean built from the geometric mean and Lambert’s W · Paweł Garycki</title>
+<meta name="description" content="The symmetric hyperelliptic mean SHM(a,b) is the common limit of a_{n+1} = sqrt(a_n b_n), b_{n+1} = exp(W(sqrt(a_n b_n ln a_n ln b_n))). It converges quadratically, lies strictly below the geometric mean, and SHM(2,3) = 2.43436707766... (OEIS A402539).">
+<link rel="canonical" href="https://garycki.com/mathematics/results/gauss-type-mean-with-lambert-w.html">
+<meta name="author" content="Paweł Garycki"><meta name="citation_doi" content="10.5281/zenodo.24187695">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "A Gauss-type mean built from the geometric mean and Lambert’s W", "description": "The symmetric hyperelliptic mean SHM(a,b) is the common limit of a_{n+1} = sqrt(a_n b_n), b_{n+1} = exp(W(sqrt(a_n b_n ln a_n ln b_n))). It converges quadratically, lies strictly below the geometric mean, and SHM(2,3) = 2.43436707766... (OEIS A402539).", "url": "https://garycki.com/mathematics/results/gauss-type-mean-with-lambert-w.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Paweł Garycki", "identifier": "https://orcid.org/0009-0006-1172-6669"}, "isBasedOn": "https://doi.org/10.5281/zenodo.24187695"}</script>
+<style>
+:root{--paper:#f6f7f9;--ink:#17202b;--muted:#56606c;--rule:#d9dee5;--math:#2f5d8a;--card:#fff;--display:"Archivo",system-ui,sans-serif;--body:"Literata",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--body);padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--math);outline-offset:3px}
+header{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:500 15px var(--display)}
+header .name{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}header a{text-decoration:none;color:var(--muted)}
+h1,h2{font-family:var(--display);line-height:1.2;text-wrap:balance}h1{font-size:clamp(26px,5vw,36px);margin:34px 0 8px}h2{font-size:20px;margin:32px 0 8px}
+.kick{font:500 12px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:30px}
+.lede{font-size:18px;color:var(--muted)}
+.thm{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--math);border-radius:6px;padding:14px 18px;margin:14px 0}
+.thm p{margin:.5em 0}.thm .lab{font:600 14px var(--display);color:var(--math)}
+.eq{font:17px var(--mono);margin:10px 0;overflow-x:auto;white-space:nowrap}
+dl.facts{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;font-size:15.5px;border-top:1px solid var(--rule);padding-top:12px}
+dl.facts dt{font:500 13px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:3px}dl.facts dd{margin:0;overflow-wrap:anywhere;min-width:0}
+.calc{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.calc label{font-size:16px;margin-right:14px;display:inline-block;margin-bottom:8px}.calc input{width:6.5em;font:500 16px var(--mono);padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+.out{font:15px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}.out b{color:var(--math)}
+pre.cite{font:13px/1.5 var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;overflow-x:auto}
+.plot svg{width:100%;height:auto;display:block}.plot text{font:12px var(--mono);fill:var(--muted)}input[type=range]{width:100%;accent-color:var(--math)}.verdict{font:600 16px var(--display);margin:8px 0 2px}
+.small{font-size:14.5px;color:var(--muted)}footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+i.v{font-style:italic;font-family:var(--body)}
+</style></head><body><div class="wrap">
+<header><a class="name" href="../../index.html#mathematics">Paweł Garycki</a><a href="../../index.html#results">All results</a><a href="../../index.html#library">Library</a></header>
+<main><p class="kick">Result · means and iteration</p>
+<h1>A Gauss-type mean built from the geometric mean and Lambert’s W</h1>
+<p class="lede">Gauss ran the arithmetic mean against the geometric mean and found an elliptic integral. Run the geometric mean against the next mean on the same ladder and a new mean appears, computed as fast as Gauss’s.</p>
+<h2>Definition</h2>
+<p>For <i class="v">a</i>, <i class="v">b</i> ≥ 1 iterate</p>
+<p class="eq">a′ = √(ab),   b′ = e<sup>W(K)</sup>,   K = √(ab · ln a · ln b),</p>
+<p>where W is Lambert’s function. The second leg, M₃(<i class="v">a</i>, <i class="v">b</i>) = e<sup>W(K)</sup>, is the number <i class="v">m</i> with <i class="v">m</i><sup><i class="v">m</i></sup> = Cpow(<i class="v">a</i>, <i class="v">b</i>). Both legs converge to one limit, SHM(<i class="v">a</i>, <i class="v">b</i>).</p>
+<h2>Statements</h2>
+<div class="thm"><p class="lab">Proved</p>
+<p>(i) SHM is a continuous symmetric mean, increasing in each argument, and off the diagonal</p>
+<p class="eq">AM &gt; AGM &gt; GM &gt; SHM &gt; M₃.</p>
+<p>(ii) Convergence is quadratic, as for Gauss’s mean.</p>
+<p>(iii) With α = ln <i class="v">a</i>, β = ln <i class="v">b</i>, one step multiplies K² by exactly AM(α, β)/GM(α, β) ≥ 1. So K increases strictly off the diagonal and converges to <i class="v">L</i> ln <i class="v">L</i>, <i class="v">L</i> = SHM(<i class="v">a</i>, <i class="v">b</i>).</p>
+<p>(iv) SHM is not a quasi-arithmetic mean.</p></div>
+<div class="thm"><p class="lab">Open</p><p>Is SHM(<i class="v">a</i>, <i class="v">b</i>) a period of a curve of genus two, as AGM is a period of an elliptic curve? This conjecture gives the mean its name.</p></div>
+<dl class="facts">
+<dt>Status</dt><dd>(i)–(iv) proved; the genus-two reading is a conjecture.</dd>
+<dt>Proof</dt><dd><a href="https://doi.org/10.5281/zenodo.24187695">S03</a> and <a href="https://doi.org/10.5281/zenodo.24392995">M12a</a>, chapter on the Symmetric Hyperelliptic Mean; the recursion in <a href="https://doi.org/10.5281/zenodo.24458539">M40a</a>.</dd>
+<dt>Rests on</dt><dd>Gauss’s compound of two means (Gauss 1818; Lehmer 1971; Borwein and Borwein 1987).</dd>
+<dt>Constant</dt><dd>SHM(2, 3) = 2.4343670776631805127592350185899850116656…, <a href="https://oeis.org/A402539">OEIS A402539</a> (in review).</dd>
+</dl>
+<h2>Compute it</h2>
+<div class="calc"><label><i class="v">a</i> <input id="a" type="number" min="1" step="0.1" value="2"></label><label><i class="v">b</i> <input id="b" type="number" min="1" step="0.1" value="3"></label>
+<div class="out" id="out"></div></div>
+<p class="small">Double precision, in your browser. The matching digits of the two legs double at each step.</p>
+<h2>How to cite</h2>
+<pre class="cite">@misc{S03,
+  author = {Garycki, Pawe{\l}},
+  title  = {Synthesis III: The HyperCore. Build and Symmetrise, the Rungs and the Floors Between Them, and the Symmetric Core},
+  year   = {2026},
+  note   = {S03, version 2.2},
+  doi    = {10.5281/zenodo.24187695}
+}</pre>
+</main>
+<footer>Paweł Garycki · independent researcher · <a href="https://orcid.org/0009-0006-1172-6669">ORCID 0009-0006-1172-6669</a></footer>
+</div><script>// Operational Manifold: numerics (double precision)
+const OM=(()=>{
+const {exp,log,sqrt,abs}=Math;
+function W(x){ // principal Lambert W, x>=-1/e
+  if(x===0)return 0; let w=x<1?x*(1-x):log(x)-log(log(x)+1e-300); if(x<=1&&x>0)w=0.5*x; if(x>3)w=log(x)-log(log(x));
+  for(let i=0;i<60;i++){const e=exp(w),f=w*e-x,wp=e*(w+1),d=f/(wp-(w+2)*f/(2*w+2));w-=d;if(abs(d)<=1e-16*(1+abs(w)))break;}
+  return w;}
+const AM=(a,b)=>(a+b)/2, GM=(a,b)=>sqrt(a*b);
+const K3=(a,b)=>sqrt(a*b*log(a)*log(b));
+const M3=(a,b)=>exp(W(K3(a,b)));
+function protocol(M,N,a,b,trace){let t=[[a,b]];for(let i=0;i<80;i++){const a2=M(a,b),b2=N(a,b);a=a2;b=b2;t.push([a,b]);if(abs(a-b)<=1e-15*abs(a))break;}return trace?t:(a+b)/2;}
+const AGM=(a,b)=>protocol(AM,GM,a,b), SHM=(a,b)=>protocol(GM,M3,a,b);
+const Cpow=(a,b)=>exp(sqrt(a*b*log(a)*log(b)));
+const Apow=(a,b)=>exp(log(a)*log(b));
+const AGMOp=(a,b)=>AGM(a+b,a*b), SHO=(a,b)=>SHM(a*b,Cpow(a,b));
+const LSE=(x,y)=>{const m=Math.max(x,y);return m+log(exp(x-m)+exp(y-m));};
+const room3=(x,y)=>(x>Math.E&&y>Math.E)?exp(exp(exp(log(log(log(x)))+log(log(log(y)))))):NaN;
+function invInc(f,y,lo,hi){for(let i=0;i<200;i++){const m=(lo+hi)/2;(f(m)<y)?lo=m:hi=m;}return (lo+hi)/2;}
+const M32=(a,b)=>invInc(x=>AGM(2*x,x*x),AGMOp(a,b),Math.min(a,b),Math.max(a,b));
+const M52=(a,b)=>invInc(x=>SHM(x*x,Math.pow(x,x)),SHO(a,b),Math.min(a,b),Math.max(a,b));
+return {W,AM,GM,K3,M3,protocol,AGM,SHM,Cpow,Apow,AGMOp,SHO,LSE,room3,M32,M52};})();
+
+
+(function(){const g=id=>document.getElementById(id),O=g('out');
+function run(){const a=+g('a').value,b=+g('b').value;if(!(a>=1&&b>=1&&a<1e6&&b<1e6)){O.textContent='Use numbers from 1 upward.';return;}
+ const t=OM.protocol(OM.GM,OM.M3,a,b,true),L=OM.SHM(a,b),fin=L.toPrecision(16);
+ const hl=s=>{let k=0;while(k<s.length&&s[k]===fin[k])k++;return '<b>'+s.slice(0,k)+'</b>'+s.slice(k)};
+ O.innerHTML=t.slice(0,7).map((p,i)=>i+'  '+hl(p[0].toPrecision(16))+'  '+hl(p[1].toPrecision(16))).join('\n')+'\n\nSHM = <b>'+fin+'</b>\nAM '+OM.AM(a,b).toPrecision(11)+' > AGM '+OM.AGM(a,b).toPrecision(11)+' > GM '+OM.GM(a,b).toPrecision(11)+' > SHM > M₃ '+OM.M3(a,b).toPrecision(11);}
+['a','b'].forEach(i=>g(i).addEventListener('input',run));run();})();</script></body></html>

@@ -1,0 +1,40 @@
+<section id="v-manifold" data-view="manifold" hidden>
+  <p class="crumb"><a href="#mathematics">Mathematics</a> / Interactive</p>
+  <h1>The Operational Manifold</h1>
+  <p class="lede">Above multiplication the ladder of operations forks. The Symmetric Core reads addition through iterated logarithms; the HyperCore iterates the rung below and symmetrises. Choose two numbers and climb both ladders.</p>
+
+  <div class="ctl" role="group" aria-label="Operands">
+    <label class="fld"><span><i>a</i></span><input id="om-a" type="number" step="0.01" min="1.01" value="2"></label>
+    <label class="fld"><span><i>b</i></span><input id="om-b" type="number" step="0.01" min="1.01" value="3"></label>
+    <label class="fld"><span><i>c</i></span><input id="om-c" type="number" step="0.01" min="1.01" value="5"></label>
+    <div class="presets"><span class="tag">Try</span>
+      <button type="button" class="chip" data-p="2,2,2">2, 2</button>
+      <button type="button" class="chip" data-p="2,3,5">2, 3</button>
+      <button type="button" class="chip" data-p="2,5,3">2, 5</button>
+      <button type="button" class="chip" data-p="2,9,4">2, 9</button>
+      <button type="button" class="chip" data-p="3,4,5">3, 4</button>
+    </div>
+  </div>
+  <p class="note" id="om-warn" hidden></p>
+
+  <h2>Two ladders</h2>
+  <p class="sub">Rows are heights. Room <i>k</i> of the Symmetric Core stands at rank <i>k</i>+1 of the HyperCore. The Cores share addition and multiplication and fork at rank three.</p>
+  <div class="ladder" id="om-ladder"></div>
+
+  <h2>What the fork costs</h2>
+  <p class="sub">Each Core keeps commutativity. The shelf's room two keeps associativity and loses the diagonal; the HyperCore's rank three keeps the diagonal, <i>x</i> ∘ <i>x</i> = <i>x</i><sup><i>x</i></sup>, and loses associativity. Ordinary power keeps neither symmetry.</p>
+  <div class="laws" id="om-laws"></div>
+
+  <h2>Means between the rungs</h2>
+  <p class="sub">Every rung stores a mean: <i>M</i> with <i>M</i> ∘ <i>M</i> = <i>a</i> ∘ <i>b</i>. Running two neighbouring means against each other, as Gauss did with the arithmetic and geometric means, lands between them, at a half rank.</p>
+  <div class="split2">
+    <div class="panel"><div id="om-means"></div></div>
+    <div class="panel"><span class="tag">The rank-5/2 protocol, step by step</span><p class="mini">a′ = √(ab), b′ = e<sup>W(K₃)</sup>, K₃ = √(ab ln a ln b). The digits lock quadratically.</p><div class="trace" id="om-trace"></div></div>
+  </div>
+
+  <h2>Diagonals</h2>
+  <p class="sub">The diagonal <i>x</i> ∘ <i>x</i> of every HyperCore rung, half ranks included, passes through (2, 4): 2 + 2 = 2 × 2 = 2² = 4. The shelf's room two leaves it.</p>
+  <div class="panel plotwrap"><svg id="om-plot" viewBox="0 0 640 380" role="img" aria-label="Diagonals x∘x of the HyperCore rungs and of room two, for x from 1 to 3.2"></svg><div class="legend" id="om-legend"></div></div>
+
+  <p class="srcs">Definitions and reference values: <a href="https://doi.org/10.5281/zenodo.24187695">Synthesis III (S03)</a>, <a href="https://doi.org/10.5281/zenodo.23943862">Synthesis IV (S04)</a>, <a href="https://doi.org/10.5281/zenodo.23340913">M13b</a>, <a href="https://doi.org/10.5281/zenodo.23880834">M21g</a>, <a href="https://doi.org/10.5281/zenodo.24458539">M40a</a>. The values here are computed in your browser in double precision; SHM(2, 3) is <a href="https://oeis.org/A402539">OEIS A402539</a>.</p>
+</section>
