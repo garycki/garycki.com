@@ -10,3 +10,9 @@ Everything here is public. The private research archive is the Hyperoperations r
 - Preview phase: pages carry `<meta name="robots" content="noindex">`; remove it at launch, together with adding the
   `CNAME` file (garycki.com), sitemap.xml and robots.txt.
 - DNS: Cloudflare (plan in Hyperoperations `docs/DNS_PLAN.md`). Never touch MX or email TXT records.
+
+## Ownership of sections
+- Games (`<section id="v-games">` in index.html, the `games/` folder, and the Games card text on the home view): maintained
+  by the SpaceGames session. Other sessions do not edit them.
+- Mathematics, Library, Results, Learn, works.json: maintained by the Hyperoperations session.
+- Literatura: maintained by the literature session.
