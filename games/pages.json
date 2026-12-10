@@ -128,6 +128,20 @@
     "Hardware modelled from code in Blender and shared across the projects"
    ],
    "cred": "Paweł Garycki: game design, architecture, data. Built with Claude (Anthropic) under the designer’s direction."
+  },
+  "outthere": {
+   "title": "OUT THERE",
+   "tag": "Digital edition · with Massimo Borghi",
+   "card": "outthere.jpg",
+   "pdf": "outthere-presentation.pdf",
+   "pitch": "The strategic Solar System exploration board game by Massimo Borghi and Paweł Garycki. Lead a space agency: build ships from components, fly the real routes, land on named places and find what lies beneath the soil. The computer version plays every card and rule in the browser and shows the odds before each decision.",
+   "facts": [
+    "1–4 players, with solo play; six agencies; the Megaprojects expansion",
+    "22 bodies, 141 site cards, 214 exploration cards, 50 caves, about 1,500 card faces in all",
+    "Computer version: every rule automated, 203 rules checks and 1,233 card-effect steps validated; same seed, same game",
+    "Looking for a publisher"
+   ],
+   "cred": "Game design: Massimo Borghi and Paweł Garycki."
   }
  }
 }
