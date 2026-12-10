@@ -6,13 +6,14 @@ Reads games/pages.json. Needs pdftoppm (poppler) and Pillow with WebP.
 Slides go to games/<slug>/NN.webp (1600 px wide). A slug's pictures are rebuilt only when its PDF is newer.
 At the domain switch, change "base" in pages.json to https://garycki.com/ and run it again (social previews use it).
 """
-import html, json, os, subprocess, sys, tempfile, glob
+import html, json, os, subprocess, sys, tempfile, glob, hashlib, re
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 G = os.path.join(ROOT, 'games')
 CFG = json.load(open(os.path.join(G, 'pages.json'), encoding='utf-8'))
 E = lambda s: html.escape(s, quote=True)
+V = lambda f: hashlib.sha1(open(os.path.join(G, f.split('?')[0]), 'rb').read()).hexdigest()[:8]   # fingerprint: a changed file gets a new address
 
 def slides(slug, pdf, width=1600):
     out = os.path.join(G, slug); os.makedirs(out, exist_ok=True)
@@ -84,16 +85,25 @@ var b=document.querySelector('.share button');b.addEventListener('click',functio
 def build(slug, g):
     names = slides(slug, g['pdf'])
     n = len(names)
-    figs = '\n'.join(f'<figure id="p{i}"><img src="{slug}/{nm}" alt="Page {i} of {n}" loading="{"eager" if i < 3 else "lazy"}" width="1600" height="900"><figcaption><a href="#p{i}">{i}</a> / {n}</figcaption></figure>'
+    v = V(g['pdf'])
+    figs = '\n'.join(f'<figure id="p{i}"><img src="{slug}/{nm}?v={v}" alt="Page {i} of {n}" loading="{"eager" if i < 3 else "lazy"}" width="1600" height="900"><figcaption><a href="#p{i}">{i}</a> / {n}</figcaption></figure>'
                      for i, nm in enumerate(names, 1))
     facts = ('<ul class="facts">' + ''.join(f'<li>{E(f)}</li>' for f in g.get('facts', [])) + '</ul>') if g.get('facts') else ''
     cred = f'<p class="cred">{E(g["cred"])}</p>' if g.get('cred') else ''
     size = os.path.getsize(os.path.join(G, g['pdf'])) / 1e6
-    page = PAGE.format(title=E(g['title']), desc=E(g['pitch'][:280]), base=CFG['base'], card=g['card'], slug=slug, tag=E(g['tag']),
-                       pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'], size=f'{size:.1f} MB', figs=figs)
+    page = PAGE.format(title=E(g['title']), desc=E(g['pitch'][:280]), base=CFG['base'], card=g['card'].split('?')[0] + '?v=' + V(g['card']), slug=slug, tag=E(g['tag']),
+                       pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'] + '?v=' + v, size=f'{size:.1f} MB', figs=figs)
     open(os.path.join(G, slug + '.html'), 'w', encoding='utf-8').write(page)
     print(f'{slug}: {n} pages, {sum(os.path.getsize(os.path.join(G, slug, x)) for x in names) / 1e6:.1f} MB of pictures')
+
+def stamp_index():
+    """Give every games/ picture and PDF in the Games section of index.html its fingerprint."""
+    p = os.path.join(ROOT, 'index.html'); s = open(p, encoding='utf-8').read()
+    a = s.index('<section id="v-games"'); b = s.index('</section>', a)
+    g = re.sub(r'games/([\w.-]+\.(?:jpg|pdf))(\?v=\w+)?', lambda m: f'games/{m[1]}?v={V(m[1])}', s[a:b])
+    open(p, 'w', encoding='utf-8').write(s[:a] + g + s[b:])
 
 if __name__ == '__main__':
     want = sys.argv[1:] or list(CFG['pages'])
     for s in want: build(s, CFG['pages'][s])
+    stamp_index()

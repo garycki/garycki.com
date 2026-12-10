@@ -4,7 +4,7 @@
   "spacewalkers": {
    "title": "Spacewalkers!",
    "tag": "Board game and computer version · own design",
-   "card": "spacewalkers.jpg?v=2",
+   "card": "spacewalkers.jpg",
    "pdf": "spacewalkers-presentation.pdf",
    "pitch": "Run a space agency from the launch pad to the nearby stars. Fly by dice, pack every launch, and send named Astronauts out of the hatch, then cross the Local Interstellar Cloud to set foot on exoplanets. The computer version plays the full solo game against the Automa, with the board game’s rules kept 1:1.",
    "facts": [
@@ -104,7 +104,7 @@
   "heliopause": {
    "title": "Heliopause",
    "tag": "Flagship · own design",
-   "card": "heliopause.jpg?v=2",
+   "card": "heliopause.jpg",
    "pdf": "heliopause-presentation.pdf",
    "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks, then go: land, walk, dive and climb on the real worlds, drawn from survey data. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic.",
    "facts": [
@@ -132,7 +132,7 @@
   "outthere": {
    "title": "OUT THERE",
    "tag": "Digital edition · with Massimo Borghi",
-   "card": "outthere.jpg?v=2",
+   "card": "outthere.jpg",
    "pdf": "outthere-presentation.pdf",
    "pitch": "The strategic Solar System exploration board game by Massimo Borghi and Paweł Garycki. Lead a space agency: build ships from components, fly the real routes, land on named places and find what lies beneath the soil. The computer version plays every card and rule in the browser and shows the odds before each decision.",
    "facts": [
