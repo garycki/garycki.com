@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Build one page per presentation: games/<slug>.html with every slide as a picture, plus the PDF to download.
+
+Usage (from the repository root):  python3 games/tools/build_pages.py [slug ...]
+Reads games/pages.json. Needs pdftoppm (poppler) and Pillow with WebP.
+Slides go to games/<slug>/NN.webp (1600 px wide). A slug's pictures are rebuilt only when its PDF is newer.
+At the domain switch, change "base" in pages.json to https://garycki.com/ and run it again (social previews use it).
+"""
+import html, json, os, subprocess, sys, tempfile, glob
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+G = os.path.join(ROOT, 'games')
+CFG = json.load(open(os.path.join(G, 'pages.json'), encoding='utf-8'))
+E = lambda s: html.escape(s, quote=True)
+
+def slides(slug, pdf, width=1600):
+    out = os.path.join(G, slug); os.makedirs(out, exist_ok=True)
+    src = os.path.join(G, pdf); have = sorted(glob.glob(os.path.join(out, '*.webp')))
+    if have and os.path.getmtime(have[0]) >= os.path.getmtime(src):
+        return [os.path.basename(p) for p in have]
+    for p in have: os.remove(p)
+    with tempfile.TemporaryDirectory() as t:
+        subprocess.run(['pdftoppm', '-png', '-scale-to-x', str(width), '-scale-to-y', '-1', src, os.path.join(t, 's')], check=True)
+        names = []
+        for i, p in enumerate(sorted(glob.glob(os.path.join(t, 's-*.png'))), 1):
+            n = f'{i:02d}.webp'; Image.open(p).convert('RGB').save(os.path.join(out, n), quality=80, method=6); names.append(n)
+    return names
+
+PAGE = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><!-- preview: remove at launch -->
+<title>{title} · Paweł Garycki</title>
+<meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{base}games/{card}">
+<meta property="og:url" content="{base}games/{slug}.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="wrap">
+<header class="bar"><a class="name" href="../index.html">Paweł Garycki</a><nav><a href="../index.html#games">← Games</a></nav></header>
+<main>
+<section class="hero">
+  <img class="card" src="{card}" alt="">
+  <div class="intro">
+    <span class="tag">{tag}</span>
+    <h1>{title}</h1>
+    <p class="pitch">{pitch}</p>
+    {facts}
+    {cred}
+    <p class="actions"><a class="btn" href="{pdf}" download>Download the presentation (PDF, {size})</a></p>
+    <div class="share" aria-label="Share this page"><span>Share</span>
+      <a data-s="x" rel="noopener" target="_blank">X</a><a data-s="bsky" rel="noopener" target="_blank">Bluesky</a><a data-s="fb" rel="noopener" target="_blank">Facebook</a><a data-s="li" rel="noopener" target="_blank">LinkedIn</a><a data-s="rd" rel="noopener" target="_blank">Reddit</a><button type="button" data-s="copy">Copy link</button>
+    </div>
+  </div>
+</section>
+<section class="deck" aria-label="The presentation, page by page">
+{figs}
+</section>
+<p class="foot"><a href="{pdf}" download>Download the presentation (PDF, {size})</a> · <a href="../index.html#games">All games</a></p>
+</main>
+</div>
+<script>
+(function(){{var u=encodeURIComponent(location.href.split('#')[0]),t=encodeURIComponent(document.title);
+var m={{x:'https://x.com/intent/post?url='+u+'&text='+t,bsky:'https://bsky.app/intent/compose?text='+t+'%20'+u,
+fb:'https://www.facebook.com/sharer/sharer.php?u='+u,li:'https://www.linkedin.com/sharing/share-offsite/?url='+u,rd:'https://www.reddit.com/submit?url='+u+'&title='+t}};
+document.querySelectorAll('.share a[data-s]').forEach(function(a){{a.href=m[a.dataset.s]}});
+var b=document.querySelector('.share button');b.addEventListener('click',function(){{var l=location.href.split('#')[0];
+(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){{b.textContent='Link copied'}},function(){{prompt('Copy this link',l)}})}})}})();
+</script>
+</body>
+</html>
+'''
+
+def build(slug, g):
+    names = slides(slug, g['pdf'])
+    n = len(names)
+    figs = '\n'.join(f'<figure id="p{i}"><img src="{slug}/{nm}" alt="Page {i} of {n}" loading="{"eager" if i < 3 else "lazy"}" width="1600" height="900"><figcaption><a href="#p{i}">{i}</a> / {n}</figcaption></figure>'
+                     for i, nm in enumerate(names, 1))
+    facts = ('<ul class="facts">' + ''.join(f'<li>{E(f)}</li>' for f in g.get('facts', [])) + '</ul>') if g.get('facts') else ''
+    cred = f'<p class="cred">{E(g["cred"])}</p>' if g.get('cred') else ''
+    size = os.path.getsize(os.path.join(G, g['pdf'])) / 1e6
+    page = PAGE.format(title=E(g['title']), desc=E(g['pitch'][:280]), base=CFG['base'], card=g['card'], slug=slug, tag=E(g['tag']),
+                       pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'], size=f'{size:.1f} MB', figs=figs)
+    open(os.path.join(G, slug + '.html'), 'w', encoding='utf-8').write(page)
+    print(f'{slug}: {n} pages, {sum(os.path.getsize(os.path.join(G, slug, x)) for x in names) / 1e6:.1f} MB of pictures')
+
+if __name__ == '__main__':
+    want = sys.argv[1:] or list(CFG['pages'])
+    for s in want: build(s, CFG['pages'][s])

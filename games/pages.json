@@ -1,0 +1,105 @@
+{
+ "base": "https://garycki.github.io/garycki.com/",
+ "pages": {
+  "spacewalkers": {
+   "title": "Spacewalkers!",
+   "tag": "Board game and computer version · own design",
+   "card": "spacewalkers.jpg",
+   "pdf": "spacewalkers-presentation.pdf",
+   "pitch": "Run a space agency from the launch pad to the nearby stars. Fly by dice, pack every launch, and send named Astronauts out of the hatch, then cross the Local Interstellar Cloud to set foot on exoplanets. The computer version plays the full solo game against the Automa, with the board game’s rules kept 1:1.",
+   "facts": [
+    "1–4 players; solo against the Automa",
+    "2–4 hours (a solo game)",
+    "Board game: rules complete, 54 playtests, print-and-play; looking for a publisher",
+    "Computer version: the solo game is playable; multiplayer and final art to come"
+   ],
+   "cred": "Design: Paweł Garycki. Faces in the presentation are AI-generated."
+  },
+  "galactic": {
+   "title": "Galactic",
+   "tag": "Board game and computer version · own design",
+   "card": "galactic.jpg",
+   "pdf": "galactic-presentation.pdf",
+   "pitch": "Grow from one star system to Andromeda: explore, settle and transcend across six Levels of the Universe. Begin as Sol, Exodus, Cyrus or Gaia; as Time moves on, the map grows Level by Level and your expedition becomes a Species, a Philosophy and at last a Transcendence. Pick your own style, from a two-hour basic game to the full campaign.",
+   "facts": [
+    "2–4 players (3 recommended), age 14+",
+    "Basic game 2 h; late start 2–3 h; full campaign 4–5 h",
+    "512 cards, 35 Area tiles, 24 spaceship pawns",
+    "Board game: physical prototype, 10 playtests; looking for a publisher and preparing a Kickstarter",
+    "Computer version: plays in the browser, all six Levels, bots for 2–4 seats, a guided first game"
+   ],
+   "cred": "Design: Paweł Garycki · playtesting: Mateusz Garycki."
+  },
+  "galaxy-suite": {
+   "title": "The Galaxy suite",
+   "tag": "Tool · science visualisation",
+   "card": "galaxy-suite.jpg",
+   "pdf": "galaxy-suite.pdf",
+   "pitch": "The Milky Way and beyond, rendered from real data for Galactic and its sister games. Every picture is computed from measured data: spiral arms, globular clusters, nebulae, supernova remnants, pulsars, black holes traced through curved spacetime, and the galaxies of the Local Group. Every render can be reproduced from its script, view and seed.",
+   "facts": [
+    "197 Galactic card pictures so far, and the maps to come",
+    "Deterministic programs from published measurements; each script cites its sources",
+    "No third-party image used as texture, tracing or training input",
+    "Open to collaboration and licensing for visualisation in games and other art"
+   ],
+   "cred": "Art direction: Paweł Garycki."
+  },
+  "tribes-of-kardapunk": {
+   "title": "Tribes of Kardapunk (working title)",
+   "tag": "Board game and computer edition · own design",
+   "card": "tribes.jpg",
+   "pdf": "tribes-of-kardapunk-presentation.pdf",
+   "pitch": "Lead one of ten real-world tribes across a living map of biomes that freeze, dry out and erupt, from foraging bands to Nations that reach for space colonies. Wherever parties meet, you bargain, marry, spy, pay tribute or fight, and the promises you break are remembered. The Tribal game stands on its own; flip your placard for the Industrial game with Structures, Nations and space.",
+   "facts": [
+    "1–5 players, solo against the Automa or in Survival mode",
+    "About 1.5–2 hours with four experienced players",
+    "Rulebook complete with solo modes; full prototype; computer edition in play-testing"
+   ],
+   "cred": "Design: Paweł Garycki · Phil Eklund honorary co-designer."
+  },
+  "epic-math": {
+   "title": "Epic Math",
+   "tag": "Card game and computer version · own design",
+   "card": "epic-math.jpg",
+   "pdf": "epic-math-presentation.pdf",
+   "pitch": "A strategy card game in four Eras: build a School, connect theories, make the discovery your rivals needed first.",
+   "facts": [],
+   "cred": "Design: Paweł Garycki."
+  },
+  "pioneers": {
+   "title": "Leaving Earth · Pioneers",
+   "tag": "Digital edition · with Massimo Borghi",
+   "card": "pioneers.jpg",
+   "pdf": "pioneers-presentation.pdf",
+   "pitch": "A digital edition of Leaving Earth together with Pioneers, the fan expansion co-designed by Massimo Borghi and Paweł Garycki. The computer handles every lookup, draw and calculation and shows the real odds before each risky step, so players spend their time on decisions: which rockets to build, which risks to take, and where in the Solar System to go next.",
+   "facts": [
+    "In development: the full Pioneers ruleset with its solo opponent plays in private playtest builds",
+    "Art of the Pioneers expansion by Massimo Borghi"
+   ],
+   "cred": "Permission pending from Joseph Fatula."
+  },
+  "pandora": {
+   "title": "Voyage of the BSM Pandora",
+   "tag": "Digital edition · fan port",
+   "card": "pandora.jpg",
+   "pdf": "pandora-presentation.pdf",
+   "pitch": "John Butterfield’s game of exploring alien worlds, carried rule for rule from its long-standing Excel edition into a modern web game. Fly the Pandora hex by hex, choose your landing from the Shuttle’s cockpit, and walk every hex of the planet in eye views drawn live from the game’s own map, with new graphics made for it.",
+   "facts": [
+    "Playable from the first Tour Month to the return to Earth; in testing",
+    "To be free, without advertising, for owners of the board game"
+   ],
+   "cred": "Permission pending from John Butterfield."
+  },
+  "rss-imager": {
+   "title": "The RSS Imager",
+   "tag": "Tool · the Real Solar System, rendered",
+   "card": "rss-imager.jpg",
+   "pdf": "the-real-solar-system-rendered.pdf",
+   "pitch": "The Real Solar System, rendered: the Sun, planets, moons, asteroids and comets drawn from public survey data and physics, from orbit down to eye height and below the ice. None of the pictures is a photograph.",
+   "facts": [
+    "Draws the worlds of Heliopause, Spacewalkers!, OUT THERE and Pioneers"
+   ],
+   "cred": "Paweł Garycki."
+  }
+ }
+}
