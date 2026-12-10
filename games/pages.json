@@ -100,6 +100,34 @@
     "Draws the worlds of Heliopause, Spacewalkers!, OUT THERE and Pioneers"
    ],
    "cred": "Paweł Garycki."
+  },
+  "heliopause": {
+   "title": "Heliopause",
+   "tag": "Flagship · own design",
+   "card": "heliopause.jpg",
+   "pdf": "heliopause-presentation.pdf",
+   "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks, then go: land, walk, dive and climb on the real worlds, drawn from survey data. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic.",
+   "facts": [
+    "Single player, in the browser; agency, missions, expeditions, people and a six-chapter story playable now",
+    "54 worlds and 83 landing places, rendered by our own programs from public NASA and USGS data",
+    "Bots measure the balance: a crewed Moon landing comes home 97% of the time",
+    "Ten close-up layers built as experiments, to be joined to the game"
+   ],
+   "cred": "Game design: Paweł Garycki. Grown from OUT THERE by Massimo Borghi and Paweł Garycki."
+  },
+  "heliopause-how-it-is-made": {
+   "title": "How Heliopause is being made",
+   "tag": "Portfolio · game design, architecture, data",
+   "card": "heliopause-making.jpg",
+   "pdf": "heliopause-how-it-is-made.pdf",
+   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that measure the balance, and a picture pipeline from public planetary data to a footstep on 54 worlds. Six game projects share one repository, its tools and its pictures.",
+   "facts": [
+    "Deterministic engine: a seed and an action log rebuild any game; reports replay exactly",
+    "Ten automated test suites; bots play whole 25-year careers",
+    "RSS imager: landclass databases from NASA, USGS and NOAA public-domain maps, fractal detail below the data, one renderer from orbit to boots",
+    "Hardware modelled from code in Blender and shared across the projects"
+   ],
+   "cred": "Paweł Garycki: game design, architecture, data. Built with Claude (Anthropic) under the designer’s direction."
   }
  }
 }
