@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><!-- preview: remove at launch -->
 <meta name="description" content="Paweł Garycki — board and computer game designer, independent mathematician and writer. Personal website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paweł Garycki">
+<meta property="og:description" content="Paweł Garycki — board and computer game designer, independent mathematician and writer. Personal website.">
 <title>Paweł Garycki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -437,7 +440,10 @@ function draw(){const t=q.value.trim().toLowerCase();
  document.getElementById('all').innerHTML=L.map(row).join('')||'<li><span></span><span class="t">No paper matches.</span></li>';}
 draw();
 const views=['home','mathematics','games','literatura','manifold','results','library'];
+const META={home:['Paweł Garycki','Paweł Garycki — board and computer game designer, independent mathematician and writer. Personal website.'],games:['Games · Paweł Garycki','Board and computer games by Paweł Garycki: co-designer of Arrival and Exodus with Phil Eklund; space games and digital editions in development.'],literatura:['Literatura · Paweł Garycki','Paweł Garycki — literatura: powieści i wiersze.'],mathematics:['Mathematics · Paweł Garycki','Paweł Garycki — the Theory of Operations: hyperoperations and what comes after power; papers with DOIs, results and calculators.']};
+META.results=META.library=META.manifold=META.mathematics;
 function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
+ const M=META[v]||META.home;document.title=M[0];document.querySelector('meta[name="description"]').setAttribute('content',M[1]);
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
  const nv=['manifold','results','library'].includes(v)?'mathematics':v;
  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='#'+nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
