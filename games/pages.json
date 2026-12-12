@@ -16,11 +16,11 @@
    "cred": "Design: Paweł Garycki. Faces in the presentation are AI-generated."
   },
   "galactic": {
-   "title": "Galactic",
+   "title": "Galactic Canvases",
    "tag": "Board game and computer version · own design",
    "card": "galactic.jpg",
    "pdf": "galactic-presentation.pdf",
-   "pitch": "Not planet hopping: Galactic plays the true scale of the Universe, from a cloud of nearby stars to the Andromeda galaxy, on six boards each about ten times larger, and every place on them is real. Begin as Sol, Exodus, Cyrus or Gaia; as the eras pass, your expedition becomes a Species, a Philosophy and at last a Transcendence, among humans, AIs and uplifted species of the deep future. Pick your own style, from a two-hour basic game to the full campaign.",
+   "pitch": "Not planet hopping: Galactic Canvases plays the true scale of the Universe, from a cloud of nearby stars to the Andromeda galaxy, on six boards of growing scale, and every place on them is real. Begin as Sol, Exodus, Cyrus or Gaia; as the eras pass, your expedition becomes a Species, a Philosophy and at last a Transcendence, among humans, AIs and uplifted species of the deep future. Pick your own style, from a two-hour basic game to the full campaign.",
    "facts": [
     "2–4 players (3 recommended), age 14+",
     "Basic game 2 h; late start 2–3 h; full campaign 4–5 h",
@@ -35,9 +35,9 @@
    "tag": "Tool · science visualisation",
    "card": "galaxy-suite.jpg",
    "pdf": "galaxy-suite.pdf",
-   "pitch": "The Milky Way and beyond, rendered from real data for Galactic and its sister games. Every picture is computed from measured data: spiral arms, globular clusters, nebulae, supernova remnants, pulsars, black holes traced through curved spacetime, and the galaxies of the Local Group. Every render can be reproduced from its script, view and seed.",
+   "pitch": "The Milky Way and beyond, rendered from real data for Galactic Canvases and its sister games. Every picture is computed from measured data: spiral arms, globular clusters, nebulae, supernova remnants, pulsars, black holes traced through curved spacetime, and the galaxies of the Local Group. Every render can be reproduced from its script, view and seed.",
    "facts": [
-    "197 Galactic card pictures so far, and the maps to come",
+    "197 Galactic Canvases card pictures so far, and the maps to come",
     "Deterministic programs from published measurements; each script cites its sources",
     "No third-party image used as texture, tracing or training input",
     "Open to collaboration and licensing for visualisation in games and other art"
@@ -106,7 +106,7 @@
    "tag": "Flagship · own design",
    "card": "heliopause.jpg",
    "pdf": "heliopause-presentation.pdf",
-   "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks, then go: land, walk, dive and climb on the real worlds, drawn from survey data. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic.",
+   "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks, then go: land, walk, dive and climb on the real worlds, drawn from survey data. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic Canvases.",
    "facts": [
     "Single player, in the browser; agency, missions, expeditions, people and a six-chapter story playable now",
     "54 worlds and 83 landing places, rendered by our own programs from public NASA and USGS data",
