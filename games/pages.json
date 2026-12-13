@@ -119,12 +119,12 @@
    "tag": "Flagship · own design",
    "card": "heliopause.jpg",
    "pdf": "heliopause-presentation.pdf",
-   "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks, then go: launch from real pads, land anywhere, drive, sail, fly on your own arms over Titan and dive to the floor of Europa’s ocean, on real worlds drawn from survey data, by day and by night and through their storms. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic Canvases.",
+   "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks, then go: launch from real pads, land anywhere, drive, sail, fly on your own arms over Titan, dive to the floor of Europa’s ocean and build a base where you land, on real worlds drawn from survey data, by day and by night and through their storms. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic Canvases.",
    "facts": [
     "Single player, in the browser; agency, missions, expeditions, people and a six-chapter story playable now",
     "54 worlds and 83 landing places, rendered by our own programs from public NASA and USGS data",
     "Bots measure the balance: a crewed Moon landing comes home 97% of the time",
-    "Nineteen close-up layers built, from the launch pad to the floor of Europa’s ocean; the nine newest share one ground, one light model and one set of cockpits, still to be joined to the strategy game"
+    "Twenty close-up layers built, from the launch pad to a base on Callisto and the floor of Europa’s ocean; the ten newest share one ground, one light model and one set of cockpits, still to be joined to the strategy game"
    ],
    "cred": "Game design: Paweł Garycki. Grown from OUT THERE by Massimo Borghi and Paweł Garycki."
   },
@@ -133,11 +133,11 @@
    "tag": "Portfolio · game design, architecture, data",
    "card": "heliopause-making.jpg",
    "pdf": "heliopause-how-it-is-made.pdf",
-   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that measure the balance and play every journey, launch and dive before it is offered, physics checked against known numbers, and a picture pipeline from public planetary data to a footstep on any pixel of 27 worlds. Seven project folders share one repository, its tools and its pictures.",
+   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that measure the balance and play every journey, launch, dive and base before it is offered, physics checked against known numbers, and a picture pipeline from public planetary data to a footstep on any pixel of 27 worlds. Seven project folders share one repository, its tools and its pictures.",
    "facts": [
     "Deterministic engine: a seed and an action log rebuild any game; reports replay exactly",
-    "Ten automated test suites; bots play whole 25-year careers, and go first on every journey, launch, flight and dive to tune it to its level",
-    "Nine new layers, each with its numbers: traverse, In the Wilds, vision in lux, eight cockpits, weather, the Earth, launch and ascent (checked: 9.3–9.4 km/s to a low orbit from a still Earth, max-Q 35–38 kPa), flight by hand on Titan (63 W against 100 W) and going under (the Challenger Deep at 112.7 MPa)",
+    "Ten automated test suites; bots play whole 25-year careers, and go first on every journey, launch, flight, dive and base to tune it to its level",
+    "Ten new layers, each with its numbers: traverse, In the Wilds, vision in lux, eight cockpits, weather, the Earth, launch and ascent (checked: 9.3–9.4 km/s to a low orbit from a still Earth, max-Q 35–38 kPa), flight by hand on Titan (63 W against 100 W), going under (the Challenger Deep at 112.7 MPa) and drill, ISRU and deployment (a buried 40 kWe reactor: 47 mSv a year at 100 m, against 50 in the 2010 fission surface power reference; MOXIE’s 12 g of oxygen an hour at 300 W)",
     "RSS imager: landclass databases from NASA, USGS and NOAA public-domain maps, fractal detail below the data, one renderer from orbit to boots",
     "Hardware modelled from code in Blender and shared across the projects"
    ],
