@@ -106,12 +106,12 @@
    "tag": "Flagship · own design",
    "card": "heliopause.jpg",
    "pdf": "heliopause-presentation.pdf",
-   "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks, then go: land, walk, dive and climb on the real worlds, drawn from survey data. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic Canvases.",
+   "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks, then go: land anywhere, drive, fly, sail and dive on the real worlds, drawn from survey data, by day and by night and through their storms. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic Canvases.",
    "facts": [
     "Single player, in the browser; agency, missions, expeditions, people and a six-chapter story playable now",
     "54 worlds and 83 landing places, rendered by our own programs from public NASA and USGS data",
     "Bots measure the balance: a crewed Moon landing comes home 97% of the time",
-    "Ten close-up layers built as experiments, to be joined to the game"
+    "Sixteen close-up layers built; the six newest (long journeys, any pixel down to the ground, light and night, cockpits, weather, the whole Earth) share one ground view and one set of cockpits, still to be joined to the strategy game"
    ],
    "cred": "Game design: Paweł Garycki. Grown from OUT THERE by Massimo Borghi and Paweł Garycki."
   },
@@ -120,10 +120,11 @@
    "tag": "Portfolio · game design, architecture, data",
    "card": "heliopause-making.jpg",
    "pdf": "heliopause-how-it-is-made.pdf",
-   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that measure the balance, and a picture pipeline from public planetary data to a footstep on 54 worlds. Six game projects share one repository, its tools and its pictures.",
+   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that measure the balance and play every journey before it is offered, and a picture pipeline from public planetary data to a footstep on any pixel of 27 worlds. Seven project folders share one repository, its tools and its pictures.",
    "facts": [
     "Deterministic engine: a seed and an action log rebuild any game; reports replay exactly",
-    "Ten automated test suites; bots play whole 25-year careers",
+    "Ten automated test suites; bots play whole 25-year careers, and go first on every traverse journey to tune it to its level",
+    "Six new layers, each with its numbers: traverse, In the Wilds, vision in lux, seven cockpits, weather, the Earth from Natural Earth and NASA data",
     "RSS imager: landclass databases from NASA, USGS and NOAA public-domain maps, fractal detail below the data, one renderer from orbit to boots",
     "Hardware modelled from code in Blender and shared across the projects"
    ],
