@@ -88,7 +88,20 @@
     "Playable from the first Tour Month to the return to Earth; in testing",
     "To be free, without advertising, for owners of the board game"
    ],
-   "cred": "Permission pending from John Butterfield."
+   "cred": "With the permission of John Butterfield.",
+   "links": {
+    "lead": "John Butterfield’s games from GMT Games:",
+    "items": [
+     {
+      "text": "Away Team: The Voyages of the Pandora",
+      "href": "https://www.gmtgames.com/p-1013-away-team-the-voyages-of-the-pandora.aspx"
+     },
+     {
+      "text": "SpaceCorp",
+      "href": "https://www.gmtgames.com/c-109-spacecorp.aspx"
+     }
+    ]
+   }
   },
   "rss-imager": {
    "title": "The RSS Imager",
