@@ -35,9 +35,9 @@
    "tag": "Tool · science visualisation",
    "card": "galaxy-suite.jpg",
    "pdf": "galaxy-suite.pdf",
-   "pitch": "The Milky Way and beyond, rendered from real data for Galactic Canvases and its sister games. Every picture is computed from measured data: spiral arms, globular clusters, nebulae, supernova remnants, pulsars, black holes traced through curved spacetime, and the galaxies of the Local Group. Every render can be reproduced from its script, view and seed.",
+   "pitch": "The Milky Way and beyond, rendered from real data for Galactic Canvases and its sister games. Every picture is computed from measured data: spiral arms, globular clusters, nebulae, supernova remnants, pulsars, black holes traced through curved spacetime, and the galaxies of the Local Group, up to the cosmic web of filaments and voids grown from the early universe. Every render can be reproduced from its script, view and seed.",
    "facts": [
-    "197 Galactic Canvases card pictures so far, and the maps to come",
+    "Every scale beyond the planets, from a star’s surface to the cosmic web: 18 programs; so far the 197 Galactic Canvases card pictures, and the maps to come",
     "Deterministic programs from published measurements; each script cites its sources",
     "No third-party image used as texture, tracing or training input",
     "Open to collaboration and licensing for visualisation in games and other art"
