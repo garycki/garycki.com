@@ -90,6 +90,8 @@ def build(slug, g):
                      for i, nm in enumerate(names, 1))
     facts = ('<ul class="facts">' + ''.join(f'<li>{E(f)}</li>' for f in g.get('facts', [])) + '</ul>') if g.get('facts') else ''
     cred = f'<p class="cred">{E(g["cred"])}</p>' if g.get('cred') else ''
+    if g.get('minor'):   # smaller credits under the main one
+        cred += ''.join(f'<p class="cred minor">{E(t)}</p>' for t in g['minor'])
     if g.get('links'):   # outside pages worth a visit: {"lead": text, "items": [{"text", "href"}]}
         L = g['links']; cred += '<p class="cred">' + E(L['lead']) + ' ' + ' · '.join(f'<a href="{E(i["href"])}" rel="noopener" target="_blank">{E(i["text"])}</a>' for i in L['items']) + '</p>'
     size = os.path.getsize(os.path.join(G, g['pdf'])) / 1e6
