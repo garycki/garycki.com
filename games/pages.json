@@ -83,16 +83,16 @@
    ]
   },
   "pioneers": {
-   "title": "Leaving Earth · Pioneers",
-   "tag": "Digital edition · with Massimo Borghi",
+   "title": "Pioneers",
+   "tag": "Computer game · with Massimo Borghi",
    "card": "pioneers.jpg",
    "pdf": "pioneers-presentation.pdf",
-   "pitch": "A digital edition of Leaving Earth together with Pioneers, the fan expansion co-designed by Massimo Borghi and Paweł Garycki. The computer handles every lookup, draw and calculation and shows the real odds before each risky step, so players spend their time on decisions: which rockets to build, which risks to take, and where in the Solar System to go next.",
+   "pitch": "A space-race game of exploration and settlement, co-designed by Massimo Borghi and Paweł Garycki. The computer handles every lookup, draw and calculation and shows the real odds before each risky step, so players spend their time on decisions: which rockets to build, which risks to take, and where in the Solar System to go next.",
    "facts": [
     "In development: the full Pioneers ruleset with its solo opponent plays in private playtest builds",
     "Art of the Pioneers expansion by Massimo Borghi"
    ],
-   "cred": "Leaving Earth was designed by Joseph Fatula. Its art and texts are being replaced with the edition’s own."
+   "cred": "Inspired by Leaving Earth, designed by Joseph Fatula."
   },
   "pandora": {
    "title": "Voyage of the BSM Pandora",
