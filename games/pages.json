@@ -92,7 +92,7 @@
     "In development: the full Pioneers ruleset with its solo opponent plays in private playtest builds",
     "Art of the Pioneers expansion by Massimo Borghi"
    ],
-   "cred": "Permission pending from Joseph Fatula."
+   "cred": "Leaving Earth was designed by Joseph Fatula. Its art and texts are being replaced with the edition’s own."
   },
   "pandora": {
    "title": "Voyage of the BSM Pandora",
@@ -147,7 +147,13 @@
     "Bots measure the balance: a crewed Moon landing comes home 97% of the time",
     "Twenty close-up layers built, from the launch pad to a base on Callisto and the floor of Europa’s ocean; the ten newest share one ground, one light model and one set of cockpits, still to be joined to the strategy game"
    ],
-   "cred": "Game design: Paweł Garycki. Grown from OUT THERE by Massimo Borghi and Paweł Garycki."
+   "cred": "Game design: Paweł Garycki. Grown from OUT THERE by Massimo Borghi and Paweł Garycki.",
+   "also": [
+    {
+     "text": "How Heliopause is being made →",
+     "href": "heliopause-how-it-is-made.html"
+    }
+   ]
   },
   "heliopause-how-it-is-made": {
    "title": "How Heliopause is being made",
@@ -162,7 +168,13 @@
     "RSS imager: landclass databases from NASA, USGS and NOAA public-domain maps, fractal detail below the data, one renderer from orbit to boots",
     "Hardware modelled from code in Blender and shared across the projects"
    ],
-   "cred": "Paweł Garycki: game design, architecture, data. Built with Claude (Anthropic) under the designer’s direction."
+   "cred": "Paweł Garycki: game design, architecture, data. Built with Claude (Anthropic) under the designer’s direction.",
+   "also": [
+    {
+     "text": "← Heliopause, the game",
+     "href": "heliopause.html"
+    }
+   ]
   },
   "outthere": {
    "title": "OUT THERE",

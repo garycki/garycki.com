@@ -29,3 +29,5 @@ h1{font:700 clamp(28px,4vw,40px)/1.1 var(--display);margin:6px 0 12px;text-wrap:
 .foot{margin-top:28px;font:500 15px var(--display);color:var(--muted)}
 @media (max-width:760px){.hero{grid-template-columns:1fr}}
 .cred.minor{font-size:.82em;opacity:.75;margin-top:.3em}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:7.5px 12.5px}
