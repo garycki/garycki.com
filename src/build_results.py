@@ -148,7 +148,7 @@ page('gauss-type-mean-with-lambert-w',
 <dt>Status</dt><dd>(i)–(iv) proved; the genus-two reading is a conjecture.</dd>
 <dt>Proof</dt><dd>{link('S03')} and {link('M12a')}, chapter on the Symmetric Hyperelliptic Mean; the recursion in {link('M40a')}.</dd>
 <dt>Rests on</dt><dd>Gauss’s compound of two means (Gauss 1818; Lehmer 1971; Borwein and Borwein 1987).</dd>
-<dt>Constant</dt><dd>SHM(2, 3) = 2.4343670776631805127592350185899850116656…, <a href="https://oeis.org/A402539">OEIS A402539</a> (in review).</dd>
+<dt>Constant</dt><dd>SHM(2, 3) = 2.4343670776631805127592350185899850116656…, <a href="https://oeis.org/A402539">OEIS A402539</a>.</dd>
 </dl>
 <h2>Compute it</h2>
 <div class="calc"><label>{V('a')} <input id="a" type="number" min="1" step="0.1" value="2"></label><label>{V('b')} <input id="b" type="number" min="1" step="0.1" value="3"></label>
