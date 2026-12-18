@@ -7,8 +7,9 @@ Everything here is public. The private research archive is the Hyperoperations r
 - KARDA: never copy or quote its text; poems by title only. Book texts are never displayed; images may be used.
 - Patentable ideas and cryptography are never published here.
 - Every work links to its Zenodo DOI. Keep `works.json` and the `WORKS` array in `index.html` identical.
-- Preview phase: pages carry `<meta name="robots" content="noindex">`; remove it at launch, together with adding the
-  `CNAME` file (garycki.com), sitemap.xml and robots.txt.
+- Launched 18 Dec 2026: pages are indexable (no `noindex`). `sitemap.xml` lists the home page, the mathematics pages and the
+  game pages; add a line when a new page is published. `robots.txt` keeps `/src/` out. The home page is the canonical URL for
+  the hash views.
 - DNS: Cloudflare (plan in Hyperoperations `docs/DNS_PLAN.md`). Never touch MX or email TXT records.
 
 ## Ownership of sections
