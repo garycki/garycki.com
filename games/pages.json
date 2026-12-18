@@ -66,6 +66,22 @@
    "facts": [],
    "cred": "Design: Paweł Garycki."
   },
+  "rougin": {
+   "title": "Rougin",
+   "tag": "Computer game after the novel · own design",
+   "card": "rougin.jpg",
+   "pdf": "rougin-presentation.pdf",
+   "pitch": "Four kings of a broken kingdom wake from one dream, each holding an Earring that kills by a thought, and each sets out to kill the others. Lead King Gerun and his company across the novel’s own map through three acts. Track food, fatigue and faith, choose who rides beside you, and feel the relics of power tighten their hold. Every journey ends differently. Magic works here, but it is never yours.",
+   "facts": [
+    "1 player",
+    "An evening per act; three acts, and a second campaign of the other kings",
+    "In development: all three acts and the first king’s campaign are playable"
+   ],
+   "cred": "Novel, world and game design: Paweł Garycki. After Rycerz Rouginu (The Knight of Rougin).",
+   "minor": [
+    "Card picture and illustrations: ai-generated, DALL·E."
+   ]
+  },
   "pioneers": {
    "title": "Leaving Earth · Pioneers",
    "tag": "Digital edition · with Massimo Borghi",
