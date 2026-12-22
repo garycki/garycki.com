@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mean Machine · Paweł Garycki</title>
+<meta name="description" content="Take two numbers and two kinds of average, and repeat. Both numbers close in on one limit: Gauss’s arithmetic–geometric mean, Archimedes’ π, a square root, a logarithm. Turn the knobs and watch the digits lock in, up to fifty of them.">
+<link rel="canonical" href="https://garycki.com/mathematics/tools/mean-machine.html">
+<meta property="og:title" content="Mean Machine"><meta property="og:type" content="website">
+<meta property="og:description" content="Two numbers, two kinds of average, repeated. Watch the digits lock in.">
+<meta property="og:url" content="https://garycki.com/mathematics/tools/mean-machine.html">
+<meta property="og:image" content="https://garycki.com/mathematics/tools/mean-machine.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Paweł Garycki">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mean Machine","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","url":"https://garycki.com/mathematics/tools/mean-machine.html","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Paweł Garycki","identifier":"https://orcid.org/0009-0006-1172-6669"}}</script>
+<style>
+:root{--paper:#f6f7f9;--ink:#17202b;--muted:#56606c;--rule:#d9dee5;--math:#2f5d8a;--card:#fff;--s1:#3a7fce;--s2:#cf6428;--display:"Archivo",system-ui,sans-serif;--body:"Literata",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;--s1:#5b9be0;--s2:#d9733a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;--s1:#5b9be0;--s2:#d9733a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto}.text{max-width:720px}a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--math);outline-offset:3px}
+header{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:500 15px var(--display)}
+header .name{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}header a{text-decoration:none;color:var(--muted)}
+h1,h2{font-family:var(--display);line-height:1.2;text-wrap:balance}h1{font-size:clamp(26px,5vw,36px);margin:22px 0 6px}h2{font-size:20px;margin:34px 0 8px}
+.lede{font-size:18px;color:var(--muted);margin:0 0 16px;max-width:720px}
+
+button,select,input[type=text]{font:500 15px var(--display);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--math)}button[aria-pressed=true]{background:var(--math);border-color:var(--math);color:var(--paper)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}.kinds button{font:500 17px var(--body);min-height:44px}.kinds sup{font-size:.72em;line-height:0}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.col{display:grid;gap:16px;min-width:0}#verdict{margin-top:2px!important}.how h3{margin-top:2px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;min-width:0}
+.pars{display:flex;flex-wrap:wrap;gap:10px 14px}.par{display:grid;justify-items:center;gap:6px}.pars label{font:500 15px var(--mono);display:flex;align-items:center;gap:6px}.pars input{width:6.6em;font:500 16px var(--mono);padding:8px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center;font:500 13px var(--display);color:var(--muted)}.ex button{font:500 15px var(--body);padding:4px 10px;min-height:36px}
+#verdict{font:700 20px/1.25 var(--display);margin:18px 0 4px}.roots{list-style:none;margin:6px 0;padding:0}.roots li{padding:8px 0;border-top:1px solid var(--rule)}.roots b{font:500 20px var(--mono);overflow-wrap:anywhere}.roots span{display:block;font-size:14.5px;color:var(--muted)}
+.why{margin:0 0 8px;font-size:15.5px;color:var(--muted)}h3{font:700 16px var(--display);margin:18px 0 6px}
+.how p{margin:6px 0;font-size:16px}.f{font-size:18px;overflow-x:auto;white-space:nowrap;padding:4px 0}
+pre{font:13.5px/1.55 var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;overflow-x:auto;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#plot{width:100%;height:auto;display:block;touch-action:pan-y}#plot text{font:12px var(--mono);fill:var(--muted)}.key{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 15px var(--body);margin:0 0 6px}.key .k{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+#hover{font:13.5px var(--mono);color:var(--muted);min-height:22px;margin:4px 0 0}.note{font-size:14.5px;color:var(--muted);margin:8px 0 0}
+.knob{display:block;width:64px;height:64px;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.knob.on{cursor:grabbing}.knob svg{display:block;width:100%;height:100%}.knob path{fill:none;stroke-linecap:round;stroke-width:4}.knob .kt{stroke:var(--rule)}.knob .kf{stroke:var(--math)}.knob .kp{stroke:var(--math)}.knob .kc{fill:var(--paper);stroke:var(--rule)}.knob:hover .kc,.knob.on .kc{stroke:var(--math)}.knob:focus-visible{outline:2px solid var(--math);outline-offset:2px}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.col{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}}
+.pan{display:grid;grid-template-columns:1fr 1fr;gap:10px}.p{border:2px solid var(--rule);border-radius:6px;padding:8px 8px 6px;min-width:0;position:relative}.p.best{border-color:var(--math)}.p h3{margin:0;font-size:15px;line-height:1.25}.p h3 small{display:block;font:500 12.5px var(--display);color:var(--muted)}
+.p svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}.p text{font-family:var(--mono);fill:var(--muted)}.p .v{font:500 13.5px var(--mono);margin:2px 0 0;overflow-wrap:anywhere}.badge{position:absolute;right:-2px;top:-2px;background:var(--math);color:var(--paper);font:700 11.5px var(--display);padding:2px 7px;border-radius:0 5px 0 6px}
+textarea{width:100%;font:500 14px/1.45 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:10px;min-height:150px;resize:vertical}textarea:focus-visible{outline:2px solid var(--math);outline-offset:2px}
+.say{list-style:none;margin:10px 0 0;padding:0}.say li{border-top:1px solid var(--rule);padding:8px 0;font-size:16px}.say b{font:600 14px var(--display);display:block;color:var(--muted)}.pars{margin-top:12px}.par output{font:500 14px var(--mono);display:inline-block;min-width:6ch}#pan svg *{pointer-events:none}[hidden]{display:none!important}
+table{border-collapse:collapse;font-size:15px;width:100%}td,th{text-align:left;border-top:1px solid var(--rule);padding:6px 8px 6px 0;vertical-align:top}th{font:500 13px var(--display);color:var(--muted)}td:first-child{white-space:nowrap}
+.slot{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;border-top:1px solid var(--rule);margin-top:10px;padding-top:8px}.slot>label,.slot>span{font:600 14px var(--display);color:var(--muted)}.slot select{width:100%;max-width:340px}.app .pars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;max-width:380px;margin-top:8px}.pars:empty{display:none!important}.app .par{display:grid;grid-template-columns:56px minmax(0,1fr);justify-items:stretch;align-items:center;gap:8px}.par .knob{width:56px;height:56px}.pars label{display:block;font:500 13px var(--display);color:var(--muted)}.pars input{width:100%;padding:5px 8px;min-height:36px}
+.digits{font:500 19px/1.5 var(--mono);overflow-wrap:anywhere;margin:4px 0}.steps{list-style:none;margin:8px 0 0;padding:0;font:13px/1.5 var(--mono)}.steps li{border-top:1px solid var(--rule);padding:6px 0;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:0 6px}.steps b{color:var(--math);font-weight:700}.steps span{overflow-wrap:anywhere}.steps i{font:500 13px var(--display);color:var(--muted);grid-column:2}.steps .no{color:var(--muted)}
+#turns{margin-top:12px}#order{margin-top:4px}#turns button{font:500 15px var(--display);min-height:40px}.p svg{cursor:default}
+</style></head><body><div class="wrap">
+<header><a class="name" href="../../index.html#mathematics">Paweł Garycki</a><a href="../../index.html#mathematics">Mathematics</a><a href="../../index.html#library">Library</a></header>
+<main>
+<h1>Mean Machine</h1>
+<p class="lede">Take two numbers. Replace them by two different averages of them. Repeat. The numbers close in on one limit, and that limit can be a surprise: π, a logarithm, or a number that Gauss wrote in his diary.</p>
+<div class="ex" id="ex" style="margin:0"></div>
+<div class="app"><div class="col"><div class="box o1">
+ <div class="pars nums" id="nums" style="margin-top:0"></div>
+ <div class="slot"><label for="t_m">The first number becomes the</label><select id="t_m"></select><div class="pars" id="pm"></div></div>
+ <div class="slot"><label for="t_n">The second number becomes the</label><select id="t_n"></select><div class="pars" id="pn"></div></div>
+ <div class="kinds" id="turns" role="group" aria-label="Order"><button data-t="0">Both at once</button><button data-t="1">In turns</button></div>
+ <p class="note" id="order"></p>
+</div><div class="box o3">
+ <p id="verdict" role="status"></p><p class="digits" id="digits"></p><p class="why" id="cert"></p>
+ <div class="how"><p id="what"></p><p id="fast"></p></div>
+ <div class="row"><button id="copy">Copy Python code</button><button id="link">Copy link</button></div>
+</div></div><div class="col"><div class="box o2"><div class="pan" id="pan"></div></div>
+<div class="box o4"><h3 style="margin-top:2px">Step by step</h3><p class="note" style="margin:0">Bold: the digits that both numbers already share.</p><ol class="steps" id="steps"></ol></div>
+</div></div>
+<div class="text">
+<h2>Why they meet</h2>
+<p>An average of two different numbers lies strictly between them. So with every step both numbers move inwards, and the gap can only shrink. For continuous averages like these it shrinks to nothing. The limit is itself an average of the two starting numbers, a new one made from two old ones.</p>
+<h2>Why some machines are so fast</h2>
+<p>Close to the limit, every balanced average is almost the ordinary average. Two balanced averages, applied at once, differ only by about the square of the gap. A gap of 0.001 becomes about a millionth, then a trillionth: the number of correct digits doubles with every step. If the averages agree even to second order, the digits quadruple. The logarithmic mean and the power mean with exponent 1/3 do that; turn the exponent a little and the magic is gone.</p>
+<p>If you take turns, or tilt an average with its weight, the gap shrinks by a fixed factor. Then each step adds the same number of digits. Archimedes’ polygons gain 0.6 of a digit each time.</p>
+<h2>The averages</h2>
+<ul><li><b>Power mean</b> with exponent p and weight w: (w x<sup>p</sup> + (1 − w) y<sup>p</sup>)<sup>1/p</sup>. For w = ½ the exponents 1, 0, −1 and 2 give the arithmetic, geometric, harmonic and quadratic mean.</li>
+<li><b>Logarithmic mean</b>: (x − y) / (ln x − ln y). <b>Identric mean</b>: e<sup>−1</sup> (x<sup>x</sup> / y<sup>y</sup>)<sup>1/(x−y)</sup>.</li>
+<li><b>x ln x mean</b>: the m with m ln m = √(x ln x · y ln y), for numbers above 1. It belongs to a commutative version of powers: m<sup>m</sup> = e<sup>√(xy ln x ln y)</sup> is the same for (x, y) and (y, x). It is studied in <a href="https://doi.org/10.5281/zenodo.24392995">M12a</a>.</li></ul>
+<h2>How exact is it?</h2>
+<ul><li>The page computes with about 130 decimal places in your browser. Nothing is sent anywhere.</li>
+<li>The limit always lies between the two numbers. Only digits on which both already agree after rounding are printed, up to fifty.</li>
+<li>The machine stops at fifty digits or after 300 steps. If it stops early, it says how many digits are certain.</li>
+<li>“No closed form that this page knows” means only that. There may be one.</li></ul>
+<h2>Sources</h2>
+<p>J. M. Borwein and P. B. Borwein, <i>Pi and the AGM</i>, Wiley, 1987. D. A. Cox, The arithmetic-geometric mean of Gauss, Enseign. Math. 30 (1984), 275–330. B. C. Carlson, Algorithms involving arithmetic and geometric means, Amer. Math. Monthly 78 (1971), 496–505. D. H. Lehmer, On the compounding of certain means, J. Math. Anal. Appl. 36 (1971), 183–200.</p>
+</div></main>
+<footer>Paweł Garycki · independent researcher · <a href="https://orcid.org/0009-0006-1172-6669">ORCID 0009-0006-1172-6669</a></footer>
+</div>
+<script>
+// A rotary knob. Drag up/right or down/left, arrow keys (Shift: ten steps), Home/End, double click: start value.
+// o: {label,min,max,step,log,wrap,skip,start,text(v),input(v),end()} ; returns {set(v)} (display only, no callback)
+function knob(el,o){
+ const NS='http://www.w3.org/2000/svg',A0=-135,A1=135,cl=v=>Math.min(o.max,Math.max(o.min,v)),mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+ const to=v=>o.log?Math.log(cl(v)/o.min)/Math.log(o.max/o.min):(cl(v)-o.min)/(o.max-o.min),from=u=>o.log?o.min*Math.pow(o.max/o.min,u):o.min+u*(o.max-o.min);
+ const dec=Math.max(0,-Math.floor(Math.log10(o.step)+1e-9)),rnd=v=>+(Math.round(v/o.step)*o.step).toFixed(dec),pt=(a,r)=>[32+r*Math.sin(a*Math.PI/180),32-r*Math.cos(a*Math.PI/180)].map(x=>x.toFixed(2)).join(' ');
+ const arc=(a,b,r)=>'M'+pt(a,r)+'A'+r+' '+r+' 0 '+(Math.abs(b-a)>180?1:0)+' '+(b>a?1:0)+' '+pt(b,r);
+ const s=mk('svg',{viewBox:'0 0 64 64','aria-hidden':'true'}),track=mk('path',{class:'kt',d:arc(A0,A1,28)}),fill=mk('path',{class:'kf'}),cap=mk('circle',{class:'kc',cx:32,cy:32,r:20}),ptr=mk('path',{class:'kp'});s.append(track,fill,cap,ptr);el.append(s);
+ el.classList.add('knob');el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-label',o.label);el.setAttribute('aria-valuemin',o.min);el.setAttribute('aria-valuemax',o.max);
+ let v=o.start,u=to(v);const zero=!o.log&&o.min<0&&o.max>0?to(0):0;
+ function show(){const a=A0+to(v)*(A1-A0),z=A0+zero*(A1-A0);ptr.setAttribute('d','M'+pt(a,9)+'L'+pt(a,18));fill.setAttribute('d',Math.abs(a-z)<.5?'':arc(Math.min(a,z),Math.max(a,z),28));el.setAttribute('aria-valuenow',cl(v));el.setAttribute('aria-valuetext',o.text?o.text(v):String(v));}
+ function put(n,dir){n=rnd(cl(n));if(o.skip!==undefined&&n===o.skip)n=rnd(cl(n+(dir<0?-1:1)*o.step));if(n===v)return;v=n;show();o.input(v);}
+ let drag=null;
+ el.addEventListener('pointerdown',e=>{if(e.button)return;el.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};u=to(v);el.classList.add('on');});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-drag.x)-(e.clientY-drag.y);drag={x:e.clientX,y:e.clientY};if(!d)return;u+=d/(e.shiftKey?2200:220);if(o.wrap)u-=Math.floor(u);else u=Math.min(1,Math.max(0,u));put(from(u),d);});
+ const up=()=>{if(!drag)return;drag=null;el.classList.remove('on');o.end&&o.end();};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ let kt;const later=()=>{clearTimeout(kt);kt=setTimeout(()=>o.end&&o.end(),350);};
+ el.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10}[e.key];if(d){const q=d*(e.shiftKey?10:1);let n=o.log?from(to(v)+q/200):cl(v)+q*o.step;if(o.log&&Math.abs(n-v)<o.step)n=v+Math.sign(q)*o.step;if(o.wrap&&n>o.max)n=o.min+(n-o.max);if(o.wrap&&n<o.min)n=o.max-(o.min-n);put(n,d);}else if(e.key==='Home')put(o.min,1);else if(e.key==='End')put(o.max,-1);else return;e.preventDefault();later();});
+ el.addEventListener('dblclick',()=>{put(o.start,1);o.end&&o.end();});
+ show();return{set(n){if(!isFinite(n))return;v=n;show();}};
+}
+
+// Mean Machine: numerics. Fixed-point BigInt numbers with 448 binary places (about 134 decimals).
+function means(){
+const P=448n,ONE=1n<<P,HALF=ONE>>1n,abs=x=>x<0n?-x:x,mul=(a,b)=>(a*b)>>P,div=(a,b)=>{if(b===0n)throw new Error('Division by zero.');return(a<<P)/b;};
+const bits=x=>{const s=x.toString(16);return(s.length-1)*4+(32-Math.clz32(parseInt(s[0],16)));};
+function isqrt(n){if(n<=0n)return 0n;const b=bits(n);let s=b>104?b-104:0;if(s&1)s++;let x=BigInt(Math.floor(Math.sqrt(Number(n>>BigInt(s)))))+1n<<BigInt(s/2);for(;;){const y=(x+n/x)>>1n;if(abs(y-x)<=1n)return y*y>n?y-1n:y;x=y;}}
+const sqrt=x=>{if(x<0n)throw new Error('Square root of a negative number.');return isqrt(x<<P);};
+const num=x=>{if(x===0n)return 0;const s=x<0n?-1:1,a=abs(x),b=bits(a),k=Math.max(0,b-60);return s*Number(a>>BigInt(k))*Math.pow(2,k-448);};
+const lnum=x=>{const b=bits(x),k=Math.max(0,b-60);return Math.log(Number(x>>BigInt(k)))+(k-448)*Math.LN2;};
+const big=v=>{const s=v<0;v=Math.abs(v);if(!v)return 0n;const e=Math.floor(Math.log2(v))-52,m=BigInt(Math.round(v/Math.pow(2,e))),k=BigInt(e)+P,r=k>=0n?m<<k:m>>-k;return s?-r:r;};
+const atanhInv=(n,sg)=>{let t=ONE/n,s=t,k=1n;const q=n*n;while(t){t/=q;k+=2n;s+=sg&&(k&2n)?-(t/k):t/k;}return s;};
+const LN2=2n*atanhInv(3n,false),PI=4n*(4n*atanhInv(5n,true)-atanhInv(239n,true));
+function exp(x){const k=(x+(LN2>>1n))/LN2-(x+(LN2>>1n)<0n?1n:0n);let r=(x-k*LN2)>>12n,t=ONE,s=ONE;for(let i=1n;t;i++){t=mul(t,r)/i;if(t===-1n)break;s+=t;}for(let i=0;i<12;i++)s=mul(s,s);return k>=0n?s<<k:s>>-k;}
+function ln(x){if(x<=0n)throw new Error('Logarithm of a number that is not positive.');let y=big(lnum(x));for(let i=0;i<2;i++){const e=exp(y);y+=2n*div(x-e,x+e);}return y;}
+/* ---- typed numbers: 2, 0.5, 1/3, 2*sqrt(3), e^2, pi ---- */
+function parse(text){
+ let s=String(text).trim().replace(/−|–/g,'-').replace(/×|·/g,'*').replace(/√/g,'sqrt').replace(/π/g,'pi').toLowerCase(),i=0;if(!s)throw new Error('Type a number.');if(s.length>60)throw new Error('Too long.');
+ if(/^-?\d*,\d+$/.test(s))s=s.replace(',','.');const bad=()=>{throw new Error('Not understood: “'+String(text).slice(0,24)+'”.');},sp=()=>{while(s[i]===' ')i++;},eat=c=>{sp();if(s.startsWith(c,i)){i+=c.length;return true;}return false;};
+ const lim=v=>{if(abs(v)>ONE<<200n)throw new Error('Too large.');return v;};
+ function expr(){let v=term();for(;;){if(eat('+'))v+=term();else if(eat('-'))v-=term();else return lim(v);}}
+ function term(){let v=unary();for(;;){if(eat('*'))v=lim(mul(v,unary()));else if(eat('/'))v=lim(div(v,unary()));else{sp();if(/[a-z(]/.test(s[i]||''))v=lim(mul(v,pow()));else return v;}}}
+ function unary(){if(eat('-'))return-unary();if(eat('+'))return unary();return pow();}
+ function pow(){const b=atom();if(!eat('^'))return b;const e=unary();if(b<=0n)throw new Error('Powers need a positive base.');if(abs(e)>100n*ONE)throw new Error('Exponent too large.');const l=mul(e,ln(b));if(abs(l)>138n*ONE)throw new Error('Too large.');return exp(l);}
+ function atom(){sp();const m=/^(\d+\.?\d*|\.\d+)(e[+-]?\d{1,2})?/.exec(s.slice(i));if(m){i+=m[0].length;const[a,b='']=m[1].split('.'),e=Number((m[2]||'e0').slice(1))-b.length,d=BigInt(a+b)*ONE;return lim(e>=0?d*10n**BigInt(e):d/10n**BigInt(-e));}
+  if(eat('sqrt'))return sqrt(arg());if(eat('exp')){const a=arg();if(abs(a)>138n*ONE)throw new Error('Too large.');return exp(a);}if(eat('ln')||eat('log'))return ln(arg());if(eat('pi'))return PI;if(eat('e'))return exp(ONE);if(eat('(')){const v=expr();if(!eat(')'))bad();return v;}return bad();}
+ function arg(){sp();if(eat('(')){const v=expr();if(!eat(')'))bad();return v;}return atom();}
+ const v=expr();sp();if(i<s.length)bad();return v;}
+// value to n significant digits, rounded, without exponent
+function show(x,n){if(x===0n)return'0';const neg=x<0n;x=abs(x);let e=Math.floor(lnum(x)/Math.LN10);const r=e=>{const k=n-1-e;return k>=0?(x*10n**BigInt(k)+HALF)>>P:((x>>P)+10n**BigInt(-k)/2n)/10n**BigInt(-k);};let d=r(e);if(d>=10n**BigInt(n)){e++;d=r(e);}else if(d<10n**BigInt(n-1)){e--;d=r(e);}
+ let s=d.toString();if(e<0)s='0.'+'0'.repeat(-e-1)+s;else if(e+1>=n)s+='0'.repeat(e+1-n);else s=s.slice(0,e+1)+'.'+s.slice(e+1);return(neg?'−':'')+s;}
+/* ---- the means: {t:'pow',p,w} = (w x^p + (1-w) y^p)^(1/p), 'log', 'ide', 'xlx' ---- */
+function apply(m,x,y,L){
+ if(x===y)return x;const lx=L(x),ly=L(y);
+ if(m.t==='pow'){const w=m.w;if(m.p===0n)return exp(mul(w,lx)+mul(ONE-w,ly));if(m.p===ONE)return mul(w,x)+mul(ONE-w,y);return exp(div(ln(mul(w,exp(mul(m.p,lx)))+mul(ONE-w,exp(mul(m.p,ly)))),m.p));}
+ if(m.t==='log')return div(x-y,lx-ly);
+ if(m.t==='ide')return exp(div(mul(x,lx)-mul(y,ly),x-y)-ONE);
+ const K=sqrt(mul(mul(x,lx),mul(y,ly)));let v=big(Math.sqrt(num(x)*num(y)));for(let i=0;i<60;i++){const l=ln(v),d=div(mul(v,l)-K,l+ONE);v-=d;if(abs(d)<ONE>>400n)break;}return v;}
+const STOP=ONE/10n**55n;
+function run(a,b,M,N,turns,max){
+ const S=[[a,b]];let c=new Map();const L=x=>{let v=c.get(x);if(v===undefined){v=ln(x);c.set(x,v);}return v;};let x=a,y=b;
+ while(S.length<=max&&abs(x-y)>mul(STOP,x)){const u=apply(M,x,y,L),v=apply(N,turns?u:x,y,L);x=u;y=v;S.push([x,y]);if(c.size>8)c=new Map();}
+ return S;}
+// digits to which the two numbers agree (relative)
+const digits=([x,y])=>x===y?Infinity:-(lnum(abs(x-y))-lnum(x>y?x:y))/Math.LN10;
+// the limit lies strictly between the two numbers, so the digits both round to are certain
+function certain([x,y]){if(x===y)return{s:show(x,50),n:50};for(let n=Math.min(50,Math.max(1,Math.ceil(digits([x,y]))+1));n>0;n--){const s=show(x,n);if(s===show(y,n))return{s,n};}return{s:'',n:0};}
+/* ---- theory ---- */
+const near=(a,b)=>abs(a-b)<ONE>>400n,wt=m=>m.t==='pow'?m.w:HALF,sym=m=>near(wt(m),HALF);
+const same=(M,N)=>M.t===N.t&&(M.t!=='pow'||(near(M.p,N.p)&&near(M.w,N.w)));
+const curv=m=>m.t==='pow'?mul(m.p,mul(m.w,ONE-m.w))/2n:m.t==='log'?ONE/24n:m.t==='ide'?ONE/12n:null;
+// lambda: factor of the gap per step near the limit; order 1, 2, 4, or 0 = closes in one step
+function speed(M,N,turns){const a=wt(M),b=wt(N);if(turns)return{order:1,lambda:num(mul(a,ONE-b))};if(same(M,N))return{order:0,lambda:0};if(!near(a,b))return{order:1,lambda:num(a-b)};const p=curv(M),q=curv(N);return{order:p!==null&&q!==null&&near(p,q)?4:2,lambda:0};}
+// which classical closed form applies
+function known(M,N,turns){
+ const p=M.t==='pow',q=N.t==='pow';if(!turns&&same(M,N))return{k:'same'};
+ if(p&&q){if(near(M.p,N.p)){const l=turns?mul(M.w,N.w):N.w;return{k:'lin',w:div(l,l+ONE-M.w)};}
+  if(!turns&&near(M.p,-N.p)&&near(M.w,ONE-N.w))return{k:'prod'};
+  if(sym(M)&&sym(N)&&(M.p===0n||N.p===0n)){if(!turns)return{k:'agm',p:M.p===0n?N.p:M.p};return N.p===0n?{k:'sb',p:M.p}:{k:'bs',p:N.p};}}
+ const s=[M,N].map(m=>m.t==='xlx'?'x':p||q?(m.t==='pow'&&m.p===0n&&sym(m)?'g':'?'):'?').sort().join('');if(!turns&&s==='gx')return{k:'shm'};
+ return{k:''};}
+return{P,ONE,HALF,mul,div,sqrt,exp,ln,PI,num,big,parse,show,apply,run,digits,certain,speed,known,same,near};
+}
+
+(function(){
+const G=means(),g=id=>document.getElementById(id),{ONE,HALF,num,show}=G,{abs,min,max}=Math,sup=t=>'<sup>'+t+'</sup>',minus=s=>String(s).replace(/-/g,'−');
+const TYPES=[['1','Arithmetic mean'],['0','Geometric mean'],['-1','Harmonic mean'],['2','Quadratic mean'],['pow','Power mean, any exponent and weight'],['log','Logarithmic mean'],['ide','Identric mean'],['xlx','x ln x mean']];
+const pw=p=>({t:'pow',p,w:'0.5'}),EX=[
+ {n:'Gauss',a:'sqrt(2)',b:'1',M:pw('1'),N:pw('0'),s:0,d:'In 1799 Gauss computed this number to eleven decimals and saw that it equals π/ϖ. Here ϖ = 2.62205… is half the length of the lemniscate, a figure of eight.'},
+ {n:'Archimedes: π',a:'2*sqrt(3)',b:'3',M:pw('-1'),N:pw('0'),s:1,d:'The limit is π. The two numbers are half the perimeters of regular polygons outside and inside a circle of radius 1: first 6 sides, then 12, 24, 48, …. Archimedes stopped at 96 sides.'},
+ {n:'Square root of 2',a:'2',b:'1',M:pw('1'),N:pw('-1'),s:0,d:'The limit is √2. After the first step this is the old rule: average a guess and 2/guess.'},
+ {n:'Logarithm of 2',a:'1.5',b:'sqrt(2)',M:pw('1'),N:pw('0'),s:1,d:'The limit is 1/ln 2. Start with (x + 1)/2 and √x for any x > 1 and you get (x − 1)/ln x.'},
+ {n:'Digits × 4',a:'5',b:'1',M:{t:'log'},N:pw('1/3'),s:0,d:'Two averages that agree to second order. Turn the exponent away from 1/3 and the digits only double.'},
+ {n:'Product and power',a:'2',b:'3',M:pw('0'),N:{t:'xlx'},s:0,d:''}];
+let S,V,view=null,turning=null,knobs={},note='',rows=[],timer;
+const clone=o=>JSON.parse(JSON.stringify(o)),set=e=>{S=clone({a:e.a,b:e.b,M:e.M,N:e.N,s:e.s});note=e.d;view=null;controls();run();};
+const isP=(m,p)=>{try{return m.t==='pow'&&G.near(G.parse(m.p),G.parse(p))&&G.near(G.parse(m.w),HALF);}catch(e){return false;}},typeOf=m=>m.t!=='pow'?m.t:m.any?'pow':(TYPES.slice(0,4).find(t=>isP(m,t[0]))||['pow'])[0];
+const fmtNum=v=>String(+v.toPrecision(4));
+/* ---------- controls ---------- */
+function controls(){
+ g('nums').innerHTML=par('a','first number')+par('b','second number');
+ for(const[k,m]of[['m',S.M],['n',S.N]]){g('t_'+k).value=typeOf(m);g('p'+k).innerHTML=m.t==='pow'?par(k+'p','exponent p')+par(k+'w','weight w'):'';}
+ knobs={};const mk=(id,o,get,put)=>{const inp=g('i_'+id);inp.value=get();let st;try{st=num(G.parse(get()));}catch(e){st=o.min;}
+  const k=knob(g('k_'+id),{...o,start:st,input:v=>{put(fmtNum(v));inp.value=get();changed();turning=id;run();},end:()=>{turning=null;run();}});knobs[id]=[k,get];inp.addEventListener('input',()=>{put(inp.value);changed();run();});};
+ mk('a',{label:'First number',min:.1,max:10,step:.01},()=>S.a,v=>S.a=v);mk('b',{label:'Second number',min:.1,max:10,step:.01},()=>S.b,v=>S.b=v);
+ for(const[k,m]of[['m',S.M],['n',S.N]])if(m.t==='pow'){mk(k+'p',{label:'Exponent p',min:-5,max:5,step:.05},()=>m.p,v=>m.p=v);mk(k+'w',{label:'Weight w of the first number',min:.1,max:.9,step:.01},()=>m.w,v=>m.w=v);}
+ for(const b of g('turns').children)b.setAttribute('aria-pressed',+b.dataset.t===S.s);
+ g('order').textContent=S.s?'In turns: the second average already uses the new first number.':'Both at once: both averages use the old pair.';}
+const par=(id,l)=>`<div class="par"><div id="k_${id}"></div><label><span>${id.length===1?id:l}</span><input type="text" id="i_${id}" aria-label="${l}" autocomplete="off" autocapitalize="none" spellcheck="false"></label></div>`;
+function changed(){note='';for(const[k,m]of[['m',S.M],['n',S.N]])g('t_'+k).value=typeOf(m);}
+/* ---------- compute ---------- */
+function read(){
+ const val=(t,n,lo,hi,w)=>{let v;try{v=G.parse(t);}catch(e){throw new Error(n+': '+e.message);}const x=num(v);if(!(x>=lo*(1-1e-12)&&x<=hi*(1+1e-12)))throw new Error(n+' must be '+w+'.');return v;};
+ const a=val(S.a,'a',1e-6,1e6,'between 0.000001 and 1000000'),b=val(S.b,'b',1e-6,1e6,'between 0.000001 and 1000000');
+ const f=(m,n)=>m.t!=='pow'?{t:m.t}:{t:'pow',p:val(m.p,n+' exponent p',-5,5,'between −5 and 5'),w:val(m.w,n+' weight w',.1,.9,'between 0.1 and 0.9')};
+ const M=f(S.M,'First'),N=f(S.N,'Second');if((M.t==='xlx'||N.t==='xlx')&&(a<=ONE||b<=ONE))throw new Error('The x ln x mean needs both numbers above 1.');return{a,b,M,N};}
+function run(){
+ clearTimeout(timer);for(const id in knobs){let v;try{v=num(G.parse(knobs[id][1]()));}catch(e){continue;}knobs[id][0].set(v);}
+ let r;try{r=read();}catch(e){V=null;view=null;g('verdict').textContent='The machine is waiting';g('digits').textContent='';g('cert').textContent=e.message;for(const i of['what','fast','steps','pan'])g(i).innerHTML='';hash();return;}
+ let R=G.run(r.a,r.b,r.M,r.N,S.s,turning?40:300);const e=R[R.length-1],c=G.certain(e),sp=G.speed(r.M,r.N,S.s),k=G.known(r.M,r.N,S.s),i50=R.findIndex(t=>G.digits(t)>=50);if(i50>=0)R=R.slice(0,i50+1);V={...r,R,sp};
+ words(r,R,e,c,sp,k);draw(R,num(e[0]));steps(R);hash();}
+const tidy=s=>/\./.test(s)?s.replace(/\.?0+$/,''):s;
+function words(r,R,e,c,sp,k){
+ const n=R.length-1,done=G.digits(R[n])>=50;
+ if(r.a===r.b){g('verdict').textContent='The two numbers are already equal';g('digits').textContent=tidy(c.s);g('cert').textContent='Every average of two equal numbers is that number.';g('what').innerHTML=g('fast').innerHTML='';return;}
+ const t=tidy(c.s),exact=t.length<c.s.length-20;
+ g('verdict').textContent=done?(n===1?'They meet after one step':`Fifty digits after ${n} steps`):turning?'Turning …':`After ${n} steps, still closing`;
+ g('digits').textContent=c.n?(exact?t:c.s+'…'):'';
+ g('cert').textContent=exact?'To '+c.n+' digits this is '+t+'.':c.n?`${c.n} certain digit${c.n>1?'s':''} (the last one rounded).`:'No digit is certain yet.';
+ const p=k.p===undefined?0n:k.p,P1=G.near(p,ONE),x=sup(P1?'':'p'),u=P1?'a':'a'+x,v=P1?'b':'b'+x,pre=P1?'The limit is ':'With p = '+minus(tidy(show(p,6)))+', the limit is the p-th root of ';let w='';
+ if(k.k==='same')w='Both averages are the same, so one step is enough.';
+ if(k.k==='prod')w='The product a·b is the same after every step. So the limit is √(ab), the geometric mean.';
+ if(k.k==='lin')w='Both averages have the same exponent. So the limit is a power mean too, with that exponent and weight '+tidy(show(k.w,6))+' on a.';
+ if(k.k==='agm')w=(P1?'The limit is Gauss’s arithmetic–geometric mean, ':pre+'the arithmetic–geometric mean of '+u+' and '+v+'. For numbers x and y that mean is ')+(P1?'π(a + b) / (4 K((a − b)/(a + b)))':'π(x + y) / (4 K((x − y)/(x + y)))')+', where K is the complete elliptic integral of the first kind.';
+ if(k.k==='sb'||k.k==='bs'){const y=k.k==='bs';w=pre+(P1&&!y?'':'')+'√(y² − x²) / arccos(x/y) with x = '+(y?v:u)+' and y = '+(y?'√('+(P1?'ab':'a'+x+'b'+x)+')':v)+'; if x > y, read √(x² − y²) / arcosh(x/y) (Borchardt’s mean).';}
+ if(k.k==='shm')w='This limit is the Symmetric Hyperelliptic Mean of '+'<a href="https://doi.org/10.5281/zenodo.24392995">M12a</a>. It lies between the means that belong to multiplication and to the commutative power.';
+ if(!w)w='No closed form that this page knows. The limit is a new average of a and b.';
+ g('what').innerHTML=(note?note+' ':'')+(note&&k.k&&k.k!=='shm'&&k.k!=='prod'?'<br><span class="note">'+w+'</span>':w);
+ const L=sp.lambda,F=abs(L),dg=-Math.log10(F);g('fast').innerHTML='<b>Speed:</b> '+(sp.order===0?'one step.':sp.order===4?'near the limit the number of digits quadruples with every step.':sp.order===2?'near the limit the number of digits doubles with every step.':`near the limit each step multiplies the gap by ${fmtNum(+F.toPrecision(3))}. That is ${dg.toPrecision(2)} digits per step, or about ${Math.round(50/dg)} steps for fifty digits.${L<0?' The two numbers change sides each time.':''}`);}
+/* ---------- pictures ---------- */
+function ticks(a,b,n){const s=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(s))),q=s/m,st=(q<1.5?1:q<3.5?2:q<7.5?5:10)*m,o=[];for(let t=Math.ceil(a/st-1e-9)*st;t<=b+1e-9*st;t+=st)o.push(+t.toPrecision(12));return o;}
+function draw(R,lim){
+ const box=g('pan');if(!box.children.length)box.innerHTML=[['The two numbers','closing in, step by step'],['Correct digits','after each step']].map(([a,b],i)=>`<div class="p" id="p${i}"><h3>${a}<small>${b}</small></h3><svg viewBox="0 0 260 200" role="img" aria-label="${a}, ${b}"></svg></div>`).join('');
+ const A=R.map(t=>[num(t[0]),num(t[1])]),D=R.map(t=>max(0,min(50,G.digits(t)))),lo=min(...A[0]),hi=max(...A[0]);
+ let v=view;if(!turning||!v){const small=A.findIndex(t=>abs(t[0]-t[1])<=.01*(hi-lo)),n0=min(12,max(4,small<0?12:small)),n1=max(5,min(100,R.length-1)),e=(hi-lo)*.08||lo*.1;v={n0,n1,lo:lo-e,hi:hi+e};}
+ else if((turning==='a'||turning==='b')&&(lo<v.lo||hi>v.hi))v={...v,lo:min(lo,v.lo),hi:max(hi,v.hi)};view=v;
+ [0,1].forEach(i=>{const svg=g('p'+i).querySelector('svg'),small=svg.clientWidth&&svg.clientWidth<210,F=small?16:12,l=small?48:40,B=small?28:24,n=i?v.n1:v.n0,y0=i?0:v.lo,y1=i?52:v.hi,X=k=>(l+8+k/n*(260-l-18)).toFixed(1),Y=y=>(200-B-(y-y0)/(y1-y0)*(200-B-10)).toFixed(1);
+  let s=`<clipPath id="c${i}"><rect x="${l}" y="4" width="${258-l}" height="${200-B-2}"/></clipPath>`;for(const t of i?[0,10,20,30,40,50]:ticks(y0,y1,4))s+=`<line x1="${l}" x2="256" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${l-5}" y="${+Y(t)+F/3}" text-anchor="end" font-size="${F}">${abs(t)>=1e5||(t&&abs(t)<1e-3)?t.toExponential(0):minus(+t.toPrecision(5))}</text>`;
+  for(const t of ticks(0,n,small?3:5))if(Number.isInteger(t))s+=`<text x="${X(t)}" y="194" text-anchor="middle" font-size="${F}">${t}</text>`;
+  s+=`<g clip-path="url(#c${i})">`;const line=(f,c,m)=>{const q=[];for(let k=0;k<=m;k++)q.push(X(k)+' '+Y(f(k)));return`<path d="M${q.join('L')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`+(m<=30?q.map(t=>{const[x,y]=t.split(' ');return`<circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/>`;}).join(''):'');};
+  if(i)s+=line(k=>D[k],'var(--math)',D.length-1);else{const m=min(v.n0,A.length-1),at=k=>j=>j<A.length?A[j][k]:lim;s+=`<line x1="${l}" x2="256" y1="${Y(lim)}" y2="${Y(lim)}" stroke="var(--muted)" stroke-dasharray="4 4"/>`+line(at(0),'var(--s1)',v.n0)+line(at(1),'var(--s2)',v.n0);}
+  svg.innerHTML=s+'</g>';});}
+function steps(R){
+ const n=R.length-1,ix=n<=9?[...Array(n+1).keys()]:[0,1,2,3,4,5,6,-1,n];g('steps').innerHTML=ix.map(i=>{if(i<0)return`<li><span class="no">…</span><i>${n-7} more</i></li>`;const[x,y]=R[i],d=G.digits(R[i]);let a=show(x,30),b=show(y,30),k=0;while(k<a.length&&a[k]===b[k])k++;const h=s=>'<b>'+s.slice(0,k)+'</b>'+s.slice(k);
+  return`<li><span class="no">${i}</span><span>${h(a)}<br>${h(b)}</span><i>${x===y?'equal':d<1?'gap '+tidy(show(x>y?x-y:y-x,3)):'they agree to about '+Math.floor(d)+(d<2?' digit':' digits')}</i></li>`;}).join('');}
+/* ---------- code, link ---------- */
+function code(){
+ const q=s=>s.trim().replace(/−|–/g,'-').replace(/×|·/g,'*').replace(/√/g,'sqrt').replace(/π/g,'pi'),lit=t=>{const x=show(G.parse(t),100);return'mpf("'+tidy(x).replace('−','-')+'")';},safe=t=>/^[-0-9.]+$/.test(q(t))?'mpf("'+q(t)+'")':lit(t),m=z=>z.t==='pow'?`power(x, y, ${safe(z.p)}, ${safe(z.w)})`:({log:'logarithmic',ide:'identric',xlx:'xlnx'})[z.t]+'(x, y)';
+ const f={pow:'def power(x, y, p, w):\n    if x == y: return x\n    return x**w * y**(1 - w) if p == 0 else (w*x**p + (1 - w)*y**p)**(1/p)\n',log:'def logarithmic(x, y):\n    return x if x == y else (x - y)/log(x/y)\n',ide:'def identric(x, y):\n    return x if x == y else exp((x*log(x) - y*log(y))/(x - y) - 1)\n',xlx:'def xlnx(x, y):  # x, y > 1\n    return exp(lambertw(sqrt(x*y*log(x)*log(y))).real)\n'};
+ return`# pip install mpmath\nfrom mpmath import mp, mpf, sqrt, log, exp, lambertw\nmp.dps = 130\n\n${[...new Set([S.M.t,S.N.t])].map(t=>f[t]).join('\n')}\na, b = ${safe(S.a)}, ${safe(S.b)}\nfor step in range(${V.R.length-1}):\n    x, y = a, b\n    a = ${m(S.M)}\n${S.s?'    x = a  # in turns: use the new first number\n':''}    b = ${m(S.N)}\n    print(step + 1, mp.nstr(a, 50), mp.nstr(b, 50))\n`;}
+const enc=m=>m.t==='pow'?m.p+';'+m.w:m.t,link=()=>new URLSearchParams({a:S.a,b:S.b,m:enc(S.M),n:enc(S.N),s:S.s}).toString();
+function hash(){clearTimeout(hash.t);hash.t=setTimeout(()=>{try{history.replaceState(null,'','#'+link());}catch(e){}},300);}
+function load(){let q;try{q=new URLSearchParams(location.hash.slice(1));}catch(e){return false;}const d=z=>{if(z==='log'||z==='ide'||z==='xlx')return{t:z};const r=/^([^;]{1,40});([^;]{1,40})$/.exec(z||'');return r?{t:'pow',p:r[1],w:r[2]}:null;};
+ const M=d(q.get('m')),N=d(q.get('n')),a=q.get('a'),b=q.get('b');if(!M||!N||!a||!b)return false;const o={a:a.slice(0,60),b:b.slice(0,60),M,N,s:q.get('s')==='1'?1:0},e=EX.find(e=>link.call(null,S=o)===new URLSearchParams({a:e.a,b:e.b,m:enc(e.M),n:enc(e.N),s:e.s}).toString());set({...o,d:e?e.d:''});return true;}
+const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,2200);},put=async(b,f)=>{let t='Copied';try{await navigator.clipboard.writeText(f());}catch(e){t='Copying is blocked here';}flash(b,t);};
+g('copy').onclick=()=>V?put(g('copy'),code):flash(g('copy'),'Nothing to copy yet');g('link').onclick=()=>put(g('link'),()=>location.href.split('#')[0]+'#'+link());
+for(const[k,K]of[['m','M'],['n','N']]){g('t_'+k).innerHTML=TYPES.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');g('t_'+k).onchange=e=>{const v=e.target.value;if(v==='pow')S[K]={t:'pow',p:S[K].p||'1',w:S[K].w||'0.5',any:true};else S[K]=/^(log|ide|xlx)$/.test(v)?{t:v}:pw(v);note='';view=null;controls();run();};}
+g('turns').onclick=e=>{const b=e.target.closest('button');if(b){S.s=+b.dataset.t;note='';view=null;controls();run();}};
+g('ex').innerHTML='<span>Try</span>'+EX.map((e,i)=>`<button data-i="${i}">${e.n}</button>`).join('');g('ex').onclick=e=>{const b=e.target.closest('button');if(b)set(EX[b.dataset.i]);};
+addEventListener('hashchange',()=>load()||set(EX[0]));let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(run,150);});
+if(!load())set(EX[0]);window.MM={code:()=>code()};
+})();
+
+</script></body></html>
