@@ -28,8 +28,9 @@ button,select,input[type=text]{font:500 15px var(--display);color:var(--ink);bac
 button{cursor:pointer}button:hover{border-color:var(--math)}button[aria-pressed=true]{background:var(--math);border-color:var(--math);color:var(--paper)}
 .kinds{display:flex;flex-wrap:wrap;gap:8px}.kinds button{font:500 17px var(--body);min-height:44px}.kinds sup{font-size:.72em;line-height:0}
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.col{display:grid;gap:16px;min-width:0}#verdict{margin-top:2px!important}.how h3{margin-top:2px}
 .box{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;min-width:0}
-.pars{display:flex;flex-wrap:wrap;gap:10px 14px}.pars label{font:500 15px var(--mono);display:flex;align-items:center;gap:8px}.pars input{width:9.5em;font:500 16px var(--mono)}
+.pars{display:flex;flex-wrap:wrap;gap:10px 14px}.par{display:grid;justify-items:center;gap:6px}.pars label{font:500 15px var(--mono);display:flex;align-items:center;gap:6px}.pars input{width:6.6em;font:500 16px var(--mono);padding:8px}
 .ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center;font:500 13px var(--display);color:var(--muted)}.ex button{font:500 15px var(--body);padding:4px 10px;min-height:36px}
 #verdict{font:700 20px/1.25 var(--display);margin:18px 0 4px}.roots{list-style:none;margin:6px 0;padding:0}.roots li{padding:8px 0;border-top:1px solid var(--rule)}.roots b{font:500 20px var(--mono);overflow-wrap:anywhere}.roots span{display:block;font-size:14.5px;color:var(--muted)}
 .why{margin:0 0 8px;font-size:15.5px;color:var(--muted)}h3{font:700 16px var(--display);margin:18px 0 6px}
@@ -38,27 +39,30 @@ pre{font:13.5px/1.55 var(--mono);background:var(--paper);border:1px solid var(--
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #plot{width:100%;height:auto;display:block;touch-action:pan-y}#plot text{font:12px var(--mono);fill:var(--muted)}.key{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 15px var(--body);margin:0 0 6px}.key .k{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
 #hover{font:13.5px var(--mono);color:var(--muted);min-height:22px;margin:4px 0 0}.note{font-size:14.5px;color:var(--muted);margin:8px 0 0}
+.knob{display:block;width:64px;height:64px;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.knob.on{cursor:grabbing}.knob svg{display:block;width:100%;height:100%}.knob path{fill:none;stroke-linecap:round;stroke-width:4}.knob .kt{stroke:var(--rule)}.knob .kf{stroke:var(--math)}.knob .kp{stroke:var(--math)}.knob .kc{fill:var(--paper);stroke:var(--rule)}.knob:hover .kc,.knob.on .kc{stroke:var(--math)}.knob:focus-visible{outline:2px solid var(--math);outline-offset:2px}
 footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
-@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.col{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}}
 </style></head><body><div class="wrap">
 <header><a class="name" href="../../index.html#mathematics">Paweł Garycki</a><a href="../../index.html#mathematics">Mathematics</a><a href="../../index.html#library">Library</a></header>
 <main>
 <h1>Lambert W Solver</h1>
-<p class="lede">When <i>x</i> sits in the exponent and outside it too, ordinary algebra stops. One extra function, Lambert’s W, solves the equation. Choose a shape, type your numbers.</p>
+<p class="lede">When <i>x</i> sits in the exponent and outside it too, ordinary algebra stops. One extra function, Lambert’s W, solves the equation. Choose a shape, then turn the knobs and watch the solutions move, meet and vanish.</p>
 <div class="kinds" id="kinds" role="group" aria-label="Shape of the equation"></div>
-<div class="app"><div class="box">
+<div class="app"><div class="col"><div class="box o1">
  <div class="pars" id="pars"></div>
- <p class="note">You can type 2, −0.5, 1/e, sqrt(2), e^2, 3*10^-4, pi.</p>
+ <p class="note">Turn a knob, or type: 2, −0.5, 1/e, sqrt(2), e^2, 3*10^-4, pi. Double click a knob to set it back.</p>
  <div class="ex" id="ex"></div>
+</div><div class="box o3">
  <p id="verdict" role="status"></p><p class="why" id="why"></p>
  <ul class="roots" id="roots"></ul>
  <div id="cx"></div>
  <div class="row"><button id="link">Copy link to this equation</button></div>
 </div>
-<div class="box"><div class="key" id="key"></div><svg id="plot" viewBox="0 0 520 330" role="img" aria-label="Both sides of the equation as curves; solutions are where they meet"></svg><p id="hover"></p>
+</div><div class="col"><div class="box o2"><div class="key" id="key"></div><svg id="plot" viewBox="0 0 520 330" role="img" aria-label="Both sides of the equation as curves; solutions are where they meet"></svg><p id="hover"></p>
+</div><div class="box o4">
  <div class="how"><h3>How it is solved</h3><div id="how"></div></div>
  <div id="codebox"><h3>Take it with you</h3><div class="row" id="tabs"><button data-c="python" aria-pressed="true">Python</button><button data-c="wolfram" aria-pressed="false">Wolfram</button><button id="copy">Copy code</button></div><pre id="code" tabindex="0"></pre></div>
-</div></div>
+</div></div></div>
 <div class="text">
 <h2>What W is</h2>
 <p>W(z) is the number w with w·e<sup>w</sup> = z. For z ≥ 0 there is one real value. For −1/e &lt; z &lt; 0 there are two, called W<sub>0</sub> (above −1) and W<sub>−1</sub> (below −1); at z = −1/e they meet, and below that no real value is left. This is why these equations have two, one or no real solutions.</p>
@@ -75,6 +79,28 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-si
 <footer>Paweł Garycki · independent researcher · <a href="https://orcid.org/0009-0006-1172-6669">ORCID 0009-0006-1172-6669</a></footer>
 </div>
 <script>
+// A rotary knob. Drag up/right or down/left, arrow keys (Shift: ten steps), Home/End, double click: start value.
+// o: {label,min,max,step,log,wrap,skip,start,text(v),input(v),end()} ; returns {set(v)} (display only, no callback)
+function knob(el,o){
+ const NS='http://www.w3.org/2000/svg',A0=-135,A1=135,cl=v=>Math.min(o.max,Math.max(o.min,v)),mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+ const to=v=>o.log?Math.log(cl(v)/o.min)/Math.log(o.max/o.min):(cl(v)-o.min)/(o.max-o.min),from=u=>o.log?o.min*Math.pow(o.max/o.min,u):o.min+u*(o.max-o.min);
+ const dec=Math.max(0,-Math.floor(Math.log10(o.step)+1e-9)),rnd=v=>+(Math.round(v/o.step)*o.step).toFixed(dec),pt=(a,r)=>[32+r*Math.sin(a*Math.PI/180),32-r*Math.cos(a*Math.PI/180)].map(x=>x.toFixed(2)).join(' ');
+ const arc=(a,b,r)=>'M'+pt(a,r)+'A'+r+' '+r+' 0 '+(Math.abs(b-a)>180?1:0)+' '+(b>a?1:0)+' '+pt(b,r);
+ const s=mk('svg',{viewBox:'0 0 64 64','aria-hidden':'true'}),track=mk('path',{class:'kt',d:arc(A0,A1,28)}),fill=mk('path',{class:'kf'}),cap=mk('circle',{class:'kc',cx:32,cy:32,r:20}),ptr=mk('path',{class:'kp'});s.append(track,fill,cap,ptr);el.append(s);
+ el.classList.add('knob');el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-label',o.label);el.setAttribute('aria-valuemin',o.min);el.setAttribute('aria-valuemax',o.max);
+ let v=o.start,u=to(v);const zero=!o.log&&o.min<0&&o.max>0?to(0):0;
+ function show(){const a=A0+to(v)*(A1-A0),z=A0+zero*(A1-A0);ptr.setAttribute('d','M'+pt(a,9)+'L'+pt(a,18));fill.setAttribute('d',Math.abs(a-z)<.5?'':arc(Math.min(a,z),Math.max(a,z),28));el.setAttribute('aria-valuenow',cl(v));el.setAttribute('aria-valuetext',o.text?o.text(v):String(v));}
+ function put(n,dir){n=rnd(cl(n));if(o.skip!==undefined&&n===o.skip)n=rnd(cl(n+(dir<0?-1:1)*o.step));if(n===v)return;v=n;show();o.input(v);}
+ let drag=null;
+ el.addEventListener('pointerdown',e=>{if(e.button)return;el.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};u=to(v);el.classList.add('on');});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-drag.x)-(e.clientY-drag.y);drag={x:e.clientX,y:e.clientY};if(!d)return;u+=d/(e.shiftKey?2200:220);if(o.wrap)u-=Math.floor(u);else u=Math.min(1,Math.max(0,u));put(from(u),d);});
+ const up=()=>{if(!drag)return;drag=null;el.classList.remove('on');o.end&&o.end();};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ let kt;const later=()=>{clearTimeout(kt);kt=setTimeout(()=>o.end&&o.end(),350);};
+ el.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10}[e.key];if(d){const q=d*(e.shiftKey?10:1);let n=o.log?from(to(v)+q/200):cl(v)+q*o.step;if(o.log&&Math.abs(n-v)<o.step)n=v+Math.sign(q)*o.step;if(o.wrap&&n>o.max)n=o.min+(n-o.max);if(o.wrap&&n<o.min)n=o.max-(o.min-n);put(n,d);}else if(e.key==='Home')put(o.min,1);else if(e.key==='End')put(o.max,-1);else return;e.preventDefault();later();});
+ el.addEventListener('dblclick',()=>{put(o.start,1);o.end&&o.end();});
+ show();return{set(n){if(!isFinite(n))return;v=n;show();}};
+}
+
 // Lambert W Solver: numerics. All arguments z of W are carried as (sign, ln|z|), so nothing overflows.
 function solver(){
 const {exp,log,abs,sqrt,PI,max,min,floor,hypot,atan2,sign}=Math,EPS=2.3e-16;
@@ -190,18 +216,20 @@ const UI={
   s:['Take the real n-th root: '+X+' e'+sup('c'+X+'/n')+' = a'+sup('1/n')+'. For even n both signs of the root count.','Multiply by c/n: with w = c'+X+'/n this reads w e'+sup('w')+' = (c/n) a'+sup('1/n')+'.','So '+X+' = (n/c) W(…).']},
  three:{t:X+sup(X+sup(X))+' = a',d:{a:'2'},ex:[['2',{a:'2'}],['16',{a:'16'}],['0.5',{a:'0.5'}]],f:'No formula in a exists, even with W.',l:X+sup(X+sup(X)),r:'a',dom:'Range: x > 0. There the left side only rises, so there is exactly one solution.',
   s:['For '+X+' > 0 the left side rises from 0 to infinity, so there is one solution. It is found by halving an interval.','As a function of a, it is no finite combination of elementary functions and W: <a href="../results/super-roots-and-cycles.html">the theorem</a>.']}};
-let kind='power',tab='python',res=null,par=null;
+const RANGE={xx:{a:[.05,10]},xex:{a:[-1,5]},xlnx:{a:[-1,5]},line:{p:[.1,5,.01,1],q:[-6,6,.01,0],r:[-6,6]},power:{n:[-6,10,1,0],b:[.1,5,.01,1]},mix:{p:[-5,5,.01,0],q:[-5,5,.01,0],r:[-5,10]},poly:{n:[1,8,1],c:[-3,3,.01,0],a:[-3,3]},three:{a:[.05,20]}}; // knob: min, max, step, value to jump over
+let knobs={},turning=false,kind='power',tab='python',res=null,par=null;
 const raw={};for(const k in UI)raw[k]={...UI[k].d};
 const lt=s=>s.replace(/\^([-\w.]+|\([^)]*\))/g,(m,e)=>sup(e.replace(/^\(|\)$/g,'').replace('-','−'))).replace(/-(?=[\d.])/g,'−').replace(/x/g,X);
 const show=(v,d)=>{if(v===0)return'0';let s=abs(v)>=1e9||abs(v)<1e-5?v.toExponential(max(0,d-1)):v.toPrecision(d);if(/e/.test(s)&&abs(v)<1e9&&abs(v)>=1e-5)s=String(+s);let[m,e]=s.split('e');if(m.includes('.'))m=m.replace(/0+$/,'').replace(/\.$/,'');return(m+(e?' · 10'+sup(String(+e).replace('-','−')):'')).replace(/^-/,'−');};
 const zval=a=>a.sg===0?'0':(a.sg<0?'−':'')+(abs(a.l)<600?show(exp(a.l),7).replace('−',''):'e'+sup(show(a.l,7)));
-function pars(){const u=UI[kind];g('pars').innerHTML=Object.keys(u.d).map(k=>`<label>${k} = <input type="text" id="p_${k}" data-k="${k}" autocomplete="off" autocapitalize="none" spellcheck="false"></label>`).join('');for(const k in u.d)g('p_'+k).value=raw[kind][k];
+function pars(){const u=UI[kind];g('pars').innerHTML=Object.keys(u.d).map(k=>`<div class="par"><div id="k_${k}"></div><label>${k} = <input type="text" id="p_${k}" data-k="${k}" autocomplete="off" autocapitalize="none" spellcheck="false"></label></div>`).join('');knobs={};for(const k in u.d){g('p_'+k).value=raw[kind][k];const[lo,hi,st,sk]=RANGE[kind][k];
+  knobs[k]=knob(g('k_'+k),{label:k,min:lo,max:hi,step:st||.01,skip:sk,start:S.parse(u.d[k]),input:v=>{raw[kind][k]=String(v);g('p_'+k).value=raw[kind][k];turning=true;run();},end:()=>{turning=false;run();}});}
  g('ex').innerHTML='<span>Try</span>'+u.ex.map((e,i)=>`<button data-i="${i}">${(Object.keys(u.d).length===1?u.t.replace(/= a$/,'= '):'')+lt(e[0])}</button>`).join('');
  for(const b of g('kinds').children)b.setAttribute('aria-pressed',b.dataset.k===kind);}
-function fail(m,focus){g('verdict').textContent=m;for(const i of['why','roots','cx','how','key','plot','hover'])g(i).innerHTML='';g('codebox').hidden=true;res=null;}
+function fail(m){g('verdict').textContent=m;for(const i of['why','roots','cx','how','key','plot','hover'])g(i).innerHTML='';g('codebox').hidden=true;res=null;}
 function run(){
  const u=UI[kind];par={};
- for(const k in u.d){const el=g('p_'+k);try{par[k]=S.parse(raw[kind][k]);el.removeAttribute('aria-invalid');}catch(e){el.setAttribute('aria-invalid','true');return fail(k+': '+e.message);}}
+ for(const k in u.d){const el=g('p_'+k);try{par[k]=S.parse(raw[kind][k]);el.removeAttribute('aria-invalid');knobs[k].set(par[k]);}catch(e){el.setAttribute('aria-invalid','true');return fail(k+': '+e.message);}}
  res=S.solve(kind,par);if(res.error)return fail(res.error);
  const R=res.roots,n=R.length;g('verdict').textContent=['No real solution','One real solution','Two real solutions','Three real solutions'][n]||n+' real solutions';
  g('roots').innerHTML=R.map(r=>{const from=r.k===null?'computed directly':r.double?'W₀ and W₋₁ meet here: a double solution':'from W<sub>'+(r.k<0?'−1':'0')+'</sub>'+(r.neg?', with +ln b / n':'');const few=r.digits<12?` · ${r.digits} reliable digits`:'';return`<li><b>x ${r.exact||r.x===0?'=':'≈'} ${show(r.x,r.digits)}</b><span>${from}${few}</span></li>`;}).join('');
@@ -215,23 +243,24 @@ function drawCode(){const c=S.code(kind,par,res);g('codebox').hidden=!c;if(c)g('
 let P=null;const nice=s=>{const m=Math.pow(10,Math.floor(Math.log10(s))),q=s/m;return(q<1.5?1:q<3.5?2:q<7.5?5:10)*m;};
 const tick=(v,st)=>{if(abs(v)<st*1e-6)return'0';return(abs(v)>=1e5||abs(v)<1e-3?v.toExponential(1):String(+v.toFixed(max(0,-Math.floor(Math.log10(st)+1e-9))))).replace('-','−');};
 function plot(){
- const K=S.KINDS[kind],R=res.roots.map(r=>r.x),pos=K.pos===1||(typeof K.pos==='function'&&K.pos(par)),svg=g('plot');P=null;g('hover').textContent='';
+ const K=S.KINDS[kind],R=res.roots.map(r=>r.x),pos=K.pos===1||(typeof K.pos==='function'&&K.pos(par)),svg=g('plot'),keep=turning&&P&&P.kind===kind?P:null;P=null;g('hover').textContent='';
  const fL=x=>K.L(x,par),fR=x=>K.R(x,par);let a,b;
  if(R.length){a=min(...R);b=max(...R);const s=max(b-a,.6*max(abs(a),abs(b)),1e-9*0+(max(abs(a),abs(b))||1)*.6);a-=s*.45;b+=s*.45;if(pos)a=max(a,0);}
  else{let best=1e300,x0=1;for(let i=-800;i<=800;i++){const x=(pos?exp(i/160):i/40),d=abs(fL(x)-fR(x))/(1);if(isFinite(d)&&d<best){best=d;x0=x;}}a=x0-2*max(1,abs(x0)*.6);b=x0+2*max(1,abs(x0)*.6);if(pos)a=max(a,0);}
+ if(keep){a=keep.a;b=keep.b;} // the axes stand still while a knob turns
  const N=600,xs=[],l=[],r=[];for(let i=0;i<=N;i++){const x=a+(b-a)*(i||(pos&&a===0?.002:0))/N;xs.push(x);l.push(fL(x));r.push(fR(x));}
  const ry=R.map(fR).filter(isFinite);const env=xs.map((x,i)=>isFinite(l[i])&&isFinite(r[i])?[min(l[i],r[i]),max(l[i],r[i])]:null).filter(Boolean);
- if(!env.length||(R.length&&!ry.length)){svg.innerHTML='<text x="260" y="165" text-anchor="middle">The values are too large to draw.</text>';g('key').innerHTML='';return;}
- let lo,hi;if(ry.length){lo=min(...ry);hi=max(...ry);const q=env.map(e=>e[0]).sort((u,v)=>u-v),t=env.map(e=>e[1]).sort((u,v)=>u-v),s=max(hi-lo,max(abs(hi),abs(lo))*.6,1e-12*0+(max(abs(lo),abs(hi))?0:1));lo=max(lo-s*.5,min(q[0],lo-s*.1));hi=min(hi+s*.5,max(t[t.length-1],hi+s*.1));if(!(hi-lo>0)){lo-=1;hi+=1;}}
+ if(!keep&&(!env.length||(R.length&&!ry.length))){svg.innerHTML='<text x="260" y="165" text-anchor="middle">The values are too large to draw.</text>';g('key').innerHTML='';return;}
+ let lo,hi;if(keep){lo=keep.lo;hi=keep.hi;}else if(ry.length){lo=min(...ry);hi=max(...ry);const q=env.map(e=>e[0]).sort((u,v)=>u-v),t=env.map(e=>e[1]).sort((u,v)=>u-v),s=max(hi-lo,max(abs(hi),abs(lo))*.6,1e-12*0+(max(abs(lo),abs(hi))?0:1));lo=max(lo-s*.5,min(q[0],lo-s*.1));hi=min(hi+s*.5,max(t[t.length-1],hi+s*.1));if(!(hi-lo>0)){lo-=1;hi+=1;}}
  else{const c=env.map(e=>e[1]-e[0]),m=c.indexOf(min(...c)),y=(env[m][0]+env[m][1])/2,s=max(c[m]*1.6,abs(y)*.8,.5);lo=y-s;hi=y+s;}
  const V={w:520,h:330,l:54,r:10,t:8,b:26},Xp=x=>V.l+(x-a)/(b-a)*(V.w-V.l-V.r),Yp=y=>V.h-V.b-(y-lo)/(hi-lo)*(V.h-V.t-V.b);let s='<clipPath id="cp"><rect x="'+V.l+'" y="'+V.t+'" width="'+(V.w-V.l-V.r)+'" height="'+(V.h-V.t-V.b)+'"/></clipPath>';
  const sy=nice((hi-lo)/5),sx=nice((b-a)/6);for(let y=Math.ceil(lo/sy)*sy;y<=hi;y+=sy)s+=`<line x1="${V.l}" x2="${V.w-V.r}" y1="${Yp(y).toFixed(1)}" y2="${Yp(y).toFixed(1)}" stroke="var(--rule)"/><text x="${V.l-6}" y="${(Yp(y)+4).toFixed(1)}" text-anchor="end">${tick(y,sy)}</text>`;
  for(let x=Math.ceil(a/sx)*sx;x<=b;x+=sx)s+=`<text x="${Xp(x).toFixed(1)}" y="${V.h-8}" text-anchor="middle">${tick(x,sx)}</text>`;
  const path=f=>{let d='',on=false;f.forEach((y,i)=>{if(!isFinite(y)){on=false;return;}const q=max(-2e3,min(2e3,Yp(y)));d+=(on?'L':'M')+Xp(xs[i]).toFixed(1)+' '+q.toFixed(1);on=true;});return d;};
  s+=`<g clip-path="url(#cp)" fill="none" stroke-width="2" stroke-linejoin="round"><path d="${path(r)}" stroke="var(--s2)"/><path d="${path(l)}" stroke="var(--s1)"/></g><line id="cross" y1="${V.t}" y2="${V.h-V.b}" stroke="var(--muted)" visibility="hidden"/>`;
- s+=R.map(x=>isFinite(fR(x))?`<circle cx="${Xp(x).toFixed(1)}" cy="${Yp(fR(x)).toFixed(1)}" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`:'').join('');
+ s+=R.map(x=>isFinite(fR(x))&&(!keep||(x>=a&&x<=b&&fR(x)>=lo&&fR(x)<=hi))?`<circle cx="${Xp(x).toFixed(1)}" cy="${Yp(fR(x)).toFixed(1)}" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`:'').join('');
  svg.innerHTML=s;const u=UI[kind],fill=t=>t;g('key').innerHTML=`<span><i class="k" style="background:var(--s1)"></i>${fill(u.l)}</span><span><i class="k" style="background:var(--s2)"></i>${fill(u.r)}</span><span>● solutions</span>`;if(!R.length)g('key').lastChild.remove();
- P={a,b,V,fL,fR};}
+ P={a,b,lo,hi,kind,V,fL,fR};}
 g('plot').addEventListener('pointermove',e=>{if(!P)return;const q=g('plot').getBoundingClientRect(),px=(e.clientX-q.left)/q.width*P.V.w,x=P.a+(px-P.V.l)/(P.V.w-P.V.l-P.V.r)*(P.b-P.a),c=g('cross');if(!c)return;if(x<P.a||x>P.b){c.setAttribute('visibility','hidden');g('hover').textContent='';return;}
  c.setAttribute('x1',px);c.setAttribute('x2',px);c.setAttribute('visibility','visible');const f=v=>isFinite(v)?show(v,5):'–';g('hover').innerHTML='x = '+show(x,4)+' · left side '+f(P.fL(x))+' · right side '+f(P.fR(x));});
 g('plot').addEventListener('pointerleave',()=>{const c=g('cross');if(c)c.setAttribute('visibility','hidden');g('hover').textContent='';});

@@ -34,7 +34,7 @@ button{cursor:pointer}button:hover{border-color:var(--math)}button[aria-pressed=
 .zoom button{width:40px;padding:0;font-size:20px}
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:12px 0 0}.bar label,.lab{font:500 13px var(--display);color:var(--muted);display:grid;gap:4px}
 .seg{display:flex}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
-input[type=range]{accent-color:var(--math);width:170px;height:40px;margin:0}label.chk{display:flex;gap:8px;align-items:center;min-height:40px;color:var(--ink);font-size:15px}
+.knobs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 0}.knobs .lab{justify-items:center;text-align:center;min-width:92px}label.chk{display:flex;gap:8px;align-items:center;min-height:40px;color:var(--ink);font-size:15px}
 .places{display:flex;flex-wrap:wrap;gap:8px;margin:0}.places button{font-size:14px;padding:6px 10px;min-height:36px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font:500 13px var(--display);color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:3px;border:1px solid var(--rule)}
 .side{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;min-width:0}
@@ -42,13 +42,14 @@ input[type=range]{accent-color:var(--math);width:170px;height:40px;margin:0}labe
 .verdict{font:700 20px/1.25 var(--display);margin:14px 0 4px}.why{margin:0 0 8px;font-size:15.5px;color:var(--muted)}
 .out{font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}#orbit{width:100%;height:auto;display:block}#orbit text{font:11px var(--mono);fill:var(--muted)}
 .note{font-size:14.5px;color:var(--muted);margin:8px 0 0}#status{font:500 13px var(--display);color:var(--muted);min-height:20px;margin:8px 0 0}
+.knob{display:block;width:64px;height:64px;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.knob.on{cursor:grabbing}.knob svg{display:block;width:100%;height:100%}.knob path{fill:none;stroke-linecap:round;stroke-width:4}.knob .kt{stroke:var(--rule)}.knob .kf{stroke:var(--math)}.knob .kp{stroke:var(--math)}.knob .kc{fill:var(--paper);stroke:var(--rule)}.knob:hover .kc,.knob.on .kc{stroke:var(--math)}.knob:focus-visible{outline:2px solid var(--math);outline-offset:2px}
 footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
 @media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side,.ctl{grid-column:1;grid-row:auto}.map canvas{height:min(56vh,440px)}}
 </style></head><body><div class="wrap">
 <header><a class="name" href="../../index.html#mathematics">Paweł Garycki</a><a href="../../index.html#mathematics">Mathematics</a><a href="../../index.html#library">Library</a></header>
 <main>
 <h1>Power Tower Explorer</h1>
-<p class="lede">Take a number <i>x</i> and build x, x<sup>x</sup>, x<sup>x<sup>x</sup></sup>, … Each point of this map is one complex <i>x</i>, coloured by what its tower does in the end. Click a point to follow its tower.</p>
+<p class="lede">Take a number <i>x</i> and build x, x<sup>x</sup>, x<sup>x<sup>x</sup></sup>, … Each point of this map is one complex <i>x</i>, coloured by what its tower does in the end. Click a point, or turn the knobs, to follow its tower.</p>
 <div class="app"><div class="top">
  <div class="map"><canvas id="map" tabindex="0" role="application" aria-label="Map of the complex plane. Click to choose x, drag to move, scroll or pinch to zoom. Arrow keys move, plus and minus zoom."></canvas><canvas id="over"></canvas>
   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
@@ -57,6 +58,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-si
 </div>
 <div class="side">
  <div class="xin"><label class="lab">Real part of x<input id="xr" type="text" inputmode="text" autocomplete="off"></label><label class="lab">Imaginary part<input id="xi" type="text" inputmode="text" autocomplete="off"></label></div>
+ <div class="knobs"><div class="lab"><div id="km"></div><span>Size |x|</span><span id="mv"></span></div><div class="lab"><div id="ka"></div><span>Angle of x</span><span id="av"></span></div></div>
  <p class="verdict" id="verdict"></p><p class="why" id="why"></p><pre class="out" id="out"></pre>
  <svg id="orbit" viewBox="0 0 320 210" role="img" aria-label="The terms of the tower"></svg>
  <p class="note" id="onote"></p>
@@ -66,7 +68,7 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-si
  <div class="places" id="places" aria-label="Places to visit"></div>
  <div class="bar">
   <div class="lab">The map shows<div class="seg"><button id="pb" aria-pressed="true">x</button><button id="pl" aria-pressed="false">ln x</button></div></div>
-  <label><span>Damping: step t = <span id="tv">1</span></span><input id="t" type="range" min="0.05" max="1" step="0.01" value="1"></label>
+  <div class="lab"><span>Damping: step t = <span id="tv">1</span></span><div id="kt"></div></div>
   <label>Terms, at most<select id="N"><option>300</option><option selected>600</option><option>2000</option><option>8000</option></select></label>
   <label>Colours<select id="pal"><option value="night">Night</option><option value="paper">Paper</option></select></label>
   <label class="chk"><input id="curve" type="checkbox" checked> Neutral curve</label>
@@ -91,6 +93,28 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-si
 <footer>Paweł Garycki · independent researcher · <a href="https://orcid.org/0009-0006-1172-6669">ORCID 0009-0006-1172-6669</a></footer>
 </div>
 <script>
+// A rotary knob. Drag up/right or down/left, arrow keys (Shift: ten steps), Home/End, double click: start value.
+// o: {label,min,max,step,log,wrap,skip,start,text(v),input(v),end()} ; returns {set(v)} (display only, no callback)
+function knob(el,o){
+ const NS='http://www.w3.org/2000/svg',A0=-135,A1=135,cl=v=>Math.min(o.max,Math.max(o.min,v)),mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+ const to=v=>o.log?Math.log(cl(v)/o.min)/Math.log(o.max/o.min):(cl(v)-o.min)/(o.max-o.min),from=u=>o.log?o.min*Math.pow(o.max/o.min,u):o.min+u*(o.max-o.min);
+ const dec=Math.max(0,-Math.floor(Math.log10(o.step)+1e-9)),rnd=v=>+(Math.round(v/o.step)*o.step).toFixed(dec),pt=(a,r)=>[32+r*Math.sin(a*Math.PI/180),32-r*Math.cos(a*Math.PI/180)].map(x=>x.toFixed(2)).join(' ');
+ const arc=(a,b,r)=>'M'+pt(a,r)+'A'+r+' '+r+' 0 '+(Math.abs(b-a)>180?1:0)+' '+(b>a?1:0)+' '+pt(b,r);
+ const s=mk('svg',{viewBox:'0 0 64 64','aria-hidden':'true'}),track=mk('path',{class:'kt',d:arc(A0,A1,28)}),fill=mk('path',{class:'kf'}),cap=mk('circle',{class:'kc',cx:32,cy:32,r:20}),ptr=mk('path',{class:'kp'});s.append(track,fill,cap,ptr);el.append(s);
+ el.classList.add('knob');el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-label',o.label);el.setAttribute('aria-valuemin',o.min);el.setAttribute('aria-valuemax',o.max);
+ let v=o.start,u=to(v);const zero=!o.log&&o.min<0&&o.max>0?to(0):0;
+ function show(){const a=A0+to(v)*(A1-A0),z=A0+zero*(A1-A0);ptr.setAttribute('d','M'+pt(a,9)+'L'+pt(a,18));fill.setAttribute('d',Math.abs(a-z)<.5?'':arc(Math.min(a,z),Math.max(a,z),28));el.setAttribute('aria-valuenow',cl(v));el.setAttribute('aria-valuetext',o.text?o.text(v):String(v));}
+ function put(n,dir){n=rnd(cl(n));if(o.skip!==undefined&&n===o.skip)n=rnd(cl(n+(dir<0?-1:1)*o.step));if(n===v)return;v=n;show();o.input(v);}
+ let drag=null;
+ el.addEventListener('pointerdown',e=>{if(e.button)return;el.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};u=to(v);el.classList.add('on');});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-drag.x)-(e.clientY-drag.y);drag={x:e.clientX,y:e.clientY};if(!d)return;u+=d/(e.shiftKey?2200:220);if(o.wrap)u-=Math.floor(u);else u=Math.min(1,Math.max(0,u));put(from(u),d);});
+ const up=()=>{if(!drag)return;drag=null;el.classList.remove('on');o.end&&o.end();};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ let kt;const later=()=>{clearTimeout(kt);kt=setTimeout(()=>o.end&&o.end(),350);};
+ el.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10}[e.key];if(d){const q=d*(e.shiftKey?10:1);let n=o.log?from(to(v)+q/200):cl(v)+q*o.step;if(o.log&&Math.abs(n-v)<o.step)n=v+Math.sign(q)*o.step;if(o.wrap&&n>o.max)n=o.min+(n-o.max);if(o.wrap&&n<o.min)n=o.max-(o.min-n);put(n,d);}else if(e.key==='Home')put(o.min,1);else if(e.key==='End')put(o.max,-1);else return;e.preventDefault();later();});
+ el.addEventListener('dblclick',()=>{put(o.start,1);o.end&&o.end();});
+ show();return{set(n){if(!isFinite(n))return;v=n;show();}};
+}
+
 // Numerics of the Power Tower Explorer. z -> (1-t) z + t exp(L z), L = ln x, started at z = 1. Double precision.
 function core(){
 const {exp,cos,sin,log,hypot,atan2,PI,round,sqrt,min,max,floor}=Math;
@@ -216,12 +240,20 @@ function overlay(){
  if(S.curve){ox.beginPath();let pen=false,last=null;for(const[a,b]of C.neutral(S.t,4000)){if(S.plane==='base'&&Math.abs(b)>PI){pen=false;continue;}const q=toPx(...ofL(a,b));if(!(Math.abs(q[0])<1e6&&Math.abs(q[1])<1e6)){pen=false;continue;}
    if(last&&Math.hypot(q[0]-last[0],q[1]-last[1])>cv.width)pen=false;pen?ox.lineTo(...q):ox.moveTo(...q);pen=true;last=q;}line(1.4,lt?'rgba(255,255,255,.85)':'rgba(20,28,40,.8)');}
  const q=toPx(...(S.plane==='ln'?S.L:S.p));ox.beginPath();ox.arc(q[0],q[1],6*k,0,7);line(4,'#10151c');line(2,'#fff');}
+/* ---------- knobs ---------- */
+const KT=knob(g('kt'),{label:'Damping step t',min:.05,max:1,step:.01,start:1,input:v=>{S.t=v;g('tv').textContent=v;tell();overlay();later(120);hash();}});
+const polar=(m,d)=>{let a=d*PI/180;S.p=[m*Math.cos(a),d===180||d===0?0:m*Math.sin(a)];if(S.plane==='ln')a+=2*PI*Math.round((S.L[1]-a)/(2*PI)); // on the ln x map the angle runs on through the sheets
+ S.L=[Math.log(m),a];tell();overlay();hash();};
+const absx=()=>Math.exp(S.L[0]),angle=()=>{const d=S.L[1]*180/PI;return d-360*Math.ceil((d-180)/360);};
+const KM=knob(g('km'),{label:'Size of x',min:.01,max:20,step:.001,log:true,start:1.414,input:v=>polar(v,angle())});
+const KA=knob(g('ka'),{label:'Angle of x in degrees',min:-180,max:180,step:.5,wrap:true,start:0,text:v=>v.toFixed(1)+' degrees',input:v=>polar(absx(),v===-180?180:v)});
 /* ---------- one tower ---------- */
 const num=v=>{if(v===0)return'0';const a=Math.abs(v);return a>=1e6||a<1e-4?v.toExponential(6):(+v.toPrecision(12)).toString();};
 const cn=(a,b)=>Math.abs(b)<1e-13*(1+Math.abs(a))?num(a):num(a)+(b<0?' − ':' + ')+num(Math.abs(b))+'i';
 function orbit(n){const[a,b]=S.L,t=S.t;let r=1,i=0;const o=[];for(let k=0;k<n;k++){const u=a*r-b*i,v=a*i+b*r;if(!(u<700))break;const e=t*Math.exp(u);const r2=(1-t)*r+e*Math.cos(v);i=(1-t)*i+e*Math.sin(v);r=r2;o.push([r,i]);}return o;}
 function tell(typed){
  if(!typed){g('xr').value=num(S.p[0]);g('xi').value=num(S.p[1]);}
+ KM.set(absx());KA.set(angle());g('mv').textContent=+absx().toPrecision(4);g('av').textContent=+angle().toFixed(2)+'°';
  const r=C.classify(S.L[0],S.L[1],S.t,20000),real=S.L[1]===0,o=orbit(400);let v,w,s='';
  const sure=r[0]!==2||real||C.reliable(S.L[0],S.L[1],S.t,r[2]);if(!sure)r[0]=0;
  const word=S.t<1?'The damped iteration':'The tower';
@@ -252,7 +284,7 @@ function load(){const q=new URLSearchParams(location.hash.slice(1)),n=(k,i)=>{co
  if(q.get('m')==='ln'||q.get('m')==='base')S.plane=q.get('m');if(n('c')!==null&&n('c',1)!==null&&n('w')>0){S.x=n('c');S.y=n('c',1);S.w=Math.min(60,Math.max(1e-11,n('w')));}
  if(n('t')>=.05&&n('t')<=1)S.t=n('t');if([300,600,2000,8000].includes(n('n')))S.N=n('n');if(C.PAL[q.get('k')]&&Object.hasOwn(C.PAL,q.get('k')))S.pal=q.get('k');
  if(n('l')!==null&&n('l',1)!==null){S.L=[n('l'),n('l',1)];S.p=[Math.exp(S.L[0])*Math.cos(S.L[1]),Math.exp(S.L[0])*Math.sin(S.L[1])];}}
-function sync(){g('pb').setAttribute('aria-pressed',S.plane==='base');g('pl').setAttribute('aria-pressed',S.plane==='ln');g('t').value=S.t;g('tv').textContent=S.t;g('N').value=S.N;g('pal').value=S.pal;g('curve').checked=S.curve;
+function sync(){g('pb').setAttribute('aria-pressed',S.plane==='base');g('pl').setAttribute('aria-pressed',S.plane==='ln');KT.set(S.t);g('tv').textContent=S.t;g('N').value=S.N;g('pal').value=S.pal;g('curve').checked=S.curve;
  const rgb=a=>'rgb('+a.map(Math.round).join()+')',P=C.PAL[S.pal];g('legend').innerHTML=P.per.map((c,i)=>`<span><i style="background:${rgb(c)}"></i>${i?(i===8?'9 or more':i+1):'converges (period 1)'}</span>`).join('')+`<span><i style="background:${rgb(P.esc[0])}"></i>out of range</span><span><i style="background:${rgb(P.und)}"></i>not decided</span>`;}
 let dt;const later=ms=>{clearTimeout(dt);dt=setTimeout(draw,ms);};
 function zoom(f,px,py){const W=cv.width,d=S.w/W,w=Math.min(60,Math.max(1e-11,S.w*f)),d2=w/W;px=px??W/2;py=py??cv.height/2;S.x+=(px-W/2)*(d-d2);S.y-=(py-cv.height/2)*(d-d2);S.w=w;preview();later(140);hash();}
@@ -272,7 +304,7 @@ function go(p){Object.assign(S,{plane:p[1],x:p[2],y:p[3],w:p[4]});S.p=[p[5],p[6]
 g('places').innerHTML=PLACES.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');g('places').onclick=e=>{const b=e.target.closest('button');if(b)go(PLACES[b.dataset.i]);};
 function plane(p){if(S.plane===p)return;S.plane=p;Object.assign(S,HOME[p]);shown=null;if(p==='base'&&Math.abs(S.L[1])>PI)S.L=C.toL(...S.p,'base');sync();tell();draw();hash();}
 g('pb').onclick=()=>plane('base');g('pl').onclick=()=>plane('ln');g('reset').onclick=()=>{Object.assign(S,HOME[S.plane]);draw();hash();};
-g('t').oninput=e=>{S.t=+e.target.value;g('tv').textContent=S.t;tell();overlay();later(120);hash();};g('N').onchange=e=>{S.N=+e.target.value;draw();hash();};g('pal').onchange=e=>{S.pal=e.target.value;sync();draw();hash();};g('curve').onchange=e=>{S.curve=e.target.checked;overlay();};
+g('N').onchange=e=>{S.N=+e.target.value;draw();hash();};g('pal').onchange=e=>{S.pal=e.target.value;sync();draw();hash();};g('curve').onchange=e=>{S.curve=e.target.checked;overlay();};
 for(const id of['xr','xi'])g(id).addEventListener('input',()=>{const f=s=>s.trim()===''?0:Number(s.trim().replace(',','.').replace('−','-')),a=f(g('xr').value),b=f(g('xi').value);if(!isFinite(a)||!isFinite(b)||(a===0&&b===0)){g('verdict').textContent='Enter a number other than 0';g('why').textContent=g('out').textContent=g('onote').textContent='';g('orbit').innerHTML='';return;}
  S.p=[a,b];S.L=C.toL(a,b,'base');tell(true);overlay();hash();});
 /* ---------- take away ---------- */
