@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ripple Detector · Paweł Garycki</title>
+<meta name="description" content="Does your curve ripple every time x doubles, or triples? A test for log-periodic waves that compares each ripple with independent noise and with wandering noise, and says so when noise explains it.">
+<link rel="canonical" href="https://garycki.com/mathematics/tools/ripple-detector.html">
+<meta property="og:title" content="Ripple Detector"><meta property="og:type" content="website">
+<meta property="og:description" content="A ripple that repeats with every doubling: real, or only noise? Test it.">
+<meta property="og:url" content="https://garycki.com/mathematics/tools/ripple-detector.html">
+<meta property="og:image" content="https://garycki.com/mathematics/tools/ripple-detector.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Paweł Garycki">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ripple Detector","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","url":"https://garycki.com/mathematics/tools/ripple-detector.html","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Paweł Garycki","identifier":"https://orcid.org/0009-0006-1172-6669"}}</script>
+<style>
+:root{--paper:#f6f7f9;--ink:#17202b;--muted:#56606c;--rule:#d9dee5;--math:#2f5d8a;--card:#fff;--s1:#3a7fce;--s2:#cf6428;--display:"Archivo",system-ui,sans-serif;--body:"Literata",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;--s1:#5b9be0;--s2:#d9733a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;--s1:#5b9be0;--s2:#d9733a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto}.text{max-width:720px}a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--math);outline-offset:3px}
+header{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:500 15px var(--display)}
+header .name{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}header a{text-decoration:none;color:var(--muted)}
+h1,h2{font-family:var(--display);line-height:1.2;text-wrap:balance}h1{font-size:clamp(26px,5vw,36px);margin:22px 0 6px}h2{font-size:20px;margin:34px 0 8px}
+.lede{font-size:18px;color:var(--muted);margin:0 0 16px;max-width:720px}
+
+button,select,input[type=text]{font:500 15px var(--display);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--math)}button[aria-pressed=true]{background:var(--math);border-color:var(--math);color:var(--paper)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}.kinds button{font:500 17px var(--body);min-height:44px}.kinds sup{font-size:.72em;line-height:0}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.col{display:grid;gap:16px;min-width:0}#verdict{margin-top:2px!important}.how h3{margin-top:2px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;min-width:0}
+.pars{display:flex;flex-wrap:wrap;gap:10px 14px}.par{display:grid;justify-items:center;gap:6px}.pars label{font:500 15px var(--mono);display:flex;align-items:center;gap:6px}.pars input{width:6.6em;font:500 16px var(--mono);padding:8px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center;font:500 13px var(--display);color:var(--muted)}.ex button{font:500 15px var(--body);padding:4px 10px;min-height:36px}
+#verdict{font:700 20px/1.25 var(--display);margin:18px 0 4px}.roots{list-style:none;margin:6px 0;padding:0}.roots li{padding:8px 0;border-top:1px solid var(--rule)}.roots b{font:500 20px var(--mono);overflow-wrap:anywhere}.roots span{display:block;font-size:14.5px;color:var(--muted)}
+.why{margin:0 0 8px;font-size:15.5px;color:var(--muted)}h3{font:700 16px var(--display);margin:18px 0 6px}
+.how p{margin:6px 0;font-size:16px}.f{font-size:18px;overflow-x:auto;white-space:nowrap;padding:4px 0}
+pre{font:13.5px/1.55 var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;overflow-x:auto;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#plot{width:100%;height:auto;display:block;touch-action:pan-y}#plot text{font:12px var(--mono);fill:var(--muted)}.key{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 15px var(--body);margin:0 0 6px}.key .k{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+#hover{font:13.5px var(--mono);color:var(--muted);min-height:22px;margin:4px 0 0}.note{font-size:14.5px;color:var(--muted);margin:8px 0 0}
+.knob{display:block;width:64px;height:64px;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.knob.on{cursor:grabbing}.knob svg{display:block;width:100%;height:100%}.knob path{fill:none;stroke-linecap:round;stroke-width:4}.knob .kt{stroke:var(--rule)}.knob .kf{stroke:var(--math)}.knob .kp{stroke:var(--math)}.knob .kc{fill:var(--paper);stroke:var(--rule)}.knob:hover .kc,.knob.on .kc{stroke:var(--math)}.knob:focus-visible{outline:2px solid var(--math);outline-offset:2px}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.col{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}}
+.pan{display:grid;grid-template-columns:1fr 1fr;gap:10px}.p{border:2px solid var(--rule);border-radius:6px;padding:8px 8px 6px;min-width:0;position:relative}.p.best{border-color:var(--math)}.p h3{margin:0;font-size:15px;line-height:1.25}.p h3 small{display:block;font:500 12.5px var(--display);color:var(--muted)}
+.p svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}.p text{font-family:var(--mono);fill:var(--muted)}.p .v{font:500 13.5px var(--mono);margin:2px 0 0;overflow-wrap:anywhere}.badge{position:absolute;right:-2px;top:-2px;background:var(--math);color:var(--paper);font:700 11.5px var(--display);padding:2px 7px;border-radius:0 5px 0 6px}
+textarea{width:100%;font:500 14px/1.45 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:10px;min-height:150px;resize:vertical}textarea:focus-visible{outline:2px solid var(--math);outline-offset:2px}
+.say{list-style:none;margin:10px 0 0;padding:0}.say li{border-top:1px solid var(--rule);padding:8px 0;font-size:16px}.say b{font:600 14px var(--display);display:block;color:var(--muted)}.pars{margin-top:12px}.par output{font:500 14px var(--mono);display:inline-block;min-width:6ch}#pan svg *{pointer-events:none}[hidden]{display:none!important}
+table{border-collapse:collapse;font-size:15px;width:100%}td,th{text-align:left;border-top:1px solid var(--rule);padding:6px 8px 6px 0;vertical-align:top}th{font:500 13px var(--display);color:var(--muted)}td:first-child{white-space:nowrap}
+.p.wide{grid-column:1/-1}.p svg{cursor:default}#p1 svg{cursor:crosshair}.app .pars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;max-width:400px}.app .par{display:grid;grid-template-columns:56px minmax(0,1fr);justify-items:start;align-items:center;gap:8px}.par .knob{width:56px;height:56px}.app .par label{display:block;font:500 13px/1.3 var(--display);color:var(--muted)}button:disabled{opacity:.5;cursor:default}.par output{display:block;color:var(--ink);font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.opts button,.look button{padding:5px 10px;min-height:36px}.look{border-top:1px solid var(--rule);margin-top:10px;padding-top:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.look .par{min-width:170px}#truth{font:600 15px var(--display);margin:0 0 8px;color:var(--ink)}#data{min-height:110px}
+</style></head><body><div class="wrap">
+<header><a class="name" href="../../index.html#mathematics">Paweł Garycki</a><a href="../../index.html#mathematics">Mathematics</a><a href="../../index.html#library">Library</a></header>
+<main>
+<h1>Ripple Detector</h1>
+<p class="lede">Some curves carry a wave that repeats each time x doubles, or triples. Noise can look exactly the same. Mix the two yourself and see how easily the eye is fooled, then test your own data.</p>
+<div class="kinds" id="mode" role="group" aria-label="What to look at"><button data-m="s" aria-pressed="true">Sandbox</button><button data-m="d" aria-pressed="false">Your own data</button></div>
+<div class="app"><div class="col"><div class="box o1">
+ <div id="sbox"><div class="pars" id="pars" style="margin-top:0"></div><div class="opts"><button id="new">New noise</button></div></div>
+ <div id="dbox" hidden><label for="data">Two columns, x and y (paste from a spreadsheet)</label><textarea id="data" spellcheck="false" autocapitalize="none"></textarea>
+  <div class="ex" id="ex"></div><p class="note" id="read"></p>
+  <div class="opts" id="opts" role="group" aria-label="How to read y"><button data-o="log">Power law: use ln y</button><button data-o="raw">Use y itself</button><button data-o="curve">Allow a curved trend</button></div></div>
+ <div class="look"><div class="par"><div id="k_f"></div><label>look at factor<output id="o_f"></output></label></div><button id="best">Best factor</button></div>
+</div><div class="box o3">
+ <p id="verdict" role="status"></p><p id="truth"></p><p class="why" id="why"></p>
+ <ul class="say" id="say"></ul>
+ <div class="row"><button id="csv">Download table (CSV)</button><button id="link">Copy link</button></div>
+</div></div><div class="col"><div class="box o2"><div class="pan" id="pan"></div></div>
+</div></div>
+<div class="text">
+<h2>What a log-periodic ripple is</h2>
+<p>A year repeats after equal steps of time. A log-periodic ripple repeats after equal <i>factors</i>: at 10, 20, 40, 80. On a logarithmic scale the waves are evenly spaced. Such ripples belong to things that look the same after one particular enlargement. The Cantor set repeats with every factor 3. Count the odd numbers in Pascal’s triangle, and the count ripples with every doubling of the rows.</p>
+<h2>Why noise fools the eye</h2>
+<p>Add up coin tosses and the sum wanders: up for a while, down for a while. After you subtract a trend, what remains looks like a slow wave, and always seems to fit one or two periods into the data. Huang, Johansen, Lee, Saleur and Sornette showed in 2000 that adding up noise is enough to produce convincing log-periodic ripples. The usual significance test does not notice, because it assumes that neighbouring points are independent.</p>
+<h2>How the test works</h2>
+<ul><li>A trend is fitted together with a wave, for every factor that gives at least two full waves in the data. The score is the share of the scatter about the trend that the wave explains.</li>
+<li>The same search is run on 499 sets of independent noise, at the same x values. Then on 499 sets of wandering noise, whose memory from point to point is matched to your data at distances 1, 2 and 4. The least favourable result counts.</li>
+<li>A ripple is announced only if at most 3 of the 499 sets score as high, in both comparisons. With four waves or more it must also appear in both halves of the data, with the same phase.</li>
+<li>An ordinary rhythm in equal steps of x is tried too. If it fits better, the page says so.</li></ul>
+<h2>What to expect</h2>
+<ul><li>In 50,000 simulated sets without a ripple, of ten different kinds, this test announced 7. The usual test alone would have passed four out of five sets of strongly wandering noise.</li>
+<li>The price is that it misses weak ripples. With 80 points over three powers of ten, a ripple as strong as the scatter around it was found in about two thirds of the sets. At twice that strength it was found every time.</li>
+<li>“No ripple” means that these data do not show one. It is no proof that there is none.</li>
+<li>If you try many ranges, trends or starting points for x and keep the best, the test no longer protects you. This page does not search for a critical point, for that reason.</li>
+<li>A ripple is a description of the data. It explains nothing by itself, and it is not a forecast.</li>
+<li>Everything runs in your browser; your data are not sent anywhere. A copied link contains them.</li></ul>
+<h2>Sources</h2>
+<p>Y. Huang, A. Johansen, M. W. Lee, H. Saleur and D. Sornette, Artifactual log-periodicity in finite size data: relevance for earthquake aftershocks, J. Geophys. Res. (2000), <a href="https://arxiv.org/abs/cond-mat/9911421">arXiv:cond-mat/9911421</a>. D. Sornette, Discrete scale invariance and complex dimensions, Phys. Rep. 297 (1998), 239–270.</p>
+</div></main>
+<footer>Paweł Garycki · independent researcher · <a href="https://orcid.org/0009-0006-1172-6669">ORCID 0009-0006-1172-6669</a></footer>
+</div>
+<script>
+// A rotary knob. Drag up/right or down/left, arrow keys (Shift: ten steps), Home/End, double click: start value.
+// o: {label,min,max,step,log,wrap,skip,start,text(v),input(v),end()} ; returns {set(v)} (display only, no callback)
+function knob(el,o){
+ const NS='http://www.w3.org/2000/svg',A0=-135,A1=135,cl=v=>Math.min(o.max,Math.max(o.min,v)),mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+ const to=v=>o.log?Math.log(cl(v)/o.min)/Math.log(o.max/o.min):(cl(v)-o.min)/(o.max-o.min),from=u=>o.log?o.min*Math.pow(o.max/o.min,u):o.min+u*(o.max-o.min);
+ const dec=Math.max(0,-Math.floor(Math.log10(o.step)+1e-9)),rnd=v=>+(Math.round(v/o.step)*o.step).toFixed(dec),pt=(a,r)=>[32+r*Math.sin(a*Math.PI/180),32-r*Math.cos(a*Math.PI/180)].map(x=>x.toFixed(2)).join(' ');
+ const arc=(a,b,r)=>'M'+pt(a,r)+'A'+r+' '+r+' 0 '+(Math.abs(b-a)>180?1:0)+' '+(b>a?1:0)+' '+pt(b,r);
+ const s=mk('svg',{viewBox:'0 0 64 64','aria-hidden':'true'}),track=mk('path',{class:'kt',d:arc(A0,A1,28)}),fill=mk('path',{class:'kf'}),cap=mk('circle',{class:'kc',cx:32,cy:32,r:20}),ptr=mk('path',{class:'kp'});s.append(track,fill,cap,ptr);el.append(s);
+ el.classList.add('knob');el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-label',o.label);el.setAttribute('aria-valuemin',o.min);el.setAttribute('aria-valuemax',o.max);
+ let v=o.start,u=to(v);const zero=!o.log&&o.min<0&&o.max>0?to(0):0;
+ function show(){const a=A0+to(v)*(A1-A0),z=A0+zero*(A1-A0);ptr.setAttribute('d','M'+pt(a,9)+'L'+pt(a,18));fill.setAttribute('d',Math.abs(a-z)<.5?'':arc(Math.min(a,z),Math.max(a,z),28));el.setAttribute('aria-valuenow',cl(v));el.setAttribute('aria-valuetext',o.text?o.text(v):String(v));}
+ function put(n,dir){n=rnd(cl(n));if(o.skip!==undefined&&n===o.skip)n=rnd(cl(n+(dir<0?-1:1)*o.step));if(n===v)return;v=n;show();o.input(v);}
+ let drag=null;
+ el.addEventListener('pointerdown',e=>{if(e.button)return;el.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};u=to(v);el.classList.add('on');});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-drag.x)-(e.clientY-drag.y);drag={x:e.clientX,y:e.clientY};if(!d)return;u+=d/(e.shiftKey?2200:220);if(o.wrap)u-=Math.floor(u);else u=Math.min(1,Math.max(0,u));put(from(u),d);});
+ const up=()=>{if(!drag)return;drag=null;el.classList.remove('on');o.end&&o.end();};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ let kt;const later=()=>{clearTimeout(kt);kt=setTimeout(()=>o.end&&o.end(),350);};
+ el.addEventListener('keydown',e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10}[e.key];if(d){const q=d*(e.shiftKey?10:1);let n=o.log?from(to(v)+q/200):cl(v)+q*o.step;if(o.log&&Math.abs(n-v)<o.step)n=v+Math.sign(q)*o.step;if(o.wrap&&n>o.max)n=o.min+(n-o.max);if(o.wrap&&n<o.min)n=o.max-(o.min-n);put(n,d);}else if(e.key==='Home')put(o.min,1);else if(e.key==='End')put(o.max,-1);else return;e.preventDefault();later();});
+ el.addEventListener('dblclick',()=>{put(o.start,1);o.end&&o.end();});
+ show();return{set(n){if(!isFinite(n))return;v=n;show();}};
+}
+
+// Log-periodic detector: numerics. v = trend(u) + A cos(2 pi c (u-u0)/U) + B sin(...), u = ln x, U = range of u, c = cycles over the data, factor = exp(U/c).
+function ripple(){
+const {log,exp,sqrt,abs,max,min,cos,sin,PI,ceil,floor}=Math;
+function rng(s){let a=s>>>0,h=null;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+ return()=>{if(h!==null){const r=h;h=null;return r;}let u=0;while(u<1e-12)u=f();const r=sqrt(-2*log(u)),t=2*PI*f();h=r*sin(t);return r*cos(t);};}
+const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s;};
+function orth(v,Q){v=Float64Array.from(v);const n0=sqrt(dot(v,v));for(let r=0;r<2;r++)for(const q of Q){const c=dot(q,v);for(let i=0;i<v.length;i++)v[i]-=c*q[i];}const n=sqrt(dot(v,v));if(!(n>1e-9*n0))return null;for(let i=0;i<v.length;i++)v[i]/=n;return v;}
+const CMIN=2,STEP=.2;
+// everything that depends on the x positions only
+function design(u,deg){
+ const n=u.length,u0=u[0],U=u[n-1]-u0,s=Array.from(u,t=>(t-u0)/U),T=[];for(let k=0;k<=deg;k++){const q=orth(s.map(t=>(2*t-1)**k),T);if(q)T.push(q);}
+ const cmax=max(CMIN+1,min(24,floor(n/4))),cs=[],B=[];for(let c=CMIN;c<=cmax+1e-9;c+=STEP){const b=pair(s,T,c);if(b){cs.push(+c.toFixed(6));B.push(b);}}
+ return{n,u0,U,s,T,cs,B,cmax};}
+function pair(s,T,c){const a=orth(s.map(t=>cos(2*PI*c*t)),T);if(!a)return null;const b=orth(s.map(t=>sin(2*PI*c*t)),[...T,a]);return b?[a,b]:null;}
+function detrend(D,v){const z=Float64Array.from(v);for(const q of D.T){const c=dot(q,z);for(let i=0;i<z.length;i++)z[i]-=c*q[i];}return z;}
+// share of the scatter about the trend that a ripple with c cycles explains
+const share=(D,z,S,c)=>{const b=pair(D.s,D.T,c);return b?(dot(b[0],z)**2+dot(b[1],z)**2)/S:0;};
+function scan(D,z){const S=dot(z,z),R=new Float64Array(D.cs.length);let k=0;if(S>0)for(let j=0;j<R.length;j++){const[a,b]=D.B[j];R[j]=(dot(a,z)**2+dot(b,z)**2)/S;if(R[j]>R[k])k=j;}return{R,k,S};}
+const LAG=[1,2,4],PHI=[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,.95,.98,1],rho=z=>{const S=dot(z,z);return LAG.map(l=>{let s=0;for(let i=l;i<z.length;i++)s+=z[i]*z[i-l];return S>0?s/S:0;});};
+// noise with memory phi from point to point; phi = 1: added-up noise
+function noise(g,n,phi){const e=new Float64Array(n);let s=phi<1?g():0;const w=phi<1?sqrt(1-phi*phi):1;for(let i=0;i<n;i++){if(i)s=phi*s+w*g();e[i]=s;}return e;}
+function memory(D,seed){const g=rng(seed),M=PHI.map(p=>{const a=[[],[],[]];for(let k=0;k<80;k++)rho(detrend(D,noise(g,D.n,p))).forEach((r,i)=>a[i].push(r));return a.map(x=>x.sort((p,q)=>p-q)[40]);});
+ return z=>{const r=rho(z);return[...new Set(LAG.map((_,i)=>{const k=M.findIndex(m=>m[i]>=r[i]);return k<0?1:PHI[k];}))];};}
+// distribution of the best share among noises of memory phi
+function nullmax(D,phi,B,seed){const g=rng(seed+floor(phi*1000)*7919),m=new Float64Array(B);for(let k=0;k<B;k++){const s=scan(D,detrend(D,noise(g,D.n,phi)));m[k]=s.R[s.k];}return m.sort();}
+const pval=(m,R)=>{let k=0;for(let i=m.length-1;i>=0&&m[i]>=R;i--)k++;return(k+1)/(m.length+1);},level=m=>m[ceil(.99*(m.length+1))-1];
+// amplitude and phase of the ripple with c cycles
+function wave(D,v,c){const X=[...D.T],a=D.s.map(t=>cos(2*PI*c*t)),b=D.s.map(t=>sin(2*PI*c*t)),z=detrend(D,v),A=detrend(D,a),B=detrend(D,b),aa=dot(A,A),bb=dot(B,B),ab=dot(A,B),d=aa*bb-ab*ab,p=(dot(A,z)*bb-dot(B,z)*ab)/d,q=(dot(B,z)*aa-dot(A,z)*ab)/d,z2=new Float64Array(D.n);
+ for(let i=0;i<D.n;i++)z2[i]=v[i]-p*a[i]-q*b[i];const tr=Float64Array.from(z2),rs=detrend(D,z2);for(let i=0;i<D.n;i++)tr[i]=z2[i]-rs[i];return{p,q,amp:sqrt(p*p+q*q),ph:Math.atan2(q,p),trend:tr,rest:rs};}
+// the same ripple in the lower and in the upper half of the range?
+function halves(D,v,c){if(c<4)return null;const o=[];for(const h of[0,1]){const ix=[...D.s.keys()].filter(i=>h?D.s[i]>=.5:D.s[i]<.5);if(ix.length<8)return null;const s=ix.map(i=>D.s[i]),z=ix.map(i=>v[i]),T=[];for(let k=0;k<2;k++){const q=orth(s.map(t=>(2*t-1)**k),T);if(q)T.push(q);}const E={s,T,n:s.length};const w=wave(E,z,c);if(!isFinite(w.amp))return null;o.push(w);}
+ let d=abs(o[0].ph-o[1].ph);d=min(d,2*PI-d);const r=min(o[0].amp,o[1].amp)/max(o[0].amp,o[1].amp);return{ok:d<PI/3&&r>1/3,shift:d*180/PI,ratio:r};}
+function peak(D,z){const s=scan(D,z);if(!(s.S>0))return{...s,c:D.cs[0],Rb:0};let a=max(CMIN,D.cs[s.k]-STEP),b=min(D.cmax,D.cs[s.k]+STEP),f=c=>share(D,z,s.S,c);for(let i=0;i<24;i++){const p=a+(b-a)*.382,q=a+(b-a)*.618;if(f(p)<f(q))a=p;else b=q;}const c=(a+b)/2;return{...s,c,Rb:max(f(c),s.R[s.k])};}
+// best share for an ordinary rhythm, equal steps of x instead of equal factors
+function plain(D,z,S){const x=Array.from(D.s,t=>exp(D.u0+D.U*t)),X=x[D.n-1]-x[0],E={s:x.map(t=>(t-x[0])/X),T:D.T};if(!D.pl){D.pl=[];for(let c=1;c<=D.cmax;c+=STEP){const b=pair(E.s,E.T,c);if(b)D.pl.push([c,b]);}}let R=0,k=1;for(const[c,b]of D.pl){const r=(dot(b[0],z)**2+dot(b[1],z)**2)/S;if(r>R){R=r;k=c;}}return{R,step:X/k,waves:k};}
+// full test
+function test(D,v,B=499,seed=20261222){
+ const z=detrend(D,v),P=peak(D,z),mv=max(...v.map(abs)),flat=P.S<=D.n*(1e-10*mv)**2+1e-300;if(flat)return{flat:true,D,z,P};
+ const ph=(D.mem=D.mem||memory(D,seed))(z);D.nul=D.nul||{};const N=p=>D.nul[p+'/'+B]=D.nul[p+'/'+B]||nullmax(D,p,B,seed),R=P.R[P.k],w=N(0),pw=pval(w,R);let pr=0,phi=0,lr=0;for(const p of new Set([0,...ph])){const m=N(p),q=pval(m,R);if(q>pr||(q===pr&&level(m)>lr)){pr=q;phi=p;lr=level(m);}}
+ const H=halves(D,v,P.c),X=plain(D,z,P.S);let v0=pw>=.01?'none':pr>=.01?'wander':H&&!H.ok?'halves':P.c<3?'few':'found';if((v0==='found'||v0==='few'||v0==='halves')&&X.R>P.Rb||X.R>.5&&X.R>P.Rb&&X.waves>=4)v0='periodic';else if(v0==='found'&&D.U<log(4))v0='narrow';
+ return{D,z,P,pw,pr,phi,B,plain:X,lw:level(w),lr,H,verdict:v0,factor:exp(D.U/P.c),lo:exp(D.U/(P.c+.25)),hi:exp(D.U/(P.c-.25)),wave:wave(D,v,P.c)};}
+return{CMIN,rng,design,detrend,scan,share,peak,wave,halves,test,noise,nullmax,rho,dot};
+}
+
+function parse(text){
+  const num=t=>{t=t.replace(/−|–/g,'-');if(/^[+-]?\d{1,3}(,\d{3}){2,}(\.\d+)?$/.test(t))t=t.replace(/,/g,'');else if(/^[+-]?\d*,\d+(e[+-]?\d+)?$/i.test(t))t=t.replace(',','.');return/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)?parseFloat(t):NaN;};
+  const rows=[],lines=String(text).split(/\r?\n/).map((s,i)=>[s.trim(),i+1]).filter(l=>l[0]);if(lines.length>5000)throw new Error('Please paste at most 5000 rows.');
+  lines.forEach(([l,n],i)=>{let t=/[\t;]/.test(l)?l.split(/\s*[\t;]\s*/):/,\s/.test(l)?l.split(/,\s+|\s+/):/\s/.test(l)?l.split(/\s+/):/^[^,]+,[^,]+$/.test(l)?l.split(','):[l];t=t.filter(s=>s!=='');const v=t.map(num);
+    if(v.length>2||v.some(z=>!isFinite(z))){if(i===0&&v.every(z=>!isFinite(z)))return;throw new Error('Line '+n+' is not one or two numbers: “'+l.slice(0,40)+'”.');}rows.push(v);});
+  if(!rows.length)throw new Error('Paste two columns: x and y.');
+  if(rows.some(r=>r.length!==rows[0].length))throw new Error('Some lines have one number and some have two.');
+  const d=rows[0].length===1?rows.map((r,i)=>[i+1,r[0]]):rows;if(d.length<16)throw new Error('At least 16 rows are needed; '+d.length+' found.');
+  d.sort((a,b)=>a[0]-b[0]);if(d[0][0]===d[d.length-1][0])throw new Error('All x are the same.');return d;
+}
+
+(function(){
+let wt;
+const G=ripple(),g=id=>document.getElementById(id),{abs,exp,log,max,min,PI}=Math,sup=t=>'<sup>'+t+'</sup>',minus=s=>String(s).replace(/-/g,'−'),sig=(v,d=3)=>minus(String(+v.toPrecision(d)));
+const odd=()=>{const o=[];let s=0,k=0;const N=[...new Set(Array.from({length:80},(_,i)=>Math.round(2**(3+8*i/79))))];for(const n of N){for(;k<n;k++)s+=2**k.toString(2).replace(/0/g,'').length;o.push(n+'\t'+s);}return o.join('\n');};
+const cantor=()=>Array.from({length:90},(_,i)=>{const x=Math.pow(3,-7+7*i/89);let t=x,y=0,h=.5;if(x>=1-1e-12)y=1;else for(let k=0;k<40;k++){t*=3;const d=Math.floor(t);t-=d;if(d===1){y+=h;break;}y+=h*(d/2);h/=2;}return+x.toPrecision(6)+'\t'+ +y.toPrecision(8);}).join('\n');
+const coins=()=>{const r=G.rng(COIN),o=[];let s=0;for(let i=1;i<=1000;i++){s+=r()>0?1:-1;o[i]=s;}return[...new Set(Array.from({length:100},(_,i)=>Math.round(1000**(i/99))))].map(n=>n+'\t'+o[n]).join('\n');},COIN=11;
+const season=()=>{const r=G.rng(8);return Array.from({length:96},(_,i)=>(i+1)+'\t'+(20+8*Math.sin(2*PI*(i+1)/12)+1.5*r()).toFixed(1)).join('\n');};
+const EX=[['Odd numbers in Pascal’s triangle',odd,'log'],['Cantor set',cantor,'log'],['Coin tosses, added up',coins,'raw'],['A yearly rhythm',season,'raw']];
+const N=80,U=log(1000),uS=Array.from({length:N},(_,i)=>U*i/(N-1)),KN={a:['ripple',0,30,1,8,' %'],r:['its factor',1.4,6,.01,2,''],s:['noise',0,30,1,8,' %'],m:['memory of the noise',0,.99,.01,0,'']};
+const S={m:'s',a:8,r:2,s:8,m0:0,seed:3,text:'',y:'log',deg:1,f:null};let V=null,view=null,turning=false,kn={},kf=null,cache={},dgn={};
+const get=k=>k==='m'?S.m0:S[k],put=(k,v)=>{if(k==='m')S.m0=v;else S[k]=v;};
+/* ---------- controls ---------- */
+g('pars').innerHTML=Object.keys(KN).map(k=>`<div class="par"><div id="k_${k}"></div><label>${KN[k][0]}<output id="o_${k}"></output></label></div>`).join('');
+for(const k in KN){const[l,a,b,st,s]=KN[k];kn[k]=knob(g('k_'+k),{label:{a:'Size of the ripple in percent',r:'Factor after which the ripple repeats',s:'Size of the noise in percent',m:'Memory of the noise, from 0 to 1'}[k],min:a,max:b,step:st,start:s,input:v=>{put(k,v);S.f=null;turning=k;run();},end:()=>{turning=false;run();}});}
+function lookKnob(D){const lo=exp(D.U/D.cmax),hi=exp(D.U/G.CMIN),id=lo+'/'+hi;if(lookKnob.id===id)return;lookKnob.id=id;const o=g('k_f'),n=o.cloneNode(false);o.replaceWith(n);n.className='';const st=Math.pow(10,Math.floor(Math.log10((lo-1)/3)));
+ kf=knob(n,{label:'Look at this factor',min:lo,max:hi,step:st,log:true,start:V.factor,input:v=>{S.f=min(hi,max(lo,v));turning='f';run();},end:()=>{turning=false;run();}});}
+/* ---------- compute ---------- */
+function data(){
+ if(S.m==='s'){const n=G.noise(G.rng(S.seed*7919+11),N,S.m0);return{u:uS,v:uS.map((t,i)=>(S.a*Math.cos(2*PI*t/log(S.r)+1)+S.s*n[i])/100),key:'s'};}
+ const d=parse(S.text);if(d.length<16)throw new Error('At least 16 rows are needed; '+d.length+' found.');if(d.length>1000)throw new Error('Please paste at most 1000 rows.');
+ if(!(d[0][0]>0))throw new Error('All x must be above 0. The factor from one x to the next has no meaning otherwise.');const pos=d.every(r=>r[1]>0);g('opts').children[0].disabled=!pos;if(!pos&&S.y==='log')S.y='raw';
+ const u=d.map(r=>log(r[0]));if(new Set(u).size<12)throw new Error('At least 12 different values of x are needed.');return{u,v:d.map(r=>S.y==='log'?log(r[1]):r[1]),key:d.map(r=>r[0]).join()+'/'+S.deg,d};}
+function run(){
+ for(const b of g('mode').children)b.setAttribute('aria-pressed',b.dataset.m===S.m);g('sbox').hidden=S.m!=='s';g('dbox').hidden=S.m!=='d';let I;
+ try{I=data();if(S.m==='d'){g('read').textContent=`Read ${I.d.length} rows, x from ${minus(I.d[0][0])} to ${minus(I.d[I.d.length-1][0])}.`;g('data').removeAttribute('aria-invalid');}}
+ catch(e){V=null;view=null;g('read').textContent=e.message;g('data').setAttribute('aria-invalid','true');g('verdict').textContent='Waiting for data';g('why').textContent=e.message;g('truth').textContent='';g('say').innerHTML=g('pan').innerHTML='';g('o_f').textContent='–';hash();return;}
+ for(const b of g('opts').children){const o=b.dataset.o;b.setAttribute('aria-pressed',o==='curve'?S.deg===2:S.y===o);}
+ if(dgn.key!==I.key)dgn={key:I.key,D:G.design(I.u,S.m==='s'?1:S.deg)};const D=dgn.D,id=I.key+'|'+I.v.join();let T=cache.id===id?cache.T:null;if(!T){T=G.test(D,I.v);cache={id,T};}
+ V={...I,...T,D};if(T.flat){V.factor=exp(D.U/D.cs[0]);V.wave={amp:0,p:0,q:0,trend:I.v};}lookKnob(D);
+ if(S.f!==null)S.f=min(exp(D.U/G.CMIN),max(exp(D.U/D.cmax),S.f));const c=S.f===null?(T.flat?D.cs[0]:T.P.c):D.U/log(S.f),w=T.flat?V.wave:S.f===null?T.wave:G.wave(D,I.v,c);V.c=c;V.w=w;V.sh=T.flat?0:S.f===null?T.P.Rb:G.share(D,T.z,T.P.S,c);
+ for(const k in KN){kn[k].set(get(k));g('o_'+k).textContent=get(k)+KN[k][5];}kf.set(exp(D.U/c));g('o_f').textContent=sig(exp(D.U/c),4);g('best').disabled=S.f===null;
+ words();draw();hash();}
+/* ---------- words ---------- */
+const sets=p=>{const k=Math.round(p*(V.B+1))-1;return`${k===0?'none':k} of ${V.B}`;},pc=v=>sig(100*v,2)+' %';
+function words(){
+ const F=V.flat?'':sig(V.factor,3),n=V.flat?0:V.P.c;let v,w,t='';
+ if(V.flat){v='No scatter at all';w='The points lie exactly on the trend, so there is nothing to test.';}
+ else{const best=`The best candidate has factor ${F} and explains ${pc(V.P.Rb)} of the scatter. `;
+  ({none:()=>{v='No ripple stands out';w=best+`Independent noise did as well in ${sets(V.pw)} simulated sets.`;},
+  wander:()=>{v='This could be wandering noise';w=best+`Independent noise reached that in ${sets(V.pw)} sets, and the usual test would call it significant. But noise that wanders as these data do reached it in ${sets(V.pr)}.`;},
+  halves:()=>{v='Not the same ripple in both halves';w=best+'But the wave in the lower half of the range does not continue in the upper half.';},
+  few:()=>{v='A bend, or two or three waves';w=best+`Noise rarely does that. But the data hold only ${sig(n,2)} waves, and an ordinary bend in the curve can look the same.`;},
+  periodic:()=>{v='An ordinary rhythm fits better';w=`A wave that repeats in equal steps of x, every ${sig(V.plain.step,3)}, explains ${pc(V.plain.R)} of the scatter. The best log-periodic one explains ${pc(V.P.Rb)}.`;},
+  narrow:()=>{v='There is a wave, but x covers too little';w=best+`The largest x is only ${sig(exp(V.D.U),3)} times the smallest. Over such a range, equal factors and equal steps look the same.`;},
+  found:()=>{v=`A ripple with factor ${F} stands out`;w=`It explains ${pc(V.P.Rb)} of the scatter. Of the simulated sets, ${sets(V.pw)} with independent noise and ${sets(V.pr)} with wandering noise did as well.`;}})[V.verdict]();}
+ if(S.m==='s'){t=S.a>0?`The truth: a ripple of ${S.a} % with factor ${S.r}`+(S.s>0?`, under ${S.s} % noise.`:', and no noise.'):S.s>0?'The truth: there is no ripple here. You see only noise.':'The truth: no ripple and no noise.';
+  if(S.a>0&&!V.flat&&V.verdict!=='found')t+=V.verdict==='few'?' Too few waves fit into the data to be sure.':' The test cannot tell it from noise.';if(S.a===0&&V.verdict==='found')t+=' This is a false alarm.';}
+ g('verdict').textContent=v;g('why').textContent=w;g('truth').textContent=t;const L=[];
+ if(!V.flat){const lg=S.m==='s'||S.y==='log',a=V.w.amp;L.push(['The wave you are looking at',`factor ${sig(exp(V.D.U/V.c),4)}, ${sig(V.c,3)} waves in the data, height ±${lg?pc(exp(a)-1):sig(a,3)}, explains ${pc(V.sh)} of the scatter`]);
+  L.push(['How finely the data can tell factors apart',`about from ${sig(V.lo,3)} to ${sig(V.hi,3)} around the best one, a quarter of a wave either way`]);
+  if(V.H)L.push(['Lower and upper half',V.H.ok?'the wave agrees in both halves':`the wave is shifted by ${Math.round(V.H.shift)}° between the halves, and one half has ${sig(V.H.ratio,2)} of the height of the other`]);}
+ g('say').innerHTML=L.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');}
+/* ---------- pictures ---------- */
+function ticks(a,b,n){const s=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(s))),q=s/m,st=(q<1.5?1:q<3.5?2:q<7.5?5:10)*m,o=[];for(let t=Math.ceil(a/st-1e-9)*st;t<=b+1e-9*st;t+=st)o.push(+t.toPrecision(12));return o;}
+function logticks(a,b){let o=[];for(let k=Math.floor(a/Math.LN10);k<=Math.ceil(b/Math.LN10);k++)for(const m of[1,2,5]){const u=log(m)+k*Math.LN10;if(u>=a-1e-9&&u<=b+1e-9)o.push([u,m*Math.pow(10,k),m]);}if(o.length>7)o=o.filter(t=>t[2]===1);if(o.length<2)o=ticks(exp(a),exp(b),4).map(t=>[log(t),t]);return o;}
+const tl=v=>{const a=abs(v);return a<1e-12?'0':a>=1e5||a<1e-3?minus(v.toExponential(0).replace('+','')):minus(+v.toPrecision(4));};
+function draw(){
+ const box=g('pan');if(!box.children.length)box.innerHTML=[['The data without their trend','each wave spans one factor'],['Score of every factor','dashed: 1 noise set in 100 gets higher'],['All waves laid over each other','a true ripple leaves one clear wave']].map(([a,b],i)=>`<div class="p${i?'':' wide'}" id="p${i}"><h3>${a}<small>${b}</small></h3><svg viewBox="0 0 ${i?260:540} ${i?180:200}" role="img" aria-label="${a}"></svg></div>`).join('');
+ const D=V.D,pct=S.m==='s'||S.y==='log',k=pct?100:1,res=V.v.map((t,i)=>(t-V.w.trend[i])*k),u=V.u,u1=u[0]+D.U,wv=t=>(V.w.p*Math.cos(2*PI*V.c*t)+V.w.q*Math.sin(2*PI*V.c*t))*k,mx=max(...res.map(abs),V.w.amp*k)*1.08||1;let M=mx;if(turning&&view)M=max(view,mx);view=M;
+ const frame=(i,W,H,x0,x1,y0,y1,xt,yt,body)=>{const svg=g('p'+i).querySelector('svg'),sc=svg.clientWidth/W||1,F=max(12,min(17,11/sc)),l=F*(i===1?2.6:3.4),B=F*1.9,X=x=>(l+4+(x-x0)/(x1-x0)*(W-l-12)).toFixed(1),Y=y=>(H-B-(y-y0)/(y1-y0)*(H-B-8)).toFixed(1);let s='';for(const t of yt)s+=`<line x1="${l}" x2="${W-4}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${l-4}" y="${+Y(t)+F/3}" text-anchor="end" font-size="${F}">${tl(t)}${i!==1&&pct&&t===yt[yt.length-1]?'%':''}</text>`;
+  let last=-99;for(const[t,w]of xt){const x=+X(t),h=String(w).length*F*.31;if(x-h<last+5||x+h>W+2)continue;last=x+h;s+=`<text x="${x}" y="${H-F*.45}" text-anchor="middle" font-size="${F}">${w}</text>`;}svg.innerHTML=s+body(X,Y,F);svg.dataset.g=[x0,x1,l+4,W-8,W].join();};
+ const yt=ticks(-M,M,3).filter(t=>abs(t)<=M),dots=(X,Y,f)=>u.length>400?`<path d="${res.map((r,i)=>'M'+X(f(i))+' '+Y(r)+'h.01').join('')}" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/>`:res.map((r,i)=>`<circle cx="${X(f(i))}" cy="${Y(r)}" r="3" fill="var(--s1)"/>`).join('');
+ frame(0,540,200,u[0],u1,-M,M,logticks(u[0],u1).map(t=>[t[0],tl(t[1])]),yt,(X,Y)=>{const n=max(200,Math.ceil(V.c*24)),q=[];for(let i=0;i<=n;i++)q.push(X(u[0]+D.U*i/n)+' '+Y(wv(i/n)));return`<path d="M${q.join('L')}" fill="none" stroke="var(--s2)" stroke-width="2.5"/>`+dots(X,Y,i=>u[i]);});
+ const cs=D.cs,ft=[];for(const f of[1.1,1.2,1.3,1.5,2,3,5,10,20,50,100,1000]){const c=D.U/log(f);if(c>=G.CMIN&&c<=D.cmax)ft.push([-c,f]);}if(ft.length<2)for(const c of[D.cmax,(D.cmax+G.CMIN)/2,G.CMIN])ft.push([-c,sig(exp(D.U/c),4)]);ft.sort((a,b)=>a[0]-b[0]);
+ frame(1,260,180,-D.cmax,-G.CMIN,0,1,ft,[0,.5,1],(X,Y,F)=>{const R=V.flat?cs.map(()=>0):[...V.P.R];let s=`<path d="M${cs.map((c,i)=>X(-c)+' '+Y(R[i])).join('L')}" fill="none" stroke="var(--math)" stroke-width="2"/>`;if(!V.flat){const l=(y,t,up)=>`<line x1="${X(-D.cmax)}" x2="${X(-G.CMIN)}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="${X(-D.cmax)}" y="${+Y(y)+(up?-4:F)}" font-size="${F*.92}">${t}</text>`;s+=V.lr>V.lw+.02?l(V.lr,'wandering noise',true)+l(V.lw,'independent noise',false):l(max(V.lw,V.lr),'noise',true);}
+  return s+`<line x1="${X(-V.c)}" x2="${X(-V.c)}" y1="${Y(0)}" y2="${Y(1)}" stroke="var(--s2)" stroke-width="1.5"/><circle cx="${X(-V.c)}" cy="${Y(V.sh)}" r="4.5" fill="var(--s2)"/>`;});
+ const f=exp(D.U/V.c),fr=t=>t-Math.floor(t);frame(2,260,180,0,1,-M,M,[[0,'1'],[.5,'×'+sig(Math.sqrt(f),3)],[.93,'×'+sig(f,3)]],yt,(X,Y)=>{const q=[];for(let i=0;i<=60;i++)q.push(X(i/60)+' '+Y(wv(i/60/V.c)));return dots(X,Y,i=>fr(D.s[i]*V.c))+`<path d="M${q.join('L')}" fill="none" stroke="var(--s2)" stroke-width="2.5"/>`;});}
+let held=null;const drag=e=>{if(!held||!V)return;const[x0,x1,l,r,W]=held.dataset.g.split(',').map(Number),b=held.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,c=-(x0+min(1,max(0,(x-l)/(r-l)))*(x1-x0));S.f=exp(V.D.U/c);turning='f';run();};
+g('pan').addEventListener('pointerdown',e=>{const s=e.target.closest('#p1 svg');if(s){held=s;try{s.setPointerCapture(e.pointerId);}catch(x){}drag(e);}});addEventListener('pointermove',drag);for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(held){held=null;turning=false;run();}});
+/* ---------- buttons, state ---------- */
+const reset=()=>{S.f=null;view=null;turning=false;run();};
+g('mode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===S.m)return;S.m=b.dataset.m;if(S.m==='d'&&!S.text)pick(0);g('data').value=S.text;reset();};
+function pick(i){S.text=EX[i][1]();S.y=EX[i][2];S.deg=1;g('data').value=S.text;}
+g('new').onclick=()=>{S.seed=S.seed%99999+1;S.f=null;reset();};g('best').onclick=()=>{S.f=null;run();};
+g('ex').innerHTML='<span>Try</span>'+EX.map((e,i)=>`<button data-i="${i}">${e[0]}</button>`).join('');g('ex').onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.i);reset();}};
+g('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o==='curve')S.deg=3-S.deg;else S.y=b.dataset.o;reset();};g('data').addEventListener('input',e=>{S.text=e.target.value;clearTimeout(wt);if(S.text.length>3000)wt=setTimeout(reset,150);else reset();});
+g('csv').onclick=()=>{if(!V)return;const a=document.createElement('a'),f=V.wave,c=V.c;a.href=URL.createObjectURL(new Blob(['x,'+(S.m==='s'||S.y==='log'?'ln_y':'y')+',trend,ripple\n'+V.u.map((u,i)=>[+exp(u).toPrecision(8),+V.v[i].toPrecision(8),+V.w.trend[i].toPrecision(8),+(V.w.p*Math.cos(2*PI*c*V.D.s[i])+V.w.q*Math.sin(2*PI*c*V.D.s[i])).toPrecision(8)].join()).join('\n')+'\n'],{type:'text/csv'}));a.download='ripple.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);};
+const link=()=>S.m==='s'?new URLSearchParams({a:S.a,r:S.r,s:S.s,m:S.m0,n:S.seed}).toString():'d='+encodeURIComponent(S.text.trim().replace(/\r?\n/g,'|').replace(/\t/g,' '))+'&y='+S.y+'&t='+S.deg;
+g('link').onclick=async()=>{const b=g('link'),h=link();let t='Copied';if(h.length>6000)t='Too much data for a link';else try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#'+h);}catch(e){t='Copying is blocked here';}b.textContent=t;setTimeout(()=>b.textContent='Copy link',2200);};
+function hash(){clearTimeout(hash.t);hash.t=setTimeout(()=>{try{history.replaceState(null,'',S.m==='s'?'#'+link():location.pathname+location.search);}catch(e){}},300);}
+function load(){let q;try{q=new URLSearchParams(location.hash.slice(1));}catch(e){return;}if(q.has('d')){S.m='d';S.text=q.get('d').slice(0,20000).replace(/\|/g,'\n');S.y=q.get('y')==='raw'?'raw':'log';S.deg=q.get('t')==='2'?2:1;g('data').value=S.text;return;}
+ if(['a','r','s','m','n'].some(k=>q.has(k)))S.m='s';for(const k in KN){const v=parseFloat(q.get(k));if(isFinite(v))put(k,min(KN[k][2],max(KN[k][1],v)));}const n=parseInt(q.get('n'));if(n>0&&n<1e5)S.seed=n;}
+addEventListener('hashchange',()=>{load();reset();});let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(run,150);});load();reset();
+})();
+
+</script></body></html>
