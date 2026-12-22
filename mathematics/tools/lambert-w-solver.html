@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lambert W Solver · Paweł Garycki</title>
+<meta name="description" content="Solves equations with the unknown in the exponent: x^x = a, x e^x = a, p^x = qx + r, x^n = b^x and more. Every real solution, the Lambert W formula with its steps, a plot, and Python or Wolfram code to copy.">
+<link rel="canonical" href="https://garycki.com/mathematics/tools/lambert-w-solver.html">
+<meta property="og:title" content="Lambert W Solver"><meta property="og:type" content="website">
+<meta property="og:description" content="When x sits in the exponent and outside it too: every real solution, the formula, the steps, and code to copy.">
+<meta property="og:url" content="https://garycki.com/mathematics/tools/lambert-w-solver.html">
+<meta property="og:image" content="https://garycki.com/mathematics/tools/lambert-w-solver.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Paweł Garycki">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lambert W Solver","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","url":"https://garycki.com/mathematics/tools/lambert-w-solver.html","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Paweł Garycki","identifier":"https://orcid.org/0009-0006-1172-6669"}}</script>
+<style>
+:root{--paper:#f6f7f9;--ink:#17202b;--muted:#56606c;--rule:#d9dee5;--math:#2f5d8a;--card:#fff;--s1:#3a7fce;--s2:#cf6428;--display:"Archivo",system-ui,sans-serif;--body:"Literata",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;--s1:#5b9be0;--s2:#d9733a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;--s1:#5b9be0;--s2:#d9733a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto}.text{max-width:720px}a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--math);outline-offset:3px}
+header{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:500 15px var(--display)}
+header .name{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}header a{text-decoration:none;color:var(--muted)}
+h1,h2{font-family:var(--display);line-height:1.2;text-wrap:balance}h1{font-size:clamp(26px,5vw,36px);margin:22px 0 6px}h2{font-size:20px;margin:34px 0 8px}
+.lede{font-size:18px;color:var(--muted);margin:0 0 16px;max-width:720px}
+
+button,select,input[type=text]{font:500 15px var(--display);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--math)}button[aria-pressed=true]{background:var(--math);border-color:var(--math);color:var(--paper)}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}.kinds button{font:500 17px var(--body);min-height:44px}.kinds sup{font-size:.72em;line-height:0}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;min-width:0}
+.pars{display:flex;flex-wrap:wrap;gap:10px 14px}.pars label{font:500 15px var(--mono);display:flex;align-items:center;gap:8px}.pars input{width:9.5em;font:500 16px var(--mono)}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center;font:500 13px var(--display);color:var(--muted)}.ex button{font:500 15px var(--body);padding:4px 10px;min-height:36px}
+#verdict{font:700 20px/1.25 var(--display);margin:18px 0 4px}.roots{list-style:none;margin:6px 0;padding:0}.roots li{padding:8px 0;border-top:1px solid var(--rule)}.roots b{font:500 20px var(--mono);overflow-wrap:anywhere}.roots span{display:block;font-size:14.5px;color:var(--muted)}
+.why{margin:0 0 8px;font-size:15.5px;color:var(--muted)}h3{font:700 16px var(--display);margin:18px 0 6px}
+.how p{margin:6px 0;font-size:16px}.f{font-size:18px;overflow-x:auto;white-space:nowrap;padding:4px 0}
+pre{font:13.5px/1.55 var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;overflow-x:auto;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#plot{width:100%;height:auto;display:block;touch-action:pan-y}#plot text{font:12px var(--mono);fill:var(--muted)}.key{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 15px var(--body);margin:0 0 6px}.key .k{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+#hover{font:13.5px var(--mono);color:var(--muted);min-height:22px;margin:4px 0 0}.note{font-size:14.5px;color:var(--muted);margin:8px 0 0}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="wrap">
+<header><a class="name" href="../../index.html#mathematics">Paweł Garycki</a><a href="../../index.html#mathematics">Mathematics</a><a href="../../index.html#library">Library</a></header>
+<main>
+<h1>Lambert W Solver</h1>
+<p class="lede">When <i>x</i> sits in the exponent and outside it too, ordinary algebra stops. One extra function, Lambert’s W, solves the equation. Choose a shape, type your numbers.</p>
+<div class="kinds" id="kinds" role="group" aria-label="Shape of the equation"></div>
+<div class="app"><div class="box">
+ <div class="pars" id="pars"></div>
+ <p class="note">You can type 2, −0.5, 1/e, sqrt(2), e^2, 3*10^-4, pi.</p>
+ <div class="ex" id="ex"></div>
+ <p id="verdict" role="status"></p><p class="why" id="why"></p>
+ <ul class="roots" id="roots"></ul>
+ <div id="cx"></div>
+ <div class="row"><button id="link">Copy link to this equation</button></div>
+</div>
+<div class="box"><div class="key" id="key"></div><svg id="plot" viewBox="0 0 520 330" role="img" aria-label="Both sides of the equation as curves; solutions are where they meet"></svg><p id="hover"></p>
+ <div class="how"><h3>How it is solved</h3><div id="how"></div></div>
+ <div id="codebox"><h3>Take it with you</h3><div class="row" id="tabs"><button data-c="python" aria-pressed="true">Python</button><button data-c="wolfram" aria-pressed="false">Wolfram</button><button id="copy">Copy code</button></div><pre id="code" tabindex="0"></pre></div>
+</div></div>
+<div class="text">
+<h2>What W is</h2>
+<p>W(z) is the number w with w·e<sup>w</sup> = z. For z ≥ 0 there is one real value. For −1/e &lt; z &lt; 0 there are two, called W<sub>0</sub> (above −1) and W<sub>−1</sub> (below −1); at z = −1/e they meet, and below that no real value is left. This is why these equations have two, one or no real solutions.</p>
+<h2>Where it stops</h2>
+<p>x<sup>x</sup> = a is one step with W. One storey higher, x<sup>x<sup>x</sup></sup> = a, no formula of this kind exists: the solution, as a function of a, is not in any tower of elementary and Lambert-type functions. (Single values can still be simple: a = 16 gives x = 2.) That is a theorem of mine, <a href="../results/super-roots-and-cycles.html">explained here</a>. The number itself is easy to compute, and the solver does it.</p>
+<p>What happens when you stack x for ever is another story: see <a href="../learn/infinite-power-tower.html">the infinite power tower</a> and the <a href="power-tower-explorer.html">Power Tower Explorer</a>.</p>
+<h2>How far to trust it</h2>
+<ul><li>All real solutions are listed, for the range of x named under the answer.</li>
+<li>Only digits that survive rounding are printed. Where two solutions nearly meet, that can be half of the usual 15.</li>
+<li>Your numbers are read as ordinary double-precision numbers. Everything runs in your browser; nothing is sent anywhere.</li></ul>
+<h2>Source</h2>
+<p>R. M. Corless, G. H. Gonnet, D. E. G. Hare, D. J. Jeffrey and D. E. Knuth, On the Lambert W function, Adv. Comput. Math. 5 (1996), 329–359.</p>
+</div></main>
+<footer>Paweł Garycki · independent researcher · <a href="https://orcid.org/0009-0006-1172-6669">ORCID 0009-0006-1172-6669</a></footer>
+</div>
+<script>
+// Lambert W Solver: numerics. All arguments z of W are carried as (sign, ln|z|), so nothing overflows.
+function solver(){
+const {exp,log,abs,sqrt,PI,max,min,floor,hypot,atan2,sign}=Math,EPS=2.3e-16;
+/* ---- numbers typed by people: 2, 1/e, sqrt(2), e^2, 3*10^-4, 2,5 ---- */
+function parse(src){
+  let s=String(src).trim().replace(/−|–/g,'-').replace(/×|·/g,'*').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/(\d),(\d)/g,'$1.$2'),i=0;
+  const bad=m=>{throw new Error(m);},ws=()=>{while(s[i]===' ')i++;};
+  if(!s)bad('Fill in every box.');
+  const FN={sqrt,ln:log,exp,log10:Math.log10};
+  function atom(){ws();let m;
+    if(s[i]==='('){i++;const v=sum();ws();if(s[i++]!==')')bad('A bracket is not closed.');return v;}
+    if((m=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i)))){i+=m[0].length;return parseFloat(m[0]);}
+    if((m=/^(sqrt|ln|exp|log10)/.exec(s.slice(i)))){i+=m[0].length;ws();if(m[0]==='sqrt'&&s[i]!=='('){return sqrt(atom());}if(s[i]!=='(')bad('Write '+m[0]+'( … ).');return FN[m[0]](atom());}
+    if(/^log/.test(s.slice(i)))bad('Write ln( … ) or log10( … ).');
+    if(s.startsWith('pi',i)){i+=2;return PI;}
+    if(s[i]==='e'){i++;return Math.E;}
+    bad(s[i]?'“'+s[i]+'” is not understood here.':'The number is not finished.');}
+  function pow(){const b=atom();ws();if(s[i]==='^'){i++;const e=unary();return Math.pow(b,e);}return b;}
+  function unary(){ws();if(s[i]==='-'){i++;return -unary();}if(s[i]==='+'){i++;return unary();}return pow();}
+  function prod(){let v=unary();for(;;){ws();if(s[i]==='*'){i++;v*=unary();}else if(s[i]==='/'){i++;v/=unary();}else if(s[i]&&/[(eps√l]/.test(s[i]))v*=pow();else return v;}}
+  function sum(){let v=prod();for(;;){ws();if(s[i]==='+'){i++;v+=prod();}else if(s[i]==='-'){i++;v-=prod();}else return v;}}
+  const v=sum();ws();if(i<s.length)bad('“'+s[i]+'” is not understood here.');
+  if(!isFinite(v))bad('That is not a finite real number.');return v;
+}
+/* ---- real W from sign and ln|z| : list of {k,w} ---- */
+function Wreal(sg,l,tol){
+  if(sg===0)return[{k:0,w:0}];
+  if(sg>0){let y=l>1?log(l):l;for(let i=0;i<100;i++){const e=exp(y),d=(y+e-l)/(1+e);y-=d;if(abs(d)<1e-16*(1+abs(y)))break;}return[{k:0,w:exp(y)}];}
+  const D=-1-l;if(D<-(tol||1e-15))return[];if(D<=(tol||1e-15))return[{k:0,w:-1,double:true}];
+  const g=y=>abs(y)<.02?y*y*(.5+y*(1/6+y*(1/24+y*(1/120+y/720)))):Math.expm1(y)-y;
+  const root=y=>{for(let i=0;i<300;i++){const d=(g(y)-D)/Math.expm1(y),n=y-d;if(!isFinite(n)||n===y)break;y=n;if(abs(d)<1e-16*abs(y))break;}return-exp(y);};
+  return[{k:0,w:root(-(D+min(1,sqrt(2*D))))},{k:-1,w:root(min(sqrt(2*D),log(1+2*D)+1))}];
+}
+/* all solutions of w e^w = z near branch k, z given by its complex logarithm: w + Ln w = ln z + 2 pi i k */
+function Wcomplex(lr,li,k){
+  const b=li+2*PI*k;for(const s of[0,1,2]){let r,i;if(s===0){const m=log(hypot(lr,b)||1e-9),a=atan2(b,lr);r=lr-m;i=b-a;}else if(s===1){const e=exp(min(lr,3));r=e*Math.cos(b);i=e*Math.sin(b);}else{r=-1;i=sign(b||1)*max(1,abs(b)-PI/2);}
+    for(let n=0;n<80;n++){const m=hypot(r,i);if(!(m>1e-300))break;const fr=r+log(m)-lr,fi=i+atan2(i,r)-b,gr=1+r/(m*m),gi=-i/(m*m),D=gr*gr+gi*gi;const dr=(fr*gr+fi*gi)/D,di=(fi*gr-fr*gi)/D;let q=1;if(hypot(dr,di)>2+m)q=(2+m)/hypot(dr,di);r-=q*dr;i-=q*di;if(hypot(dr,di)<4e-16*(1+hypot(r,i)))break;}
+    const m=hypot(r,i),fr=r+log(m)-lr,fi=i+atan2(i,r)-b;if(hypot(fr,fi)<1e-12*(1+hypot(lr,b)))return[r,i];}
+  return null;
+}
+const isInt=n=>n===Math.round(n);
+/* g: equation in a form without overflow -> [g, g', g'', rounding size of its terms] */
+const KINDS={
+ xx:{par:['a'],check:p=>p.a<=0?'For x > 0 the power xˣ is positive, so a must be positive.':0,
+  sets:p=>[{sg:sign(log(p.a)),l:log(abs(log(p.a))),x:w=>exp(w)}],pos:1,g:(x,p)=>[x*log(x)-log(p.a),log(x)+1,1/x,abs(x*log(x))+abs(log(p.a))],
+  L:(x,p)=>Math.pow(x,x),R:(x,p)=>p.a},
+ xlnx:{par:['a'],check:()=>0,sets:p=>[{sg:sign(p.a),l:log(abs(p.a)),x:w=>exp(w)}],pos:1,g:(x,p)=>[x*log(x)-p.a,log(x)+1,1/x,abs(x*log(x))+abs(p.a)],L:(x,p)=>x*log(x),R:(x,p)=>p.a},
+ xex:{par:['a'],check:()=>0,sets:p=>[{sg:sign(p.a),l:log(abs(p.a)),x:w=>w}],g:(x,p)=>[log(abs(x))+x-log(abs(p.a)),1/x+1,-1/(x*x),abs(log(abs(x)))+abs(x)+abs(log(abs(p.a)))],L:(x,p)=>x*exp(x),R:(x,p)=>p.a,
+  cx:p=>p.a===0?null:{logs:[[log(abs(p.a)),p.a<0?PI:0]],x:(r,i)=>[r,i]}},
+ line:{par:['p','q','r'],check:p=>p.p<=0?'The base p must be positive.':p.p===1?'With p = 1 the left side is always 1: an ordinary linear equation.':p.q===0?'With q = 0 there is no W: x = ln r / ln p.':0,
+  sets:p=>{const A=log(p.p);return[{sg:-sign(A*p.q),l:log(abs(A/p.q))-A*p.r/p.q,size:abs(A*p.r/p.q),x:w=>-p.r/p.q-w/A}];},
+  g:(x,p)=>{const A=log(p.p),e=exp(A*x),v=p.q*x+p.r,raw=[e-v,A*e-p.q,A*A*e,e*(1+abs(A*x))+abs(p.q*x)+abs(p.r)];if(!(v>1e-6*(abs(p.q*x)+abs(p.r))))return raw;const s=[A*x-log(v),A-p.q/v,p.q*p.q/(v*v),abs(A*x)+abs(log(v))+(abs(p.q*x)+abs(p.r))/v];return isFinite(raw[3])&&raw[3]/abs(raw[1])<s[3]/abs(s[1])?raw:s;},
+  L:(x,p)=>Math.pow(p.p,x),R:(x,p)=>p.q*x+p.r,cx:p=>{const A=log(p.p);return{logs:[[log(abs(A/p.q))-A*p.r/p.q,A*p.q>0?PI:0]],x:(r,i)=>[-p.r/p.q-r/A,-i/A]};}},
+ power:{par:['n','b'],check:p=>p.b<=0?'The base b must be positive.':p.b===1?'With b = 1 the right side is always 1: no W needed.':p.n===0?'With n = 0 the left side is always 1: no W needed.':0,
+  sets:p=>{const B=log(p.b),l=log(abs(B/p.n)),s=[{sg:-sign(B/p.n),l,x:w=>-p.n/B*w}];if(isInt(p.n)&&p.n%2===0)s.push({sg:sign(B/p.n),l,x:w=>-p.n/B*w,neg:1});return s;},
+  g:(x,p)=>[p.n*log(abs(x))-x*log(p.b),p.n/x-log(p.b),-p.n/(x*x),abs(p.n*log(abs(x)))+abs(x*log(p.b))],L:(x,p)=>Math.pow(x,p.n),R:(x,p)=>Math.pow(p.b,x),pos:p=>!isInt(p.n)},
+ mix:{par:['p','q','r'],check:p=>p.p===0||p.q===0?'p and q must not be zero.':0,sets:p=>[{sg:sign(p.p/p.q),l:log(abs(p.p/p.q))+p.r/p.q,size:abs(p.r/p.q),x:w=>p.q/p.p*w}],pos:1,
+  g:(x,p)=>[p.p*x+p.q*log(x)-p.r,p.p+p.q/x,-p.q/(x*x),abs(p.p*x)+abs(p.q*log(x))+abs(p.r)],L:(x,p)=>p.p*x+p.q*log(x),R:(x,p)=>p.r},
+ poly:{par:['n','c','a'],check:p=>!(isInt(p.n)&&p.n>=1&&p.n<=50)?'n must be a whole number from 1 to 50.':p.c===0?'With c = 0 there is no W: xⁿ = a.':0,
+  sets:p=>{if(p.a===0)return[{sg:0,l:-Infinity,x:()=>0}];const even=p.n%2===0;if(even&&p.a<0)return[];const l=log(abs(p.c/p.n))+log(abs(p.a))/p.n,x=w=>p.n/p.c*w,s=sign(p.c)*(even?1:sign(p.a));const o=[{sg:s,l,x,rs:even?1:sign(p.a)}];if(even)o.push({sg:-s,l,x,rs:-1});return o;},
+  g:(x,p)=>[p.n*log(abs(x))+p.c*x-log(abs(p.a)),p.n/x+p.c,-p.n/(x*x),abs(p.n*log(abs(x)))+abs(p.c*x)+abs(log(abs(p.a)))],L:(x,p)=>Math.pow(x,p.n)*exp(p.c*x),R:(x,p)=>p.a,
+  cx:p=>{if(p.a===0)return null;const logs=[];for(let j=0;j<p.n;j++){let t=((p.a<0?PI:0)+2*PI*j)/p.n+(p.c<0?PI:0);t=atan2(Math.sin(t),Math.cos(t));logs.push([log(abs(p.c/p.n))+log(abs(p.a))/p.n,t]);}return{logs,x:(r,i)=>[p.n/p.c*r,p.n/p.c*i]};}},
+ three:{par:['a'],check:p=>p.a<=0?'For x > 0 the tower is positive, so a must be positive.':0,sets:()=>[],pos:1,
+  g:(x,p)=>{const L=log(x),T=exp(x*L);return[T*L-log(p.a),T*((L+1)*L+1/x),NaN,abs(T*L)*(1+abs(x*L))+abs(log(p.a))];},L:(x,p)=>Math.pow(x,Math.pow(x,x)),R:(x,p)=>p.a}
+};
+function solve(kind,p){
+  const K=KINDS[kind],why=K.check(p);if(why)return{error:why};
+  const roots=[],args=[];
+  const add=(x,k,dbl,neg)=>{if(x===0){roots.push({x:0,k,digits:15,double:false});return;}
+    let g=K.g(x,p);for(let i=0;i<4&&!dbl;i++){const d=g[0]/g[1];if(!isFinite(d)||abs(d)>1e-3*abs(x))break;const y=x-d,h=K.g(y,p);if(!(abs(h[0])<=abs(g[0])))break;x=y;g=h;if(d===0)break;}
+    const eta=EPS*(g[3]+abs(g[1]*x)),err=dbl?sqrt(4*eta/abs(g[2])):4*eta/max(abs(g[1]),isFinite(g[2])?sqrt(2*abs(g[2])*eta):0);
+    roots.push({x,k,double:!!dbl,neg:!!neg,digits:max(1,min(15,floor(-Math.log10(err/abs(x)))))});};
+  if(kind==='three'){let a=-745,b=3;const f=y=>exp(exp(y)*y)*y-log(p.a);for(let i=0;i<200;i++){const m=(a+b)/2;f(m)<0?a=m:b=m;}add(exp((a+b)/2),null);}
+  else for(const s of K.sets(p)){args.push({sg:s.sg,l:s.l,neg:s.neg,rs:s.rs});for(const w of Wreal(s.sg,s.l,EPS*8*(1+(s.size||0)+abs(s.l))))add(s.x(w.w),w.k,w.double,s.neg);}
+  if(K.par.every(k=>isInt(p[k])))for(const q of roots){const y=Math.round(q.x),L=K.L(y,p);if(abs(q.x-y)<1e-9&&L===K.R(y,p)&&abs(L)<2**53&&kind!=='mix'&&kind!=='xlnx'&&kind!=='xex'&&!(kind==='poly'&&y)){q.x=y;q.exact=true;}}
+  roots.sort((a,b)=>a.x-b.x);
+  let complex=null;const C=K.cx&&K.cx(p);
+  if(C){const o=[];for(const[lr,li]of C.logs)for(let k=-7;k<=7;k++){const w=Wcomplex(lr,li,k);if(!w)continue;const z=C.x(...w),y=z[1];if(y>1e-7*(1+abs(z[0]))&&!o.some(q=>hypot(q[0]-z[0],q[1]-z[1])<1e-8*(1+hypot(...z))))o.push(z);}o.sort((a,b)=>a[1]-b[1]);complex=o.slice(0,4);}
+  return{roots,args,complex};
+}
+/* ---- code to take away ---- */
+const py=v=>Number.isInteger(v)&&Math.abs(v)>=1e15?v.toExponential():String(v),wl=v=>String(v).replace(/e\+?(-?\d+)/,'*^$1');
+function code(kind,p,res){
+  const j=res.roots.filter(r=>r.k!==null&&r.x!==0),ov=res.args.some(a=>a.sg&&abs(a.l)>690);
+  const w=(z,k)=>`lambertw(${z}, ${k}).real`,root=p.a<0?'-abs(a)**(1/n)':'a**(1/n)';
+  const F={xx:[k=>`exp(${w('log(a)',k)})`],xlnx:[k=>`exp(${w('a',k)})`],xex:[k=>w('a',k)],line:[k=>`-r/q - ${w('-log(p)/q * p**(-r/q)',k)}/log(p)`],
+   power:[k=>`-n/log(b) * ${w('-log(b)/n',k)}`,k=>`-n/log(b) * ${w('log(b)/n',k)}`],mix:[k=>`q/p * ${w('p/q * exp(r/q)',k)}`],
+   poly:[k=>`n/c * ${w('c/n * ('+root+')',k)}`,k=>`n/c * ${w('-c/n * ('+root+')',k)}`]}[kind];
+  if(!F||!j.length||ov)return null;
+  const alt=r=>kind==='power'?(r.neg?1:0):kind==='poly'&&p.n%2===0&&r.x<0?1:0,P=KINDS[kind].par;
+  const python='from numpy import exp, log\nfrom scipy.special import lambertw\n\n'+P.map(k=>k+' = '+py(p[k])).join('\n')+'\n'+j.map((r,i)=>'x'+(i+1)+' = '+F[alt(r)](r.k)).join('\n')+'\nprint('+j.map((r,i)=>'x'+(i+1)).join(', ')+')';
+  const W={xx:k=>`Exp[ProductLog[${k}, Log[a]]]`,xlnx:k=>`Exp[ProductLog[${k}, a]]`,xex:k=>`ProductLog[${k}, a]`,line:k=>`-r/q - ProductLog[${k}, -Log[p]/q*p^(-r/q)]/Log[p]`,power:(k,s)=>`-n/Log[b]*ProductLog[${k}, ${s?'':'-'}Log[b]/n]`,mix:k=>`q/p*ProductLog[${k}, p/q*Exp[r/q]]`,poly:(k,s)=>`n/c*ProductLog[${k}, ${s?'-':''}c/n*${p.a<0?'(-Abs[a]^(1/n))':'a^(1/n)'}]`}[kind];
+  const wolfram='With[{'+P.map(k=>k+' = '+wl(p[k])).join(', ')+'},\n N[{'+j.map(r=>W(r.k,alt(r)===1)).join(',\n    ')+'}]]';
+  return{python,wolfram};
+}
+return{parse,solve,code,Wreal,Wcomplex,KINDS};
+}
+
+(function(){
+const S=solver(),g=id=>document.getElementById(id),{abs,exp,log,max,min,PI}=Math,sup=t=>'<sup>'+t+'</sup>',X='<i>x</i>',W=(z,k)=>'W'+(k===undefined?'':'<sub>'+(k<0?'−1':k)+'</sub>')+'('+z+')';
+const UI={
+ xx:{t:X+sup(X)+' = a',d:{a:'2'},ex:[['2',{a:'2'}],['100',{a:'100'}],['0.7',{a:'0.7'}],['e^(-1/e)',{a:'e^(-1/e)'}]],f:X+' = e'+sup('W(ln a)'),z:'ln a',l:X+sup(X),r:'a',dom:'Range: x > 0. Negative whole numbers can also work, as in (−2)'+sup('−2')+' = 1/4; they are not searched.',
+  s:['Take logarithms: '+X+' ln '+X+' = ln a.','Write '+X+' = e'+sup('w')+': then w e'+sup('w')+' = ln a.','So w = W(ln a) and '+X+' = e'+sup('w')+'.']},
+ xex:{t:X+' e'+sup(X)+' = a',d:{a:'1'},ex:[['1',{a:'1'}],['-0.2',{a:'-0.2'}],['-1/e',{a:'-1/e'}],['10',{a:'10'}]],f:X+' = W(a)',z:'a',l:X+' e'+sup(X),r:'a',dom:'Range: all real x.',s:['This is the definition of W: '+X+' = W(a).']},
+ xlnx:{t:X+' ln '+X+' = a',d:{a:'5'},ex:[['5',{a:'5'}],['-0.3',{a:'-0.3'}],['1',{a:'1'}]],f:X+' = e'+sup('W(a)'),z:'a',l:X+' ln '+X,r:'a',dom:'Range: x > 0.',s:['Write '+X+' = e'+sup('w')+': then w e'+sup('w')+' = a.','So '+X+' = e'+sup('W(a)')+', which is also a / W(a) when a ≠ 0.']},
+ line:{t:'p'+sup(X)+' = q'+X+' + r',d:{p:'2',q:'5',r:'0'},ex:[['2^x = 5x',{p:'2',q:'5',r:'0'}],['2^x = x + 3',{p:'2',q:'1',r:'3'}],['e^-x = x',{p:'1/e',q:'1',r:'0'}],['2^x = x',{p:'2',q:'1',r:'0'}]],f:X+' = −r/q − W(−(ln p / q) p'+sup('−r/q')+') / ln p',z:'−(ln p / q) p'+sup('−r/q'),l:'p'+sup(X),r:'q'+X+' + r',dom:'Range: all real x.',
+  s:['Shift: u = '+X+' + r/q turns the right side into q u, so p'+sup('u')+' p'+sup('−r/q')+' = q u.','Multiply by −(ln p / q) p'+sup('−u')+': with w = −u ln p this reads w e'+sup('w')+' = −(ln p / q) p'+sup('−r/q')+'.','So u = −W(…) / ln p, and '+X+' = u − r/q.']},
+ power:{t:X+sup('n')+' = b'+sup(X),d:{n:'2',b:'2'},ex:[['x² = 2^x',{n:'2',b:'2'}],['x³ = 3^x',{n:'3',b:'3'}],['x^10 = e^x',{n:'10',b:'e'}],['x^e = e^x',{n:'e',b:'e'}]],f:X+' = −(n / ln b) W(−ln b / n)',z:'−ln b / n',l:X+sup('n'),r:'b'+sup(X),dom:'Range: x > 0, and x < 0 too when n is an even whole number (for odd n the two sides then have opposite signs).',
+  s:['Take logarithms for '+X+' > 0: n ln '+X+' = '+X+' ln b.','With w = −'+X+' ln b / n this reads w e'+sup('w')+' = −ln b / n.','For even n, the same steps with −'+X+' give the negative solutions: W(+ln b / n) in place of W(−ln b / n).']},
+ mix:{t:'p'+X+' + q ln '+X+' = r',d:{p:'1',q:'1',r:'0'},ex:[['x + ln x = 0',{p:'1',q:'1',r:'0'}],['x − 2 ln x = 1',{p:'1',q:'-2',r:'1'}],['x + ln x = 10',{p:'1',q:'1',r:'10'}]],f:X+' = (q/p) W((p/q) e'+sup('r/q')+')',z:'(p/q) e'+sup('r/q'),l:'p'+X+' + q ln '+X,r:'r',dom:'Range: x > 0.',
+  s:['Divide by q and exponentiate: '+X+' e'+sup('p'+X+'/q')+' = e'+sup('r/q')+'.','Multiply by p/q: with w = p'+X+'/q this reads w e'+sup('w')+' = (p/q) e'+sup('r/q')+'.','So '+X+' = (q/p) W(…).']},
+ poly:{t:X+sup('n')+' e'+sup('c'+X)+' = a',d:{n:'2',c:'1',a:'0.1'},ex:[['x² e^x = 0.1',{n:'2',c:'1',a:'0.1'}],['x³ e^-x = 1',{n:'3',c:'-1',a:'1'}],['x e^-x = 0.2',{n:'1',c:'-1',a:'0.2'}]],f:X+' = (n/c) W((c/n) a'+sup('1/n')+')',z:'(c/n) a'+sup('1/n'),l:X+sup('n')+' e'+sup('c'+X),r:'a',dom:'Range: all real x; n is a whole number.',
+  s:['Take the real n-th root: '+X+' e'+sup('c'+X+'/n')+' = a'+sup('1/n')+'. For even n both signs of the root count.','Multiply by c/n: with w = c'+X+'/n this reads w e'+sup('w')+' = (c/n) a'+sup('1/n')+'.','So '+X+' = (n/c) W(…).']},
+ three:{t:X+sup(X+sup(X))+' = a',d:{a:'2'},ex:[['2',{a:'2'}],['16',{a:'16'}],['0.5',{a:'0.5'}]],f:'No formula in a exists, even with W.',l:X+sup(X+sup(X)),r:'a',dom:'Range: x > 0. There the left side only rises, so there is exactly one solution.',
+  s:['For '+X+' > 0 the left side rises from 0 to infinity, so there is one solution. It is found by halving an interval.','As a function of a, it is no finite combination of elementary functions and W: <a href="../results/super-roots-and-cycles.html">the theorem</a>.']}};
+let kind='power',tab='python',res=null,par=null;
+const raw={};for(const k in UI)raw[k]={...UI[k].d};
+const lt=s=>s.replace(/\^([-\w.]+|\([^)]*\))/g,(m,e)=>sup(e.replace(/^\(|\)$/g,'').replace('-','−'))).replace(/-(?=[\d.])/g,'−').replace(/x/g,X);
+const show=(v,d)=>{if(v===0)return'0';let s=abs(v)>=1e9||abs(v)<1e-5?v.toExponential(max(0,d-1)):v.toPrecision(d);if(/e/.test(s)&&abs(v)<1e9&&abs(v)>=1e-5)s=String(+s);let[m,e]=s.split('e');if(m.includes('.'))m=m.replace(/0+$/,'').replace(/\.$/,'');return(m+(e?' · 10'+sup(String(+e).replace('-','−')):'')).replace(/^-/,'−');};
+const zval=a=>a.sg===0?'0':(a.sg<0?'−':'')+(abs(a.l)<600?show(exp(a.l),7).replace('−',''):'e'+sup(show(a.l,7)));
+function pars(){const u=UI[kind];g('pars').innerHTML=Object.keys(u.d).map(k=>`<label>${k} = <input type="text" id="p_${k}" data-k="${k}" autocomplete="off" autocapitalize="none" spellcheck="false"></label>`).join('');for(const k in u.d)g('p_'+k).value=raw[kind][k];
+ g('ex').innerHTML='<span>Try</span>'+u.ex.map((e,i)=>`<button data-i="${i}">${(Object.keys(u.d).length===1?u.t.replace(/= a$/,'= '):'')+lt(e[0])}</button>`).join('');
+ for(const b of g('kinds').children)b.setAttribute('aria-pressed',b.dataset.k===kind);}
+function fail(m,focus){g('verdict').textContent=m;for(const i of['why','roots','cx','how','key','plot','hover'])g(i).innerHTML='';g('codebox').hidden=true;res=null;}
+function run(){
+ const u=UI[kind];par={};
+ for(const k in u.d){const el=g('p_'+k);try{par[k]=S.parse(raw[kind][k]);el.removeAttribute('aria-invalid');}catch(e){el.setAttribute('aria-invalid','true');return fail(k+': '+e.message);}}
+ res=S.solve(kind,par);if(res.error)return fail(res.error);
+ const R=res.roots,n=R.length;g('verdict').textContent=['No real solution','One real solution','Two real solutions','Three real solutions'][n]||n+' real solutions';
+ g('roots').innerHTML=R.map(r=>{const from=r.k===null?'computed directly':r.double?'W₀ and W₋₁ meet here: a double solution':'from W<sub>'+(r.k<0?'−1':'0')+'</sub>'+(r.neg?', with +ln b / n':'');const few=r.digits<12?` · ${r.digits} reliable digits`:'';return`<li><b>x ${r.exact||r.x===0?'=':'≈'} ${show(r.x,r.digits)}</b><span>${from}${few}</span></li>`;}).join('');
+ let w='';if(kind!=='three'){if(!res.args.length)w='For even n the left side is never negative, so a negative a cannot be reached. ';for(const a of res.args){const z=zval(a);w+='The number inside W is '+z+(a.sg===0?'; W(0) = 0':a.sg>0?', positive: one real value of W':a.l<-1-1e-12?', between −1/e and 0: two real values of W':a.l>-1+1e-12?', below −1/e ≈ −0.3679: no real value of W':', which is −1/e: the two values of W meet')+'. ';}}
+ g('why').innerHTML=w+u.dom;
+ g('cx').innerHTML=res.complex&&res.complex.length?`<h3>Complex solutions</h3><p class="why">There are infinitely many. The ones nearest the real line, each with its mirror image:</p><pre>${res.complex.map(z=>'x ≈ '+show(z[0],10)+' ± '+show(z[1],10)+' i').join('\n')}</pre>`:'';
+ g('how').innerHTML='<p class="f">'+u.f+'</p>'+u.s.map(t=>'<p>'+t+'</p>').join('');
+ drawCode();plot();hash();}
+function drawCode(){const c=S.code(kind,par,res);g('codebox').hidden=!c;if(c)g('code').textContent=c[tab];for(const b of g('tabs').querySelectorAll('[data-c]'))b.setAttribute('aria-pressed',b.dataset.c===tab);}
+/* ---------- plot ---------- */
+let P=null;const nice=s=>{const m=Math.pow(10,Math.floor(Math.log10(s))),q=s/m;return(q<1.5?1:q<3.5?2:q<7.5?5:10)*m;};
+const tick=(v,st)=>{if(abs(v)<st*1e-6)return'0';return(abs(v)>=1e5||abs(v)<1e-3?v.toExponential(1):String(+v.toFixed(max(0,-Math.floor(Math.log10(st)+1e-9))))).replace('-','−');};
+function plot(){
+ const K=S.KINDS[kind],R=res.roots.map(r=>r.x),pos=K.pos===1||(typeof K.pos==='function'&&K.pos(par)),svg=g('plot');P=null;g('hover').textContent='';
+ const fL=x=>K.L(x,par),fR=x=>K.R(x,par);let a,b;
+ if(R.length){a=min(...R);b=max(...R);const s=max(b-a,.6*max(abs(a),abs(b)),1e-9*0+(max(abs(a),abs(b))||1)*.6);a-=s*.45;b+=s*.45;if(pos)a=max(a,0);}
+ else{let best=1e300,x0=1;for(let i=-800;i<=800;i++){const x=(pos?exp(i/160):i/40),d=abs(fL(x)-fR(x))/(1);if(isFinite(d)&&d<best){best=d;x0=x;}}a=x0-2*max(1,abs(x0)*.6);b=x0+2*max(1,abs(x0)*.6);if(pos)a=max(a,0);}
+ const N=600,xs=[],l=[],r=[];for(let i=0;i<=N;i++){const x=a+(b-a)*(i||(pos&&a===0?.002:0))/N;xs.push(x);l.push(fL(x));r.push(fR(x));}
+ const ry=R.map(fR).filter(isFinite);const env=xs.map((x,i)=>isFinite(l[i])&&isFinite(r[i])?[min(l[i],r[i]),max(l[i],r[i])]:null).filter(Boolean);
+ if(!env.length||(R.length&&!ry.length)){svg.innerHTML='<text x="260" y="165" text-anchor="middle">The values are too large to draw.</text>';g('key').innerHTML='';return;}
+ let lo,hi;if(ry.length){lo=min(...ry);hi=max(...ry);const q=env.map(e=>e[0]).sort((u,v)=>u-v),t=env.map(e=>e[1]).sort((u,v)=>u-v),s=max(hi-lo,max(abs(hi),abs(lo))*.6,1e-12*0+(max(abs(lo),abs(hi))?0:1));lo=max(lo-s*.5,min(q[0],lo-s*.1));hi=min(hi+s*.5,max(t[t.length-1],hi+s*.1));if(!(hi-lo>0)){lo-=1;hi+=1;}}
+ else{const c=env.map(e=>e[1]-e[0]),m=c.indexOf(min(...c)),y=(env[m][0]+env[m][1])/2,s=max(c[m]*1.6,abs(y)*.8,.5);lo=y-s;hi=y+s;}
+ const V={w:520,h:330,l:54,r:10,t:8,b:26},Xp=x=>V.l+(x-a)/(b-a)*(V.w-V.l-V.r),Yp=y=>V.h-V.b-(y-lo)/(hi-lo)*(V.h-V.t-V.b);let s='<clipPath id="cp"><rect x="'+V.l+'" y="'+V.t+'" width="'+(V.w-V.l-V.r)+'" height="'+(V.h-V.t-V.b)+'"/></clipPath>';
+ const sy=nice((hi-lo)/5),sx=nice((b-a)/6);for(let y=Math.ceil(lo/sy)*sy;y<=hi;y+=sy)s+=`<line x1="${V.l}" x2="${V.w-V.r}" y1="${Yp(y).toFixed(1)}" y2="${Yp(y).toFixed(1)}" stroke="var(--rule)"/><text x="${V.l-6}" y="${(Yp(y)+4).toFixed(1)}" text-anchor="end">${tick(y,sy)}</text>`;
+ for(let x=Math.ceil(a/sx)*sx;x<=b;x+=sx)s+=`<text x="${Xp(x).toFixed(1)}" y="${V.h-8}" text-anchor="middle">${tick(x,sx)}</text>`;
+ const path=f=>{let d='',on=false;f.forEach((y,i)=>{if(!isFinite(y)){on=false;return;}const q=max(-2e3,min(2e3,Yp(y)));d+=(on?'L':'M')+Xp(xs[i]).toFixed(1)+' '+q.toFixed(1);on=true;});return d;};
+ s+=`<g clip-path="url(#cp)" fill="none" stroke-width="2" stroke-linejoin="round"><path d="${path(r)}" stroke="var(--s2)"/><path d="${path(l)}" stroke="var(--s1)"/></g><line id="cross" y1="${V.t}" y2="${V.h-V.b}" stroke="var(--muted)" visibility="hidden"/>`;
+ s+=R.map(x=>isFinite(fR(x))?`<circle cx="${Xp(x).toFixed(1)}" cy="${Yp(fR(x)).toFixed(1)}" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`:'').join('');
+ svg.innerHTML=s;const u=UI[kind],fill=t=>t;g('key').innerHTML=`<span><i class="k" style="background:var(--s1)"></i>${fill(u.l)}</span><span><i class="k" style="background:var(--s2)"></i>${fill(u.r)}</span><span>● solutions</span>`;if(!R.length)g('key').lastChild.remove();
+ P={a,b,V,fL,fR};}
+g('plot').addEventListener('pointermove',e=>{if(!P)return;const q=g('plot').getBoundingClientRect(),px=(e.clientX-q.left)/q.width*P.V.w,x=P.a+(px-P.V.l)/(P.V.w-P.V.l-P.V.r)*(P.b-P.a),c=g('cross');if(!c)return;if(x<P.a||x>P.b){c.setAttribute('visibility','hidden');g('hover').textContent='';return;}
+ c.setAttribute('x1',px);c.setAttribute('x2',px);c.setAttribute('visibility','visible');const f=v=>isFinite(v)?show(v,5):'–';g('hover').innerHTML='x = '+show(x,4)+' · left side '+f(P.fL(x))+' · right side '+f(P.fR(x));});
+g('plot').addEventListener('pointerleave',()=>{const c=g('cross');if(c)c.setAttribute('visibility','hidden');g('hover').textContent='';});
+/* ---------- state ---------- */
+const view=()=>'e='+kind+Object.keys(UI[kind].d).map(k=>'&'+k+'='+encodeURIComponent(raw[kind][k])).join('');let ht;
+function hash(){clearTimeout(ht);ht=setTimeout(()=>{try{history.replaceState(null,'','#'+view());}catch(e){}},300);}
+function load(){let q;try{q=new URLSearchParams(location.hash.slice(1).replace(/\+/g,'%2B'));}catch(e){return;}const k=q.get('e');if(!k||!Object.hasOwn(UI,k))return;kind=k;for(const p in UI[k].d)if(q.has(p))raw[k][p]=q.get(p).slice(0,60);}
+g('kinds').innerHTML=Object.keys(UI).map(k=>`<button data-k="${k}">${UI[k].t}</button>`).join('');
+g('kinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;pars();run();}};
+g('pars').addEventListener('input',e=>{raw[kind][e.target.dataset.k]=e.target.value;run();});
+g('ex').onclick=e=>{const b=e.target.closest('button');if(b){raw[kind]={...UI[kind].ex[b.dataset.i][1]};pars();run();}};
+g('tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){tab=b.dataset.c;drawCode();}};
+async function copy(t,b,back){let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){}b.textContent=ok?'Copied':'Copying is blocked here';setTimeout(()=>b.textContent=back,2000);}
+g('copy').onclick=()=>copy(g('code').textContent,g('copy'),'Copy code');
+g('link').onclick=()=>{clearTimeout(ht);try{history.replaceState(null,'','#'+view());}catch(e){}copy(location.href.split('#')[0]+'#'+view(),g('link'),'Copy link to this equation');};
+addEventListener('hashchange',()=>{load();pars();run();});
+load();pars();run();
+})();
+
+</script></body></html>
