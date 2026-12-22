@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Power Tower Explorer · Paweł Garycki</title>
+<meta name="description" content="Interactive map of the infinite power tower x^x^x^... for complex x. See where it converges, where it cycles and with what period, zoom into the fractal boundary, read off limits and multipliers, and save pictures and data.">
+<link rel="canonical" href="https://garycki.com/mathematics/tools/power-tower-explorer.html">
+<meta property="og:title" content="Power Tower Explorer"><meta property="og:type" content="website">
+<meta property="og:description" content="x^x^x^… for every complex x: where it settles, where it cycles, where it runs away. Zoom, click, save.">
+<meta property="og:url" content="https://garycki.com/mathematics/tools/power-tower-explorer.html">
+<meta property="og:image" content="https://garycki.com/mathematics/tools/power-tower-explorer.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Paweł Garycki">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Power Tower Explorer","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","url":"https://garycki.com/mathematics/tools/power-tower-explorer.html","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Paweł Garycki","identifier":"https://orcid.org/0009-0006-1172-6669"}}</script>
+<style>
+:root{--paper:#f6f7f9;--ink:#17202b;--muted:#56606c;--rule:#d9dee5;--math:#2f5d8a;--card:#fff;--display:"Archivo",system-ui,sans-serif;--body:"Literata",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto}.text{max-width:720px}a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--math);outline-offset:3px}
+header{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:500 15px var(--display)}
+header .name{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}header a{text-decoration:none;color:var(--muted)}
+h1,h2{font-family:var(--display);line-height:1.2;text-wrap:balance}h1{font-size:clamp(26px,5vw,36px);margin:22px 0 6px}h2{font-size:20px;margin:34px 0 8px}
+.lede{font-size:18px;color:var(--muted);margin:0 0 16px;max-width:720px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.top{grid-column:1;min-width:0}.side{grid-column:2;grid-row:1/span 2}.ctl{grid-column:1;min-width:0}.app{grid-template-rows:auto 1fr}
+.map{position:relative;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#0b111c}
+.map canvas{display:block;width:100%;height:clamp(320px,62vh,640px);touch-action:none;cursor:crosshair}
+#over{position:absolute;inset:0;pointer-events:none}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+button,select,input[type=text]{font:500 15px var(--display);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;min-height:40px}
+button{cursor:pointer}button:hover{border-color:var(--math)}button[aria-pressed=true]{background:var(--math);border-color:var(--math);color:var(--paper)}
+.zoom button{width:40px;padding:0;font-size:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:12px 0 0}.bar label,.lab{font:500 13px var(--display);color:var(--muted);display:grid;gap:4px}
+.seg{display:flex}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+input[type=range]{accent-color:var(--math);width:170px;height:40px;margin:0}label.chk{display:flex;gap:8px;align-items:center;min-height:40px;color:var(--ink);font-size:15px}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin:0}.places button{font-size:14px;padding:6px 10px;min-height:36px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font:500 13px var(--display);color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:3px;border:1px solid var(--rule)}
+.side{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;min-width:0}
+.xin{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xin input{width:100%;min-width:0;font:500 15px var(--mono);padding:6px 8px}
+.verdict{font:700 20px/1.25 var(--display);margin:14px 0 4px}.why{margin:0 0 8px;font-size:15.5px;color:var(--muted)}
+.out{font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}#orbit{width:100%;height:auto;display:block}#orbit text{font:11px var(--mono);fill:var(--muted)}
+.note{font-size:14.5px;color:var(--muted);margin:8px 0 0}#status{font:500 13px var(--display);color:var(--muted);min-height:20px;margin:8px 0 0}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side,.ctl{grid-column:1;grid-row:auto}.map canvas{height:min(56vh,440px)}}
+</style></head><body><div class="wrap">
+<header><a class="name" href="../../index.html#mathematics">Paweł Garycki</a><a href="../../index.html#mathematics">Mathematics</a><a href="../../index.html#library">Library</a></header>
+<main>
+<h1>Power Tower Explorer</h1>
+<p class="lede">Take a number <i>x</i> and build x, x<sup>x</sup>, x<sup>x<sup>x</sup></sup>, … Each point of this map is one complex <i>x</i>, coloured by what its tower does in the end. Click a point to follow its tower.</p>
+<div class="app"><div class="top">
+ <div class="map"><canvas id="map" tabindex="0" role="application" aria-label="Map of the complex plane. Click to choose x, drag to move, scroll or pinch to zoom. Arrow keys move, plus and minus zoom."></canvas><canvas id="over"></canvas>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
+ <p id="status" role="status"></p>
+ <div class="legend" id="legend"></div>
+</div>
+<div class="side">
+ <div class="xin"><label class="lab">Real part of x<input id="xr" type="text" inputmode="text" autocomplete="off"></label><label class="lab">Imaginary part<input id="xi" type="text" inputmode="text" autocomplete="off"></label></div>
+ <p class="verdict" id="verdict"></p><p class="why" id="why"></p><pre class="out" id="out"></pre>
+ <svg id="orbit" viewBox="0 0 320 210" role="img" aria-label="The terms of the tower"></svg>
+ <p class="note" id="onote"></p>
+ <div class="bar"><button id="csv">Download terms (CSV)</button></div>
+</div>
+<div class="ctl">
+ <div class="places" id="places" aria-label="Places to visit"></div>
+ <div class="bar">
+  <div class="lab">The map shows<div class="seg"><button id="pb" aria-pressed="true">x</button><button id="pl" aria-pressed="false">ln x</button></div></div>
+  <label><span>Damping: step t = <span id="tv">1</span></span><input id="t" type="range" min="0.05" max="1" step="0.01" value="1"></label>
+  <label>Terms, at most<select id="N"><option>300</option><option selected>600</option><option>2000</option><option>8000</option></select></label>
+  <label>Colours<select id="pal"><option value="night">Night</option><option value="paper">Paper</option></select></label>
+  <label class="chk"><input id="curve" type="checkbox" checked> Neutral curve</label>
+ </div>
+ <div class="bar"><label>Picture<select id="size"><option value="1920">1920 px wide</option><option value="3840">3840 px wide</option></select></label><button id="save">Save picture</button><button id="link">Copy link to this view</button><button id="reset">Whole map</button></div>
+</div>
+</div>
+<div class="text">
+<h2>Reading the map</h2>
+<p>In the region of period 1 the tower converges. In a region of period 2, 3, 4, … it ends up visiting that many numbers in turn. The shade shows the multiplier: pale means very fast approach, deep means slow, close to the border. In the dark striped regions the terms outgrow the computer’s number range.</p>
+<p>The neutral curve is where the fixed point stops attracting. For the plain tower it is x = exp(λe<sup>−λ</sup>) with |λ| = 1. It crosses the real line at e<sup>1/e</sup> ≈ 1.4447 and e<sup>−e</sup> ≈ 0.0660, the two ends of <a href="../learn/infinite-power-tower.html">Euler’s window</a>.</p>
+<h2>What damping does</h2>
+<p>Set the step <i>t</i> below 1 and each term moves only part of the way: z becomes (1 − t)z + t·x<sup>z</sup>. The solutions of x<sup>z</sup> = z stay where they were, but more of them attract. For real x below e<sup>−e</sup>, where the tower oscillates for ever, a smaller step finds the solution. The same trick rescues many fixed-point computations outside this subject.</p>
+<h2>How far to trust it</h2>
+<ul><li>Everything is computed in double precision in your browser; nothing is sent anywhere. Zooming stops at a width of 10<sup>−11</sup>.</li>
+<li>x<sup>z</sup> means exp(z ln x). The x map uses the principal logarithm, so there is a seam along the negative real axis. The ln x map has no seam; beyond |Im ln x| = π it shows other branches.</li>
+<li>“Out of range” means a term with size above about 10<sup>304</sup>. For complex x that is not a proof of divergence: such an orbit may come back. In the striped regions the orbits are chaotic, and single pixels there depend on rounding.</li>
+<li>Periods are found numerically. Near borders, raise the number of terms.</li></ul>
+<h2>Sources</h2>
+<p>The convergence region is classical: W. J. Thron, Proc. Amer. Math. Soc. 8 (1957); D. L. Shell, Proc. Amer. Math. Soc. 13 (1962); I. N. Baker and P. J. Rippon, Ann. Acad. Sci. Fenn. Ser. A I Math. 8 (1983). The real case goes back to Euler.</p>
+</div></main>
+<footer>Paweł Garycki · independent researcher · <a href="https://orcid.org/0009-0006-1172-6669">ORCID 0009-0006-1172-6669</a></footer>
+</div>
+<script>
+// Numerics of the Power Tower Explorer. z -> (1-t) z + t exp(L z), L = ln x, started at z = 1. Double precision.
+function core(){
+const {exp,cos,sin,log,hypot,atan2,PI,round,sqrt,min,max,floor}=Math;
+// bound for the rounding error of the next term, given the error e of this one and the derivative g there
+const grow=(e,gr,gi,zr,zi,Lr,Li)=>{const G=hypot(gr,gi);return e*G+2.3e-16*(1+hypot(zr,zi)+G*(1+hypot(zr,zi)));};
+// how far rounding has spoiled the first n terms: true while the terms still have at least 3 correct digits
+function reliable(Lr,Li,t,n){let zr=1,zi=0,e=0;const s=1-t;for(let k=0;k<n;k++){const a=Lr*zr-Li*zi,b=Lr*zi+Li*zr;if(!(a<700))break;
+  const x=t*exp(a),r=x*cos(b),i=x*sin(b);e=grow(e,s+Lr*r-Li*i,Lr*i+Li*r,zr,zi,Lr,Li);zr=s*zr+r;zi=s*zi+i;if(!(e<1e-3*(1+hypot(zr,zi))))return false;}return true;}
+// classify: [kind, period, n, |multiplier|, zr, zi]; kind 0 undecided, 1 cycle, 2 left the range of double arithmetic
+function classify(Lr,Li,t,N){
+  let zr=1,zi=0,rr=1,ri=0,rn=0,next=8;const s=1-t;
+  for(let n=1;n<=N;n++){
+    const a=Lr*zr-Li*zi,b=Lr*zi+Li*zr;if(!(a<700))return[2,0,n,0,zr,zi];
+    const e=t*exp(a);zr=s*zr+e*cos(b);zi=s*zi+e*sin(b);
+    const d=Math.abs(zr-rr)+Math.abs(zi-ri);
+    if(d<1e-12*(1+Math.abs(zr)+Math.abs(zi))){
+      let p=n-rn,ur=zr,ui=zi,q=0,mr=1,mi=0,er0=0; // smallest true period among 1..p, and the multiplier
+      for(let k=1;k<=p;k++){
+        const a=Lr*ur-Li*ui,b=Lr*ui+Li*ur;if(!(a<700))return[2,0,n,0,zr,zi];const e=t*exp(a),er=e*cos(b),ei=e*sin(b);
+        const gr=s+Lr*er-Li*ei,gi=Lr*ei+Li*er,m=mr*gr-mi*gi;mi=mr*gi+mi*gr;mr=m;
+        er0=grow(er0,gr,gi,ur,ui,Lr,Li);ur=s*ur+er;ui=s*ui+ei;
+        if(Math.abs(ur-zr)+Math.abs(ui-zi)<1e-6*(1+Math.abs(zr)+Math.abs(zi))){q=k;break;}
+      }
+      if(!(er0<1e-5*(1+Math.abs(zr)+Math.abs(zi))))return[0,0,n,0,zr,zi]; // rounding, not the tower, closed this cycle
+      return[1,q||p,n,hypot(mr,mi),zr,zi];
+    }
+    if(n===next){rr=zr;ri=zi;rn=n;next=floor(next*1.6)+1;}
+  }
+  return finish(Lr,Li,t,N,zr,zi);
+}
+// Undecided after N terms (slow approach near a boundary): look for an attracting cycle next to the orbit with Newton's method.
+function finish(Lr,Li,t,N,z0,y0){
+  const s=1-t;
+  for(let p=1;p<=9;p++){
+    let zr=z0,zi=y0,ok=false,mr=1,mi=0;
+    for(let k=0;k<12;k++){
+      let ur=zr,ui=zi;mr=1;mi=0;
+      for(let j=0;j<p;j++){const a=Lr*ur-Li*ui,b=Lr*ui+Li*ur;if(!(a<300)){k=99;break;}
+        const e=t*exp(a),er=e*cos(b),ei=e*sin(b),gr=s+Lr*er-Li*ei,gi=Lr*ei+Li*er,m=mr*gr-mi*gi;mi=mr*gi+mi*gr;mr=m;ur=s*ur+er;ui=s*ui+ei;}
+      if(k>90)break;
+      const fr=ur-zr,fi=ui-zi,dr=mr-1,di=mi,D=dr*dr+di*di;if(!(D>1e-24))break;
+      const hr=(fr*dr+fi*di)/D,hi=(fi*dr-fr*di)/D;zr-=hr;zi-=hi;
+      if(!(Math.abs(zr-z0)+Math.abs(zi-y0)<.5))break;
+      if(Math.abs(hr)+Math.abs(hi)<1e-12*(1+Math.abs(zr)+Math.abs(zi))){ok=true;break;}
+    }
+    if(ok&&hypot(mr,mi)<1)return[1,p,N,hypot(mr,mi),zr,zi];
+  }
+  return[0,0,N,0,z0,y0];
+}
+const PAL={
+ night:{esc:[[9,13,24],[52,66,98]],und:[120,126,138],per:[[246,214,140],[78,151,226],[235,110,72],[92,190,140],[176,120,224],[232,100,150],[70,192,205],[205,196,80],[190,150,120]]},
+ paper:{esc:[[252,251,247],[206,205,198]],und:[150,150,150],per:[[36,74,120],[200,92,38],[34,128,98],[142,74,160],[176,140,20],[190,56,92],[30,130,160],[110,120,40],[120,90,70]]}};
+function colour(r,pal){
+  const P=PAL[pal];if(r[0]===0)return P.und;
+  if(r[0]===2){const k=min(1,log(r[2])/log(60)),a=P.esc[0],b=P.esc[1];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];}
+  const c=P.per[min(r[1],9)-1],m=min(1,r[3]);
+  if(pal==='night'){const f=1-.72*m**3,g=.28*(1-m)**2;return c.map(v=>v*f+(255-v*f)*g);}
+  const g=.62*(1-m)**1.5;return c.map(v=>v+(255-v)*g);
+}
+const toL=(re,im,plane)=>plane==='ln'?[re,im]:[log(hypot(re,im)),atan2(im,re)];
+// job: {x0,y0,d (units per pixel),w,row0,rows,step,ss,plane,t,N,pal}
+function tile(j){
+  const W=Math.ceil(j.w/j.step),H=Math.ceil(j.rows/j.step),out=new Uint8ClampedArray(W*H*4),s=j.ss||1;
+  const at=(u,v)=>{const L=toL(j.x0+u*j.step*j.d,j.y0-(j.row0+v*j.step)*j.d,j.plane);return colour(classify(L[0],L[1],j.t,j.N),j.pal);};
+  const one=new Float32Array(W*(H+2)*3),lo=s>1?-1:0,hi=s>1?H+1:H; // one sample per pixel, with a border row for the edge test
+  for(let v=lo;v<hi;v++)for(let u=0;u<W;u++){const c=at(u+.5,v+.5),k=3*((v+1)*W+u);one[k]=c[0];one[k+1]=c[1];one[k+2]=c[2];}
+  const df=(a,b)=>Math.abs(one[a]-one[b])+Math.abs(one[a+1]-one[b+1])+Math.abs(one[a+2]-one[b+2]);
+  for(let v=0;v<H;v++)for(let u=0;u<W;u++){const k=3*((v+1)*W+u),o=4*(v*W+u);let R=one[k],G=one[k+1],B=one[k+2];
+    if(s>1&&max(df(k,k-3*W),df(k,k+3*W),u?df(k,k-3):0,u<W-1?df(k,k+3):0)>18){ // smooth only where neighbours differ
+      R=G=B=0;for(let q=0;q<s;q++)for(let p=0;p<s;p++){const c=at(u+(p+.5)/s,v+(q+.5)/s);R+=c[0];G+=c[1];B+=c[2];}R/=s*s;G/=s*s;B/=s*s;}
+    out[o]=R;out[o+1]=G;out[o+2]=B;out[o+3]=255;}
+  return{buf:out,W,H};
+}
+// curve where a fixed point is neutral: lambda = 1-(1-e^{i a})/t, L = lambda e^{-lambda}
+function neutral(t,n){const o=[];for(let i=0;i<=n;i++){const a=2*PI*i/n,x=1-(1-cos(a))/t,y=sin(a)/t,e=exp(-x),c=cos(y),s=sin(y);o.push([e*(x*c+y*s),e*(y*c-x*s)]);}return o;}
+return{classify,reliable,colour,tile,toL,neutral,PAL};
+}
+
+(function(){
+const C=core(),g=id=>document.getElementById(id),E=Math.E,PI=Math.PI,cv=g('map'),ov=g('over'),cx=cv.getContext('2d'),ox=ov.getContext('2d');
+const HOME={base:{x:.6,y:0,w:9},ln:{x:0,y:0,w:14}};
+const S={plane:'base',x:.6,y:0,w:9,t:1,N:600,pal:'night',curve:true,p:[Math.SQRT2,0],L:[Math.log(Math.SQRT2),0]};
+const PLACES=[['√2 → 2','base',.6,0,9,Math.SQRT2,0],['The number i','base',0,1,3,0,1],['Euler’s upper end','base',1.55,0,.5,Math.exp(1/E),0],['Euler’s lower end','base',.066,0,.3,.05,0],
+ ['Period 3','base',-1.6,1.9,4.5,-2.5,2.2],['Period 4','base',2.9,1.3,3,3.2,1.25],['The coast','base',-.62,.62,1.5,-.62,.62],['Whole ln x map','ln',0,0,14,Math.SQRT2,0]];
+/* ---------- workers ---------- */
+let pool=[],gen=0,queue=[],busy=0,onTile=null,onDone=null;
+const src='const C=('+core.toString()+')();onmessage=e=>{const r=C.tile(e.data);postMessage({gen:e.data.gen,j:e.data,buf:r.buf,W:r.W,H:r.H},[r.buf.buffer]);};';
+try{const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));const n=Math.max(2,Math.min(8,(navigator.hardwareConcurrency||4)));
+ for(let i=0;i<n;i++){const w=new Worker(u);w.idle=true;w.onmessage=e=>{w.idle=true;busy--;got(e.data);pump();};w.onerror=()=>{pool=[];busy=0;pump();};pool.push(w);}}catch(e){pool=[];}
+function got(m){if(m.gen!==gen)return;onTile(m);if(!queue.length&&!busy&&onDone){const f=onDone;onDone=null;f();}}
+let ticking=false;
+function pump(){
+ if(pool.length){for(const w of pool)if(w.idle&&queue.length){w.idle=false;busy++;w.postMessage(queue.shift());}}
+ else if(!ticking&&queue.length){ticking=true;setTimeout(()=>{ticking=false;const j=queue.shift();if(j){const r=C.tile(j);got({gen:j.gen,j,buf:r.buf,W:r.W,H:r.H});pump();}},0);}}
+function render(view,W,H,passes,tileFn,doneFn){
+ gen++;queue=[];const d=view.w/W,x0=view.x-view.w/2,y0=view.y+H*d/2;onTile=tileFn;onDone=doneFn;
+ for(const[step,ss]of passes){const rows=Math.max(step,Math.ceil(24/step)*step);const js=[];for(let r=0;r<H;r+=rows)js.push({gen,x0,y0,d,w:W,row0:r,rows:Math.min(rows,H-r),step,ss,plane:view.plane,t:view.t,N:view.N,pal:view.pal});
+  js.sort((a,b)=>Math.abs(a.row0+rows/2-H/2)-Math.abs(b.row0+rows/2-H/2));queue.push(...js);}
+ pump();return queue.length+busy;}
+const tmp=document.createElement('canvas'),tc=tmp.getContext('2d');
+function blit(ctx,m){tmp.width=m.W;tmp.height=m.H;tc.putImageData(new ImageData(m.buf,m.W,m.H),0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(tmp,0,m.j.row0,m.W*m.j.step,m.H*m.j.step);}
+/* ---------- drawing ---------- */
+let shown=null,saving=false;const back=document.createElement('canvas'),bc=back.getContext('2d');
+function size(){const r=cv.getBoundingClientRect(),k=Math.min(window.devicePixelRatio||1,2),W=Math.max(50,Math.round(r.width*k)),H=Math.max(50,Math.round(r.height*k));
+ if(cv.width!==W||cv.height!==H){cv.width=ov.width=W;cv.height=ov.height=H;ov.style.width=r.width+'px';ov.style.height=r.height+'px';shown=null;}return k;}
+const status=t=>{g('status').textContent=t;};
+function draw(){
+ if(saving)return;const k=size(),W=cv.width,H=cv.height;
+ if(shown){ // reuse the last picture while the new one is computed
+  back.width=W;back.height=H;bc.drawImage(cv,0,0);const s=shown.w/S.w,d=S.w/W;cx.fillStyle='#808790';cx.fillRect(0,0,W,H);cx.imageSmoothingEnabled=true;
+  if(shown.plane===S.plane)cx.drawImage(back,W/2+(shown.x-S.x)/d-W*s/2,H/2-(shown.y-S.y)/d-H*s/2,W*s,H*s);}
+ shown={x:S.x,y:S.y,w:S.w,plane:S.plane};overlay();status('Computing…');
+ const pass={};const f=Math.round(4*k);
+ render(S,W,H,k>1.4?[[f,1],[1,1]]:[[f,1],[1,1],[1,2]],m=>{const key=m.j.row0+'';const q=m.j.step===1?m.j.ss:0;for(const r in pass)if(pass[r].q>q&&+r<m.j.row0+m.j.rows&&+r+pass[r].n>m.j.row0)return;if(q)pass[key]={q,n:m.j.rows};blit(cx,m);},
+  ()=>status('Centre '+cs(S.x,S.y,S.w)+' · width '+S.w.toPrecision(3)));}
+const dig=w=>Math.max(3,Math.min(15,Math.ceil(-Math.log10(w))+3));
+function cs(a,b,w){const n=dig(w||1),f=v=>v.toFixed(n).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');return f(a)+(b<0?' − ':' + ')+f(Math.abs(b))+'i';}
+const toPx=(a,b)=>[cv.width/2+(a-S.x)/S.w*cv.width,cv.height/2-(b-S.y)/S.w*cv.width];
+const ofL=(a,b)=>S.plane==='ln'?[a,b]:[Math.exp(a)*Math.cos(b),Math.exp(a)*Math.sin(b)];
+function overlay(){
+ const k=cv.width/cv.getBoundingClientRect().width;ox.clearRect(0,0,ov.width,ov.height);
+ const line=(w,c)=>{ox.lineWidth=w*k;ox.strokeStyle=c;ox.stroke();};const lt=S.pal==='night';
+ if(S.curve){ox.beginPath();let pen=false,last=null;for(const[a,b]of C.neutral(S.t,4000)){if(S.plane==='base'&&Math.abs(b)>PI){pen=false;continue;}const q=toPx(...ofL(a,b));if(!(Math.abs(q[0])<1e6&&Math.abs(q[1])<1e6)){pen=false;continue;}
+   if(last&&Math.hypot(q[0]-last[0],q[1]-last[1])>cv.width)pen=false;pen?ox.lineTo(...q):ox.moveTo(...q);pen=true;last=q;}line(1.4,lt?'rgba(255,255,255,.85)':'rgba(20,28,40,.8)');}
+ const q=toPx(...(S.plane==='ln'?S.L:S.p));ox.beginPath();ox.arc(q[0],q[1],6*k,0,7);line(4,'#10151c');line(2,'#fff');}
+/* ---------- one tower ---------- */
+const num=v=>{if(v===0)return'0';const a=Math.abs(v);return a>=1e6||a<1e-4?v.toExponential(6):(+v.toPrecision(12)).toString();};
+const cn=(a,b)=>Math.abs(b)<1e-13*(1+Math.abs(a))?num(a):num(a)+(b<0?' − ':' + ')+num(Math.abs(b))+'i';
+function orbit(n){const[a,b]=S.L,t=S.t;let r=1,i=0;const o=[];for(let k=0;k<n;k++){const u=a*r-b*i,v=a*i+b*r;if(!(u<700))break;const e=t*Math.exp(u);const r2=(1-t)*r+e*Math.cos(v);i=(1-t)*i+e*Math.sin(v);r=r2;o.push([r,i]);}return o;}
+function tell(typed){
+ if(!typed){g('xr').value=num(S.p[0]);g('xi').value=num(S.p[1]);}
+ const r=C.classify(S.L[0],S.L[1],S.t,20000),real=S.L[1]===0,o=orbit(400);let v,w,s='';
+ const sure=r[0]!==2||real||C.reliable(S.L[0],S.L[1],S.t,r[2]);if(!sure)r[0]=0;
+ const word=S.t<1?'The damped iteration':'The tower';
+ if(r[0]===1&&r[1]===1){v='Converges';w=word+' settles on one number y with xʸ = y.';s='y = '+cn(r[4],r[5])+'\n';}
+ else if(r[0]===1){v='Cycle of '+r[1];w=word+' ends up visiting '+r[1]+' numbers in turn.';let z=[r[4],r[5]];for(let k=0;k<Math.min(r[1],12);k++){s+=cn(...z)+'\n';const u=S.L[0]*z[0]-S.L[1]*z[1],q=S.L[0]*z[1]+S.L[1]*z[0],e=S.t*Math.exp(u);z=[(1-S.t)*z[0]+e*Math.cos(q),(1-S.t)*z[1]+e*Math.sin(q)];}if(r[1]>12)s+='…\n';}
+ else if(r[0]===2){const div=real&&S.L[0]>1/E;v=div?'Grows without bound':'Out of range';w=div?'x is above e^(1/e) = 1.444667…, so xʸ = y has no real solution.':'After '+(r[2]-1)+' terms the next one is too large for the computer. That alone does not prove divergence.';}
+ else{v='Not decided';w=sure&&r[2]>=20000?'No limit and no cycle found within 20 000 terms. Close to a border this is normal.':'This tower is so sensitive that rounding errors take over before it settles. Any verdict would be about the computer, not about x.';}
+ if(r[0]===1){const m=r[3];s+='multiplier '+(m<1e-12?'below 1e-12':m.toPrecision(6));if(m>=1e-12&&m<1)s+='\n'+(-Math.log10(m)/r[1]).toPrecision(3)+' correct digits gained per term';}
+ g('verdict').textContent=v;g('why').textContent=w;g('out').textContent=s.trim();plot(o,real,r);}
+function plot(o,real,r){
+ const W=320,H=210,c=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();let P,n=Math.min(o.length,60),lab='';
+ const keep=o.slice(0,n).filter(z=>Math.hypot(z[0],z[1])<(r[0]===1?1e6:1e3));let s='';
+ if(!keep.length){g('orbit').innerHTML='';g('onote').textContent='';return;}
+ if(real){const ys=keep.map(z=>z[0]),hi=Math.max(...ys)*1.08,lo=Math.min(0,...ys),X=i=>40+i/Math.max(1,keep.length-1)*(W-52),Y=v=>H-24-(v-lo)/(hi-lo)*(H-36);P=ys.map((v,i)=>[X(i),Y(v)]);
+  for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3;s+=`<line x1="40" x2="${W-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c('--rule')}"/><text x="35" y="${Y(v)+4}" text-anchor="end">${v.toPrecision(3)}</text>`;}
+  s+=`<text x="40" y="${H-6}">term 1</text><text x="${W-12}" y="${H-6}" text-anchor="end">term ${keep.length}</text>`;lab='The first '+keep.length+' terms.';}
+ else{const xs=keep.map(z=>z[0]),ys=keep.map(z=>z[1]),mx=(Math.max(...xs)+Math.min(...xs))/2,my=(Math.max(...ys)+Math.min(...ys))/2,sp=Math.max((Math.max(...xs)-Math.min(...xs))/(W-40),(Math.max(...ys)-Math.min(...ys))/(H-40),1e-9);
+  P=keep.map(z=>[W/2+(z[0]-mx)/sp,H/2-(z[1]-my)/sp]);const o0=[W/2-mx/sp,H/2+my/sp];
+  if(o0[0]>0&&o0[0]<W)s+=`<line x1="${o0[0]}" x2="${o0[0]}" y1="0" y2="${H}" stroke="${c('--rule')}"/>`;if(o0[1]>0&&o0[1]<H)s+=`<line y1="${o0[1]}" y2="${o0[1]}" x1="0" x2="${W}" stroke="${c('--rule')}"/>`;lab='The first '+keep.length+' terms in the complex plane. The open circle is the first.';}
+ const f=q=>q[0].toFixed(1)+','+q[1].toFixed(1);s+=`<polyline fill="none" stroke="${c('--math')}" stroke-opacity=".45" points="${P.map(f).join(' ')}"/>`+P.map((q,i)=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i?2.4:4}" fill="${i?c('--math'):c('--card')}" stroke="${c('--math')}"/>`).join('');
+ g('orbit').innerHTML=s;g('onote').textContent=lab;}
+/* ---------- state ---------- */
+function pick(a,b){if(S.plane==='ln'){S.L=[a,b];S.p=[Math.exp(a)*Math.cos(b),Math.exp(a)*Math.sin(b)];}else{if(a===0&&b===0)return;S.p=[a,b];S.L=C.toL(a,b,'base');}
+ tell();overlay();hash();}
+let ht;function hash(){clearTimeout(ht);ht=setTimeout(()=>{try{history.replaceState(null,'','#'+view());}catch(e){}},300);}
+const view=()=>['m='+S.plane,'c='+S.x+','+S.y,'w='+S.w,'t='+S.t,'n='+S.N,'k='+S.pal,'l='+S.L[0]+','+S.L[1]].join('&');
+function load(){const q=new URLSearchParams(location.hash.slice(1)),n=(k,i)=>{const v=parseFloat((q.get(k)||'').split(',')[i||0]);return isFinite(v)?v:null;};
+ if(q.get('m')==='ln'||q.get('m')==='base')S.plane=q.get('m');if(n('c')!==null&&n('c',1)!==null&&n('w')>0){S.x=n('c');S.y=n('c',1);S.w=Math.min(60,Math.max(1e-11,n('w')));}
+ if(n('t')>=.05&&n('t')<=1)S.t=n('t');if([300,600,2000,8000].includes(n('n')))S.N=n('n');if(C.PAL[q.get('k')]&&Object.hasOwn(C.PAL,q.get('k')))S.pal=q.get('k');
+ if(n('l')!==null&&n('l',1)!==null){S.L=[n('l'),n('l',1)];S.p=[Math.exp(S.L[0])*Math.cos(S.L[1]),Math.exp(S.L[0])*Math.sin(S.L[1])];}}
+function sync(){g('pb').setAttribute('aria-pressed',S.plane==='base');g('pl').setAttribute('aria-pressed',S.plane==='ln');g('t').value=S.t;g('tv').textContent=S.t;g('N').value=S.N;g('pal').value=S.pal;g('curve').checked=S.curve;
+ const rgb=a=>'rgb('+a.map(Math.round).join()+')',P=C.PAL[S.pal];g('legend').innerHTML=P.per.map((c,i)=>`<span><i style="background:${rgb(c)}"></i>${i?(i===8?'9 or more':i+1):'converges (period 1)'}</span>`).join('')+`<span><i style="background:${rgb(P.esc[0])}"></i>out of range</span><span><i style="background:${rgb(P.und)}"></i>not decided</span>`;}
+let dt;const later=ms=>{clearTimeout(dt);dt=setTimeout(draw,ms);};
+function zoom(f,px,py){const W=cv.width,d=S.w/W,w=Math.min(60,Math.max(1e-11,S.w*f)),d2=w/W;px=px??W/2;py=py??cv.height/2;S.x+=(px-W/2)*(d-d2);S.y-=(py-cv.height/2)*(d-d2);S.w=w;preview();later(140);hash();}
+let raf=0;function preview(){if(raf||saving)return;raf=requestAnimationFrame(()=>{raf=0;if(!shown||shown.plane!==S.plane)return;gen++;queue=[];if(!preview.src||preview.of!==shown){preview.src=document.createElement('canvas');preview.src.width=cv.width;preview.src.height=cv.height;preview.src.getContext('2d').drawImage(cv,0,0);preview.of=shown;preview.v={...shown};}
+ const v=preview.v,W=cv.width,H=cv.height,s=v.w/S.w,d=S.w/W;cx.fillStyle='#808790';cx.fillRect(0,0,W,H);cx.imageSmoothingEnabled=true;cx.drawImage(preview.src,W/2+(v.x-S.x)/d-W*s/2,H/2-(v.y-S.y)/d-H*s/2,W*s,H*s);Object.assign(shown,{x:S.x,y:S.y,w:S.w});overlay();});}
+/* pointer: tap = choose, drag = move, two fingers = zoom */
+const pt=new Map();let moved=0,pin=0;const at=e=>{const r=cv.getBoundingClientRect(),k=cv.width/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k];};
+cv.addEventListener('pointerdown',e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);if(!pt.size)moved=0;pt.set(e.pointerId,at(e));pin=0;});
+cv.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const o=pt.get(e.pointerId),q=at(e),k=cv.width/cv.getBoundingClientRect().width;if(pt.size===1){moved+=Math.hypot(q[0]-o[0],q[1]-o[1])/k;if(moved<5)return;const d=S.w/cv.width;S.x-=(q[0]-o[0])*d;S.y+=(q[1]-o[1])*d;pt.set(e.pointerId,q);preview();}
+ else{pt.set(e.pointerId,q);moved=99;const[a,b]=[...pt.values()],D=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pin&&D>0)zoom(pin/D,(a[0]+b[0])/2,(a[1]+b[1])/2);pin=D;}});
+const up=e=>{if(!pt.has(e.pointerId))return;const q=at(e);pt.delete(e.pointerId);pin=0;if(pt.size)return;if(e.type==='pointerup'&&moved<5){const d=S.w/cv.width;let y=S.y-(q[1]-cv.height/2)*d;if(Math.abs(y)<d*4*cv.width/cv.getBoundingClientRect().width)y=0;pick(S.x+(q[0]-cv.width/2)*d,y);}else if(moved>=5){later(0);hash();}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();const q=at(e);zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?16:1)))*.004),...q);},{passive:false});
+cv.addEventListener('keydown',e=>{const s=S.w*.1,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(m){S.x+=m[0];S.y+=m[1];preview();later(140);hash();}else if(e.key==='+'||e.key==='=')zoom(.7);else if(e.key==='-')zoom(1/.7);else if(e.key==='Enter')pick(S.x,S.y);else return;e.preventDefault();});
+g('zin').onclick=()=>zoom(.6);g('zout').onclick=()=>zoom(1/.6);
+function go(p){Object.assign(S,{plane:p[1],x:p[2],y:p[3],w:p[4]});S.p=[p[5],p[6]];S.L=C.toL(p[5],p[6],'base');shown=null;sync();tell();draw();hash();}
+g('places').innerHTML=PLACES.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');g('places').onclick=e=>{const b=e.target.closest('button');if(b)go(PLACES[b.dataset.i]);};
+function plane(p){if(S.plane===p)return;S.plane=p;Object.assign(S,HOME[p]);shown=null;if(p==='base'&&Math.abs(S.L[1])>PI)S.L=C.toL(...S.p,'base');sync();tell();draw();hash();}
+g('pb').onclick=()=>plane('base');g('pl').onclick=()=>plane('ln');g('reset').onclick=()=>{Object.assign(S,HOME[S.plane]);draw();hash();};
+g('t').oninput=e=>{S.t=+e.target.value;g('tv').textContent=S.t;tell();overlay();later(120);hash();};g('N').onchange=e=>{S.N=+e.target.value;draw();hash();};g('pal').onchange=e=>{S.pal=e.target.value;sync();draw();hash();};g('curve').onchange=e=>{S.curve=e.target.checked;overlay();};
+for(const id of['xr','xi'])g(id).addEventListener('input',()=>{const f=s=>s.trim()===''?0:Number(s.trim().replace(',','.').replace('−','-')),a=f(g('xr').value),b=f(g('xi').value);if(!isFinite(a)||!isFinite(b)||(a===0&&b===0)){g('verdict').textContent='Enter a number other than 0';g('why').textContent=g('out').textContent=g('onote').textContent='';g('orbit').innerHTML='';return;}
+ S.p=[a,b];S.L=C.toL(a,b,'base');tell(true);overlay();hash();});
+/* ---------- take away ---------- */
+function give(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
+g('save').onclick=()=>{if(saving){saving=false;gen++;queue=[];g('save').textContent='Save picture';draw();return;}
+ clearTimeout(dt);const W=+g('size').value,H=Math.round(W*cv.height/cv.width),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');let done=0;saving=true;g('save').textContent='Cancel';
+ const n=Math.ceil(H/24);render({...S},W,H,[[1,2]],m=>{blit(x,m);done++;status('Computing the picture: '+Math.round(100*done/n)+' %');},()=>c.toBlob(b=>{if(!saving)return;saving=false;g('save').textContent='Save picture';if(b){give(b,`power-tower_${S.plane}_${S.x.toPrecision(6)}_${S.y.toPrecision(6)}_w${S.w.toPrecision(3)}_t${S.t}.png`);status('Picture saved.');}else status('This browser could not make a picture of that size.');draw2();}));};
+function draw2(){const s=g('status').textContent;setTimeout(()=>{if(g('status').textContent===s)draw();},1500);}
+g('csv').onclick=()=>{const o=orbit(400);give(new Blob(['# x = '+S.p.join(' + i*')+', ln x = '+S.L.join(' + i*')+', step t = '+S.t+'\nterm,re,im\n'+o.map((z,i)=>[i+1,...z].join()).join('\n')+'\n'],{type:'text/csv'}),'power-tower-terms.csv');};
+g('link').onclick=async()=>{clearTimeout(ht);const u=location.href.split('#')[0]+'#'+view();try{history.replaceState(null,'','#'+view());}catch(e){}let ok=false;try{await navigator.clipboard.writeText(u);ok=true;}catch(e){}g('link').textContent=ok?'Copied':'Copy it from the address bar';setTimeout(()=>g('link').textContent='Copy link to this view',2000);};
+let rs;new ResizeObserver(()=>{clearTimeout(rs);rs=setTimeout(()=>{const r=cv.getBoundingClientRect(),k=Math.min(window.devicePixelRatio||1,2);if(Math.abs(r.width*k-cv.width)>1||Math.abs(r.height*k-cv.height)>1)draw();},150);}).observe(cv);
+addEventListener('hashchange',()=>{load();shown=null;sync();tell();draw();});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>tell(true));
+load();sync();tell();draw();window.PTE={S,idle:()=>!queue.length&&!busy&&!saving,workers:()=>pool.length};
+})();
+
+</script></body></html>

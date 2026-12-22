@@ -16,4 +16,6 @@ Everything here is public. The private research archive is the Hyperoperations r
 - Games (`<section id="v-games">` in index.html, the `games/` folder, and the Games card text on the home view): maintained
   by the SpaceGames session. Other sessions do not edit them.
 - Mathematics, Library, Results, Learn, works.json: maintained by the Hyperoperations session.
+- Exception, by the author's wish (22 Dec 2026): the mathematical tools also have cards in Games under Science tools, between
+  `<!--tools-->` and `<!--/tools-->`. The Hyperoperations session maintains them (`site_tools/install.py` there); keep the markers.
 - Literatura: maintained by the literature session.
