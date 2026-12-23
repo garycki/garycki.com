@@ -63,9 +63,16 @@
    "tag": "Card game and computer version · own design",
    "card": "epic-math.jpg",
    "pdf": "epic-math-presentation.pdf",
-   "pitch": "A strategy card game in four Eras: build a School, connect theories, make the discovery your rivals needed first.",
-   "facts": [],
-   "cred": "Design: Paweł Garycki."
+   "pitch": "From One to the Riemann Hypothesis in four Eras. A card game about how mathematics grew, and where it is growing now. Establish Theories on the ones that came before, invite the Mathematicians whose ideas you need, and reach the discovery before your rivals. In the expansion, Frontier Math, ten grand problems become a race, from the Riemann Hypothesis to Navier-Stokes, and each one says honestly where it stands today.",
+   "facts": [
+    "2–5 players; the computer version is one player against one to four computer rivals",
+    "Base game: 190 cards, playable on a computer and a phone",
+    "Frontier Math: playable, now being tested"
+   ],
+   "cred": "Design: Paweł Garycki.",
+   "minor": [
+    "All pictures are drawn by the game’s own code, from formulas and figures. No image generator was used."
+   ]
   },
   "rougin": {
    "title": "Rougin",
