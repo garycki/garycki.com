@@ -63,7 +63,7 @@ PAGE = '''<!DOCTYPE html>
     </div>
   </div>
 </section>
-<section class="deck" aria-label="The presentation, page by page">
+{show}<section class="deck" aria-label="The presentation, page by page">
 {figs}
 </section>
 <p class="foot"><a href="{pdf}" download>Download the presentation (PDF, {size})</a> · <a href="../index.html#games">All games</a></p>
@@ -93,9 +93,13 @@ def build(slug, g):
         cred += ''.join(f'<p class="cred minor">{E(t)}</p>' for t in g['minor'])
     if g.get('links'):   # outside pages worth a visit: {"lead": text, "items": [{"text", "href"}]}
         L = g['links']; cred += '<p class="cred">' + E(L['lead']) + ' ' + ' · '.join(f'<a href="{E(i["href"])}" rel="noopener" target="_blank">{E(i["text"])}</a>' for i in L['items']) + '</p>'
+    show = ''
+    if g.get('show'):   # one wide picture above the slides: {"img", "alt", "caption"}
+        w, h = Image.open(os.path.join(G, g['show']['img'])).size
+        show = f'<section class="deck" aria-label="New pictures"><figure><img src="{g["show"]["img"]}?v={V(g["show"]["img"])}" alt="{E(g["show"]["alt"])}" width="{w}" height="{h}"><figcaption class="long">{E(g["show"]["caption"])}</figcaption></figure></section>\n'
     size = os.path.getsize(os.path.join(G, g['pdf'])) / 1e6
     page = PAGE.format(title=E(g['title']), desc=E(g['pitch'][:280]), base=CFG['base'], card=g['card'].split('?')[0] + '?v=' + V(g['card']), slug=slug, tag=E(g['tag']),
-                       pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'] + '?v=' + v, also=''.join(f' <a class="btn alt" href="{E(a["href"])}">{E(a["text"])}</a>' for a in g.get('also', [])), size=f'{size:.1f} MB', figs=figs)
+                       pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'] + '?v=' + v, also=''.join(f' <a class="btn alt" href="{E(a["href"])}">{E(a["text"])}</a>' for a in g.get('also', [])), size=f'{size:.1f} MB', figs=figs, show=show)
     open(os.path.join(G, slug + '.html'), 'w', encoding='utf-8').write(page)
     print(f'{slug}: {n} pages, {sum(os.path.getsize(os.path.join(G, slug, x)) for x in names) / 1e6:.1f} MB of pictures')
 

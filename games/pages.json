@@ -92,8 +92,14 @@
    "pitch": "A space-race game of exploration and settlement, co-designed by Massimo Borghi and Paweł Garycki. The computer handles every lookup, draw and calculation and shows the real odds before each risky step, so players spend their time on decisions: which rockets to build, which risks to take, and where in the Solar System to go next.",
    "facts": [
     "In development: the full Pioneers ruleset with its solo opponent plays in private playtest builds",
+    "Every mission card is being redrawn as a render of the real place: 238 of them so far, from Earth orbit to Pluto. The far places are the rewards: the further you fly, the more stunning the view",
     "Art of the Pioneers expansion by Massimo Borghi"
    ],
+   "show": {
+    "img": "pioneers-missions.jpg",
+    "alt": "Five new mission pictures: a lander on Tethys under Saturn, a sample-return craft on Oberon under Uranus, a survey orbiter over Pluto, astronauts beside their lander on Callisto, a survey orbiter over Europa",
+    "caption": "New mission pictures for Pioneers: the outer Solar System. Computer renders made with AI assistance (Claude Code with Blender); not final art."
+   },
    "cred": "Inspired by Leaving Earth, designed by Joseph Fatula."
   },
   "pandora": {
