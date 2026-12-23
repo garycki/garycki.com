@@ -146,6 +146,7 @@
    "facts": [
     "Single player, in the browser; agency, missions, expeditions, people and a six-chapter story playable now",
     "54 worlds and 83 landing places, rendered by our own programs from public data",
+    "New: orbiters, landing software and better legs find a safer spot to land. A harder place pays more, and help never lowers the prize",
     "An arcade career of forty years, from the first orbit to the edge of the Solar System, joins launch, landing, driving, diving and bases into missions",
     "On the Earth, over forty kinds of plant by climate and season, 21 kinds of water and four ways of building a town",
     "Bots play first: in the agency game, the balance bot brings a crewed Moon landing home 97% of the time"
@@ -163,14 +164,16 @@
    "tag": "Portfolio · game design, architecture, data",
    "card": "heliopause-making.jpg",
    "pdf": "heliopause-how-it-is-made.pdf",
-   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that play every journey before it is offered, physics checked against known numbers, and a picture that goes from public planetary data to a footstep on any pixel of 27 worlds. New in December 2026: woods and stones that fade by measure instead of at a fixed distance, a landing flown by the computer and decided by the crew, and a forty-year career. Seven project folders share one repository, its tools and its pictures.",
+   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that play every journey before it is offered, physics checked against known numbers, and a picture that goes from public planetary data to a footstep on any pixel of 27 worlds. New in December 2026: woods and stones that fade by measure instead of at a fixed distance, a landing flown by the computer and decided by the crew, ways to know the ground before going down, and a forty-year career that can be replayed scene by scene. Seven project folders share one repository, its tools and its pictures.",
    "facts": [
     "Deterministic engine: a seed and an action log rebuild any game; reports replay exactly",
     "Ten automated test suites; bots play whole careers and tune each journey to its level",
     "Measured remains: each tree goes at its own distance and the far land keeps its share of the light. One temperate view draws 11,754 trees instead of 1,636; over 15 views the drawing time was 0.84 to 1.26 of what it was",
     "Stones by a published law: at Viking 1 the brightness out to 45 m is within 1.4% of a view with every stone of 2 cm or more drawn",
     "Checked against known numbers: a powered descent to the Moon of 2,037 m/s in 12.8 minutes; 9.3–9.4 km/s to a low orbit from a still Earth; waves of 2.4 m in a 10 m/s wind",
-    "Newest ground, in the picture only: ice and volcanic landforms from Io to Pluto, every figure marked measured, predicted or guessed"
+    "Finding the spot: over 48 places, careless bot crews land well 73 times in a hundred with the global map alone, 90 with a reconnaissance orbiter, 99 with every help",
+    "A whole career in a record of 38 to 82 KB: 333 legs flown again in reverse order, none came out differently",
+    "Newest ground: ice and volcanic landforms from Io to Pluto, every figure marked measured, predicted or guessed"
    ],
    "cred": "Paweł Garycki: game design, architecture, data. Built with Claude (Anthropic) under the designer’s direction.",
    "also": [
