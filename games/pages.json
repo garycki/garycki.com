@@ -141,12 +141,13 @@
    "tag": "Flagship · own design",
    "card": "heliopause.jpg",
    "pdf": "heliopause-presentation.pdf",
-   "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks, then go: launch from real pads, land anywhere, drive, sail, fly on your own arms over Titan, dive to the floor of Europa’s ocean and build a base where you land, on real worlds drawn from survey data, by day and by night and through their storms. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic Canvases.",
+   "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks. Then go: launch from real pads, choose where to land, drive, sail, fly on your own arms over Titan, dive to the floor of Europa’s ocean, and build a base where you land. The ground follows survey data where there is any: Mars as stony as the landers found it, the Earth with its own forests, towns and waters. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic Canvases.",
    "facts": [
     "Single player, in the browser; agency, missions, expeditions, people and a six-chapter story playable now",
-    "54 worlds and 83 landing places, rendered by our own programs from public NASA and USGS data",
-    "Bots measure the balance: a crewed Moon landing comes home 97% of the time",
-    "Twenty close-up layers built, from the launch pad to a base on Callisto and the floor of Europa’s ocean; the ten newest share one ground, one light model and one set of cockpits, still to be joined to the strategy game"
+    "54 worlds and 83 landing places, rendered by our own programs from public data",
+    "An arcade career of forty years, from the first orbit to the edge of the Solar System, joins launch, landing, driving, diving and bases into missions",
+    "On the Earth, over forty kinds of plant by climate and season, 21 kinds of water and four ways of building a town",
+    "Bots play first: in the agency game, the balance bot brings a crewed Moon landing home 97% of the time"
    ],
    "cred": "Game design: Paweł Garycki. Grown from OUT THERE by Massimo Borghi and Paweł Garycki.",
    "also": [
@@ -161,13 +162,14 @@
    "tag": "Portfolio · game design, architecture, data",
    "card": "heliopause-making.jpg",
    "pdf": "heliopause-how-it-is-made.pdf",
-   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that measure the balance and play every journey, launch, dive and base before it is offered, physics checked against known numbers, and a picture pipeline from public planetary data to a footstep on any pixel of 27 worlds. Seven project folders share one repository, its tools and its pictures.",
+   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that play every journey before it is offered, physics checked against known numbers, and a picture that goes from public planetary data to a footstep on any pixel of 27 worlds. New in December 2026: woods and stones that fade by measure instead of at a fixed distance, a landing flown by the computer and decided by the crew, and a forty-year career. Seven project folders share one repository, its tools and its pictures.",
    "facts": [
     "Deterministic engine: a seed and an action log rebuild any game; reports replay exactly",
-    "Ten automated test suites; bots play whole 25-year careers, and go first on every journey, launch, flight, dive and base to tune it to its level",
-    "Ten new layers, each with its numbers: traverse, In the Wilds, vision in lux, eight cockpits, weather, the Earth, launch and ascent (checked: 9.3–9.4 km/s to a low orbit from a still Earth, max-Q 35–38 kPa), flight by hand on Titan (63 W against 100 W), going under (the Challenger Deep at 112.7 MPa) and drill, ISRU and deployment (a buried 40 kWe reactor: 47 mSv a year at 100 m, against 50 in the 2010 fission surface power reference; MOXIE’s 12 g of oxygen an hour at 300 W)",
-    "RSS imager: landclass databases from NASA, USGS and NOAA public-domain maps, fractal detail below the data, one renderer from orbit to boots",
-    "Hardware modelled from code in Blender and shared across the projects"
+    "Ten automated test suites; bots play whole careers and tune each journey to its level",
+    "Measured remains: each tree goes at its own distance and the far land keeps its share of the light. One temperate view draws 11,754 trees instead of 1,636; over 15 views the drawing time was 0.84 to 1.26 of what it was",
+    "Stones by a published law: at Viking 1 the brightness out to 45 m is within 1.4% of a view with every stone of 2 cm or more drawn",
+    "Checked against known numbers: a powered descent to the Moon of 2,037 m/s in 12.8 minutes; 9.3–9.4 km/s to a low orbit from a still Earth; waves of 2.4 m in a 10 m/s wind",
+    "Newest ground, in the picture only: ice and volcanic landforms from Io to Pluto, every figure marked measured, predicted or guessed"
    ],
    "cred": "Paweł Garycki: game design, architecture, data. Built with Claude (Anthropic) under the designer’s direction.",
    "also": [
