@@ -58,16 +58,16 @@
    ],
    "cred": "Design: Paweł Garycki · Phil Eklund honorary co-designer. Places, people and animals in the pictures are AI-generated."
   },
-  "epic-math": {
-   "title": "Epic Math",
+  "sum-of-giants": {
+   "title": "Sum of Giants",
    "tag": "Card game and computer version · own design",
-   "card": "epic-math.jpg",
-   "pdf": "epic-math-presentation.pdf",
-   "pitch": "From One to the Riemann Hypothesis in four Eras. A card game about how mathematics grew, and where it is growing now. Establish Theories on the ones that came before, invite the Mathematicians whose ideas you need, and reach the discovery before your rivals. In the expansion, Frontier Math, ten grand problems become a race, from the Riemann Hypothesis to Navier-Stokes, and each one says honestly where it stands today.",
+   "card": "sum-of-giants.jpg",
+   "pdf": "sum-of-giants-presentation.pdf",
+   "pitch": "From One to the Riemann Hypothesis in four Eras. A card game about how mathematics grew, and where it is growing now. Establish Theories on the ones that came before, invite the Mathematicians whose ideas you need, and build the largest body of mathematics at the table. In the expansion, The Great Unknowns, ten grand problems wait to be solved, from the Riemann Hypothesis to Navier-Stokes. You may stand on your rivals’ Theories to get there, but the last step takes the prize. Each problem says honestly where it stands today.",
    "facts": [
     "2–5 players; the computer version is one player against one to four computer rivals",
     "Base game: 190 cards, playable on a computer and a phone",
-    "Frontier Math: playable, now being tested"
+    "The Great Unknowns: 33 cards, playable, now being tested"
    ],
    "cred": "Design: Paweł Garycki.",
    "minor": [
