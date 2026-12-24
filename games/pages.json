@@ -125,13 +125,26 @@
     "title": "What is new in the game",
     "text": "The computer now helps as much or as little as you like. It suggests the cheapest rocket for a payload, flies a planned route by itself, repeats a delivery you have flown twice, and gives one piece of advice when you want it. Every risky step still shows its odds, and every one of these helpers can be left alone.",
     "more": [
-     {"img": "pioneers-new-places.jpg", "alt": "Five discoveries: geysers over blue ice, white jellyfish-like creatures in a dark ocean, a fountain of lava, a hexagon of cloud seen from above, Mars behind a grey moon", "caption": "Discoveries: the geysers of Enceladus, imagined life under the ice of Europa, a volcano on Io, the hexagon at Saturn's north pole, Mars behind Phobos."},
-     {"img": "pioneers-new-caves.jpg", "alt": "Five caves: a tunnel with a river of lava, a narrow blue crack in ice, beams of crystal, a green underground lake, a violet geode", "caption": "Caves: a lava tube, a crack in the ice, giant crystals, a hidden lake, a geode."},
-     {"img": "pioneers-new-units.jpg", "alt": "Five pieces of equipment: a capsule under its escape tower, a telescope in orbit, an astronaut in an orange suit, a reactor on wheels, a glowing engine on thin legs", "caption": "Equipment: a launch escape system, a space telescope, an emergency suit, a mobile reactor and an imagined alien fusion candle."}
+     {
+      "img": "pioneers-new-places.jpg",
+      "alt": "Five discoveries: geysers over blue ice, white jellyfish-like creatures in a dark ocean, a fountain of lava, a hexagon of cloud seen from above, Mars behind a grey moon",
+      "caption": "Discoveries: the geysers of Enceladus, imagined life under the ice of Europa, a volcano on Io, the hexagon at Saturn's north pole, Mars behind Phobos."
+     },
+     {
+      "img": "pioneers-new-caves.jpg",
+      "alt": "Five caves: a tunnel with a river of lava, a narrow blue crack in ice, beams of crystal, a green underground lake, a violet geode",
+      "caption": "Caves: a lava tube, a crack in the ice, giant crystals, a hidden lake, a geode."
+     },
+     {
+      "img": "pioneers-new-units.jpg",
+      "alt": "Five pieces of equipment: a capsule under its escape tower, a telescope in orbit, an astronaut in an orange suit, a reactor on wheels, a glowing engine on thin legs",
+      "caption": "Equipment: a launch escape system, a space telescope, an emergency suit, a mobile reactor and an imagined alien fusion candle."
+     }
     ],
     "label": "Computer renders made with AI assistance (Claude Code with Blender); not final art."
    },
-   "cred": "Inspired by Leaving Earth, designed by Joseph Fatula."
+   "cred": "Inspired by Leaving Earth, designed by Joseph Fatula.",
+   "card_alt": "Two astronauts on the yellow plains of Io, a rover to one side and their golden lander to the other, Jupiter huge in the black sky"
   },
   "pandora": {
    "title": "Voyage of the BSM Pandora",
@@ -233,6 +246,47 @@
     "Looking for a publisher"
    ],
    "cred": "Game design: Massimo Borghi and Paweł Garycki."
+  },
+  "explorers": {
+   "title": "Explorers of the New Worlds",
+   "tag": "New game · own design",
+   "card": "explorers.jpg",
+   "card_alt": "Two astronauts on a small dark rock under the blue and violet beams of a pulsar",
+   "pdf": "explorers-presentation.pdf",
+   "pitch": "One ship, ten people and one store of fuel and air, among real stars and invented worlds. Search the dark from the bridge, walk outside on a tether, sink a floater into a giant’s clouds, thread a planet’s rings, and go down to lands that change by the hour. Whoever was out last night is missing at their post today. In development; not yet playable by the public.",
+   "facts": [
+    "One player",
+    "217 real places on the chart, from the nearest stars to the middle of the Galaxy. What is on the ground, and everything alive, is invented",
+    "In development: a whole voyage can be played in the workshop. Not yet playable by the public; no date; no sound yet",
+    "Tested by captains who are programs: careful ones and reckless ones, eighty voyages each"
+   ],
+   "show": {
+    "img": "explorers-floater.webp",
+    "alt": "An orange and grey airship among tall clouds under a planet’s rings",
+    "caption": "Every height has its own wind: the floater steers by rising and sinking.",
+    "more": [
+     {
+      "img": "explorers-wood.webp",
+      "alt": "Left, a wood of closed silver shutters in white light; right, the same wood open and dark in orange light",
+      "caption": "One wood, two hours apart. It opens only while one of Algol’s stars covers another."
+     },
+     {
+      "img": "explorers-town.webp",
+      "alt": "Towers shaped like mushrooms on green ground, one of them lit with signs",
+      "caption": "A town that speaks in lights. What it means is not what you would think first."
+     },
+     {
+      "img": "explorers-middle.webp",
+      "alt": "A black disc ringed by stars whose light is drawn out into arcs",
+      "caption": "The end of the long road: the black hole at the middle of the Galaxy."
+     }
+    ]
+   },
+   "cred": "Design: Paweł Garycki.",
+   "minor": [
+    "Pictures: drawn by the game’s own code, written with AI assistance (Claude Code), and by the designer’s renderer of space objects, made for Galactic Canvases. The ten portraits in the presentation were made with AI assistance.",
+    "Stars and planets: published astronomy as of 2026. Lettering in the presentation: EB Garamond (SIL Open Font License)."
+   ]
   }
  }
 }

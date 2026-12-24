@@ -50,7 +50,7 @@ PAGE = '''<!DOCTYPE html>
 <header class="bar"><a class="name" href="../index.html">Paweł Garycki</a><nav><a href="../index.html#games">← Games</a></nav></header>
 <main>
 <section class="hero">
-  <img class="card" src="{card}" alt="">
+  <img class="card" src="{card}" alt="{card_alt}">
   <div class="intro">
     <span class="tag">{tag}</span>
     <h1>{title}</h1>
@@ -102,7 +102,7 @@ def build(slug, g):
         show = f'<section class="deck" aria-label="New pictures"><figure><img src="{g["show"]["img"]}?v={V(g["show"]["img"])}" alt="{E(g["show"]["alt"])}" width="{w}" height="{h}"><figcaption class="long">{E(g["show"]["caption"])}</figcaption></figure>{more}</section>\n'
         show = (f'<section class="deck">{news}</section>\n' if news else '') + show
     size = os.path.getsize(os.path.join(G, g['pdf'])) / 1e6
-    page = PAGE.format(title=E(g['title']), desc=E(g['pitch'][:280]), base=CFG['base'], card=g['card'].split('?')[0] + '?v=' + V(g['card']), slug=slug, tag=E(g['tag']),
+    page = PAGE.format(title=E(g['title']), desc=E(g['pitch'][:280]), base=CFG['base'], card=g['card'].split('?')[0] + '?v=' + V(g['card']), slug=slug, card_alt=E(g.get('card_alt', '')), tag=E(g['tag']),
                        pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'] + '?v=' + v, also=''.join(f' <a class="btn alt" href="{E(a["href"])}">{E(a["text"])}</a>' for a in g.get('also', [])), play=f'<a class="btn" href="{E(g["play"])}">Play in the browser</a> ' if g.get('play') else '', pdfbtn='btn alt' if g.get('play') else 'btn', size=f'{size:.1f} MB', figs=figs, show=show)
     open(os.path.join(G, slug + '.html'), 'w', encoding='utf-8').write(page)
     print(f'{slug}: {n} pages, {sum(os.path.getsize(os.path.join(G, slug, x)) for x in names) / 1e6:.1f} MB of pictures')
