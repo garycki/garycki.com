@@ -58,6 +58,22 @@
    ],
    "cred": "Design: Paweł Garycki · Phil Eklund honorary co-designer. Places, people and animals in the pictures are AI-generated."
   },
+  "tribes-arcade": {
+   "title": "Tribes Arcade (working title)",
+   "tag": "Computer game · own design · play it here",
+   "card": "tribes-arcade.jpg",
+   "pdf": "tribes-arcade-presentation.pdf",
+   "pitch": "The winter camp has burned. Lead twenty-four people, five reindeer and one sled through seven days of ruins, drowned towns and thin ice. Each day two ways lie ahead, and the one you pass by goes on without you. Whoever dies becomes a lantern on the sled. At the end the road is told back to you as a saga of what you really did, and the next road finds its traces.",
+   "facts": [
+    "1 player, about half an hour a road",
+    "On foot, under water and by sled: an action game in 3D",
+    "Twenty-four places, four friends, five endings; no two roads alike",
+    "Plays in the browser, on a computer or a phone; nothing to install",
+    "First version, free. For adults and older teenagers: violence and blood (the blood can be hidden)"
+   ],
+   "cred": "Design: Paweł Garycki, in the world of the board game Tribes. Pictures of places and faces are AI-generated; everything that moves is made in code.",
+   "play": "tribes-arcade/play/"
+  },
   "sum-of-giants": {
    "title": "Sum of Giants",
    "tag": "Card game and computer version · own design",

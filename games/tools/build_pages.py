@@ -57,7 +57,7 @@ PAGE = '''<!DOCTYPE html>
     <p class="pitch">{pitch}</p>
     {facts}
     {cred}
-    <p class="actions"><a class="btn" href="{pdf}" download>Download the presentation (PDF, {size})</a>{also}</p>
+    <p class="actions">{play}<a class="{pdfbtn}" href="{pdf}" download>Download the presentation (PDF, {size})</a>{also}</p>
     <div class="share" aria-label="Share this page"><span>Share</span>
       <a data-s="x" rel="noopener" target="_blank">X</a><a data-s="bsky" rel="noopener" target="_blank">Bluesky</a><a data-s="fb" rel="noopener" target="_blank">Facebook</a><a data-s="li" rel="noopener" target="_blank">LinkedIn</a><a data-s="rd" rel="noopener" target="_blank">Reddit</a><button type="button" data-s="copy">Copy link</button>
     </div>
@@ -103,7 +103,7 @@ def build(slug, g):
         show = (f'<section class="deck">{news}</section>\n' if news else '') + show
     size = os.path.getsize(os.path.join(G, g['pdf'])) / 1e6
     page = PAGE.format(title=E(g['title']), desc=E(g['pitch'][:280]), base=CFG['base'], card=g['card'].split('?')[0] + '?v=' + V(g['card']), slug=slug, tag=E(g['tag']),
-                       pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'] + '?v=' + v, also=''.join(f' <a class="btn alt" href="{E(a["href"])}">{E(a["text"])}</a>' for a in g.get('also', [])), size=f'{size:.1f} MB', figs=figs, show=show)
+                       pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'] + '?v=' + v, also=''.join(f' <a class="btn alt" href="{E(a["href"])}">{E(a["text"])}</a>' for a in g.get('also', [])), play=f'<a class="btn" href="{E(g["play"])}">Play in the browser</a> ' if g.get('play') else '', pdfbtn='btn alt' if g.get('play') else 'btn', size=f'{size:.1f} MB', figs=figs, show=show)
     open(os.path.join(G, slug + '.html'), 'w', encoding='utf-8').write(page)
     print(f'{slug}: {n} pages, {sum(os.path.getsize(os.path.join(G, slug, x)) for x in names) / 1e6:.1f} MB of pictures')
 
