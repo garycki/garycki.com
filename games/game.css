@@ -32,3 +32,6 @@ h1{font:700 clamp(28px,4vw,40px)/1.1 var(--display);margin:6px 0 12px;text-wrap:
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:7.5px 12.5px}
 .deck figcaption.long{text-align:left;font-size:14px}
+.deck .news h2{font:700 22px/1.25 var(--display);margin:6px 0 8px}
+.deck .news p{max-width:68ch;margin:0}
+.deck .label{font:500 14px var(--display);color:var(--muted);margin:-8px 0 0}

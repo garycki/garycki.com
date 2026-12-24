@@ -94,9 +94,13 @@ def build(slug, g):
     if g.get('links'):   # outside pages worth a visit: {"lead": text, "items": [{"text", "href"}]}
         L = g['links']; cred += '<p class="cred">' + E(L['lead']) + ' ' + ' · '.join(f'<a href="{E(i["href"])}" rel="noopener" target="_blank">{E(i["text"])}</a>' for i in L['items']) + '</p>'
     show = ''
-    if g.get('show'):   # one wide picture above the slides: {"img", "alt", "caption"}
-        w, h = Image.open(os.path.join(G, g['show']['img'])).size
-        show = f'<section class="deck" aria-label="New pictures"><figure><img src="{g["show"]["img"]}?v={V(g["show"]["img"])}" alt="{E(g["show"]["alt"])}" width="{w}" height="{h}"><figcaption class="long">{E(g["show"]["caption"])}</figcaption></figure></section>\n'
+    if g.get('show'):   # wide pictures above the slides: {"img", "alt", "caption"}; and if wanted "title", "text", "more" (a list of such pictures), "label" (under them all)
+        S = g['show']; w, h = Image.open(os.path.join(G, S['img'])).size
+        def wide(p): W, H = Image.open(os.path.join(G, p['img'])).size; return f'<figure><img src="{p["img"]}?v={V(p["img"])}" alt="{E(p["alt"])}" loading="lazy" width="{W}" height="{H}"><figcaption class="long">{E(p["caption"])}</figcaption></figure>'
+        news = (f'<div class="news"><h2>{E(S["title"])}</h2><p>{E(S["text"])}</p></div>' if S.get('text') else '')
+        more = ''.join('\n' + wide(p) for p in S.get('more', [])) + (f'\n<p class="label">{E(S["label"])}</p>' if S.get('label') else '')
+        show = f'<section class="deck" aria-label="New pictures"><figure><img src="{g["show"]["img"]}?v={V(g["show"]["img"])}" alt="{E(g["show"]["alt"])}" width="{w}" height="{h}"><figcaption class="long">{E(g["show"]["caption"])}</figcaption></figure>{more}</section>\n'
+        show = (f'<section class="deck">{news}</section>\n' if news else '') + show
     size = os.path.getsize(os.path.join(G, g['pdf'])) / 1e6
     page = PAGE.format(title=E(g['title']), desc=E(g['pitch'][:280]), base=CFG['base'], card=g['card'].split('?')[0] + '?v=' + V(g['card']), slug=slug, tag=E(g['tag']),
                        pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'] + '?v=' + v, also=''.join(f' <a class="btn alt" href="{E(a["href"])}">{E(a["text"])}</a>' for a in g.get('also', [])), size=f'{size:.1f} MB', figs=figs, show=show)

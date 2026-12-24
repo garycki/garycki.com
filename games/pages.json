@@ -99,13 +99,21 @@
    "pitch": "A space-race game of exploration and settlement, co-designed by Massimo Borghi and Paweł Garycki. The computer handles every lookup, draw and calculation and shows the real odds before each risky step, so players spend their time on decisions: which rockets to build, which risks to take, and where in the Solar System to go next.",
    "facts": [
     "In development: the full Pioneers ruleset with its solo opponent plays in private playtest builds",
-    "Every mission card is being redrawn as a render of the real place: 238 of them so far, from Earth orbit to Pluto. The far places are the rewards: the further you fly, the more stunning the view",
+    "Nearly every card is being redrawn as a computer render: 280 missions, 244 discoveries on the ground, 32 caves, 149 astronauts, and the rockets, modules and suits are done; landmarks and spacewalks are on their way. The far places are the rewards: the further you fly, the more stunning the view.",
     "Art of the Pioneers expansion by Massimo Borghi"
    ],
    "show": {
     "img": "pioneers-missions.jpg",
     "alt": "Five new mission pictures: a lander on Tethys under Saturn, a sample-return craft on Oberon under Uranus, a survey orbiter over Pluto, astronauts beside their lander on Callisto, a survey orbiter over Europa",
-    "caption": "New mission pictures for Pioneers: the outer Solar System. Computer renders made with AI assistance (Claude Code with Blender); not final art."
+    "caption": "New mission pictures for Pioneers: the outer Solar System. Computer renders made with AI assistance (Claude Code with Blender); not final art.",
+    "title": "What is new in the game",
+    "text": "The computer now helps as much or as little as you like. It suggests the cheapest rocket for a payload, flies a planned route by itself, repeats a delivery you have flown twice, and gives one piece of advice when you want it. Every risky step still shows its odds, and every one of these helpers can be left alone.",
+    "more": [
+     {"img": "pioneers-new-places.jpg", "alt": "Five discoveries: geysers over blue ice, white jellyfish-like creatures in a dark ocean, a fountain of lava, a hexagon of cloud seen from above, Mars behind a grey moon", "caption": "Discoveries: the geysers of Enceladus, imagined life under the ice of Europa, a volcano on Io, the hexagon at Saturn's north pole, Mars behind Phobos."},
+     {"img": "pioneers-new-caves.jpg", "alt": "Five caves: a tunnel with a river of lava, a narrow blue crack in ice, beams of crystal, a green underground lake, a violet geode", "caption": "Caves: a lava tube, a crack in the ice, giant crystals, a hidden lake, a geode."},
+     {"img": "pioneers-new-units.jpg", "alt": "Five pieces of equipment: a capsule under its escape tower, a telescope in orbit, an astronaut in an orange suit, a reactor on wheels, a glowing engine on thin legs", "caption": "Equipment: a launch escape system, a space telescope, an emergency suit, a mobile reactor and an imagined alien fusion candle."}
+    ],
+    "label": "Computer renders made with AI assistance (Claude Code with Blender); not final art."
    },
    "cred": "Inspired by Leaving Earth, designed by Joseph Fatula."
   },
