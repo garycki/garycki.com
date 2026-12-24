@@ -287,6 +287,22 @@
     "Pictures: drawn by the game’s own code, written with AI assistance (Claude Code), and by the designer’s renderer of space objects, made for Galactic Canvases. The ten portraits in the presentation were made with AI assistance.",
     "Stars and planets: published astronomy as of 2026. Lettering in the presentation: EB Garamond (SIL Open Font License)."
    ]
+  },
+  "interference": {
+   "title": "Interference",
+   "tag": "Computer game after the novel · own design",
+   "card": "interference.jpg",
+   "card_alt": "A man at the edge of a moonlit clearing; a dark craft with rotor blades hangs in front of the full Moon above the pines",
+   "pdf": "interference-presentation.pdf",
+   "pitch": "August 2008. Longinus, a student of astronomy, counts the moons of Jupiter from a field path, and before midnight something dark stands in front of the Moon. He is asked to come along, forty years there by Earth’s clocks. On the way he is given a voice that only he can hear. It never lies about a fact, and what it advises always works. Decide what he says, whom he tells, and what he works out with pencil and paper. The last page tells which of the decisions were his.",
+   "facts": [
+    "Players: 1",
+    "Play time: about an hour for the first stretch",
+    "Status: in development; the first stretch, from the Earth to a second planet, can be played from beginning to end; ten endings",
+    "Nineteen sums with real physics stand in the story, from the light of Jupiter to the weight of a planet",
+    "Every picture is computed by the game’s own code while one plays"
+   ],
+   "cred": "Novel, world and game design: Paweł Garycki. After Interference (Ingerencja). Code and wording written with AI."
   }
  }
 }
