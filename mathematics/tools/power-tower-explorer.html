@@ -35,7 +35,7 @@ button{cursor:pointer}button:hover{border-color:var(--math)}button[aria-pressed=
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:12px 0 0}.bar label,.lab{font:500 13px var(--display);color:var(--muted);display:grid;gap:4px}
 .seg{display:flex}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
 .knobs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 0}.knobs .lab{justify-items:center;text-align:center;min-width:92px}label.chk{display:flex;gap:8px;align-items:center;min-height:40px;color:var(--ink);font-size:15px}
-.places{display:flex;flex-wrap:wrap;gap:8px;margin:0}.places button{font-size:14px;padding:6px 10px;min-height:36px}
+.places[hidden]{display:none!important}.places{display:flex;flex-wrap:wrap;gap:8px;margin:0}.places button{font-size:14px;padding:6px 10px;min-height:36px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font:500 13px var(--display);color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:3px;border:1px solid var(--rule)}
 .side{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;min-width:0}
 .xin{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xin input{width:100%;min-width:0;font:500 15px var(--mono);padding:6px 8px}
@@ -43,10 +43,16 @@ button{cursor:pointer}button:hover{border-color:var(--math)}button[aria-pressed=
 .out{font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}#orbit{width:100%;height:auto;display:block}#orbit text{font:11px var(--mono);fill:var(--muted)}
 .note{font-size:14.5px;color:var(--muted);margin:8px 0 0}#status{font:500 13px var(--display);color:var(--muted);min-height:20px;margin:8px 0 0}
 .knob{display:block;width:64px;height:64px;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.knob.on{cursor:grabbing}.knob svg{display:block;width:100%;height:100%}.knob path{fill:none;stroke-linecap:round;stroke-width:4}.knob .kt{stroke:var(--rule)}.knob .kf{stroke:var(--math)}.knob .kp{stroke:var(--math)}.knob .kc{fill:var(--paper);stroke:var(--rule)}.knob:hover .kc,.knob.on .kc{stroke:var(--math)}.knob:focus-visible{outline:2px solid var(--math);outline-offset:2px}
+#advb{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;margin-bottom:14px}#advb::after{content:"+";font-size:18px;line-height:1.2}#advb[aria-expanded=true]::after{content:"−"}
+#adv{border-bottom:1px solid var(--rule);margin-bottom:14px;padding-bottom:14px}#adv[hidden]{display:none}#adv select{width:100%;min-width:0}#adv .knobs{gap:10px 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}#adv .knobs .lab{min-width:0;align-content:start}
+.sw{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;min-height:40px;font:500 15px var(--display);color:var(--ink);cursor:pointer}.sw::before{content:"";flex:none;width:38px;height:22px;border-radius:11px;background:radial-gradient(circle at 11px 11px,var(--card) 7.5px,transparent 8px),var(--muted)}.sw[aria-checked=true]::before{background:radial-gradient(circle at 27px 11px,var(--card) 7.5px,transparent 8px),var(--math)}
+.form{font:500 14px/1.5 var(--mono);margin:10px 0 2px;overflow-wrap:anywhere}.form sup{line-height:0}.what{font-size:14.5px;line-height:1.45;color:var(--muted);margin:4px 0 0}#adv summary{cursor:pointer;font:500 14px var(--display);padding:10px 0 2px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.legend .gr{width:120px;height:14px;border-radius:3px}
 footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
-@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side,.ctl{grid-column:1;grid-row:auto}.map canvas{height:min(56vh,440px)}}
+@media (min-width:901px){.advon .side{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto}}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side,.ctl{grid-column:1;grid-row:auto}.map canvas{height:min(56vh,440px)}.advon .top{position:sticky;top:0;z-index:4;background:var(--paper);padding-bottom:6px;box-shadow:0 6px 8px -8px #0008}.advon .map canvas{height:36vh}.advon .legend{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin-top:4px}.advon #status{margin-top:4px}}
 </style></head><body><div class="wrap">
-<header><a class="name" href="../../index.html#mathematics">Paweł Garycki</a><a href="../../index.html#mathematics">Mathematics</a><a href="../../index.html#library">Library</a></header>
+<header><a class="name" href="../../index.html#mathematics">Paweł Garycki</a><a href="../../index.html#mathematics">Mathematics</a><a href="../../index.html#library">Library</a><a href="../../index.html#tools">Tools</a></header>
 <main>
 <h1>Power Tower Explorer</h1>
 <p class="lede">Take a number <i>x</i> and build x, x<sup>x</sup>, x<sup>x<sup>x</sup></sup>, … Each point of this map is one complex <i>x</i>, coloured by what its tower does in the end. Click a point, or turn the knobs, to follow its tower.</p>
@@ -57,6 +63,17 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-si
  <div class="legend" id="legend"></div>
 </div>
 <div class="side">
+ <button id="advb" aria-expanded="false" aria-controls="adv">Advanced: other operations, more knobs</button>
+ <div id="adv" hidden>
+  <button class="sw" id="tax" role="switch" aria-checked="false" title="Show the names used in the Theory of Operations">Taxonomy</button>
+  <label class="lab">Operation<select id="op"></select></label>
+  <p class="form" id="form"></p><p class="what" id="what"></p>
+  <div class="knobs" id="ak"></div>
+  <details id="more"><summary>More constants</summary><div class="knobs" id="ak2"></div></details>
+  <div class="two"><label class="lab">Colour shows<select id="mode"></select></label><label class="lab">Cycles shown<select id="only"></select></label></div>
+  <div class="knobs" id="ak3"></div>
+  <div class="bar"><button id="areset">Reset the knobs</button></div>
+ </div>
  <div class="xin"><label class="lab">Real part of x<input id="xr" type="text" inputmode="text" autocomplete="off"></label><label class="lab">Imaginary part<input id="xi" type="text" inputmode="text" autocomplete="off"></label></div>
  <div class="knobs"><div class="lab"><div id="km"></div><span>Size |x|</span><span id="mv"></span></div><div class="lab"><div id="ka"></div><span>Angle of x</span><span id="av"></span></div></div>
  <p class="verdict" id="verdict"></p><p class="why" id="why"></p><pre class="out" id="out"></pre>
@@ -87,8 +104,12 @@ footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-si
 <li>x<sup>z</sup> means exp(z ln x). The x map uses the principal logarithm, so there is a seam along the negative real axis. The ln x map has no seam; beyond |Im ln x| = π it shows other branches.</li>
 <li>“Out of range” means a term with size above about 10<sup>304</sup>. For complex x that is not a proof of divergence: such an orbit may come back. In the striped regions the orbits are chaotic, and single pixels there depend on rounding.</li>
 <li>Periods are found numerically. Near borders, raise the number of terms.</li></ul>
+<h2>Advanced</h2>
+<p>The tower is one member of a large family. The Advanced panel opens the others: nested roots, self-powers, brackets halfway between left and right, a dial that decides which of two numbers is the base, its inverse, the arithmetic–geometric mean, and addition seen through several logarithms. Every knob can stand between the named operations. The colour can also show the limit, the multiplier, the speed, or the shape of the cycle instead of the period.</p>
+<p>The <b>Taxonomy</b> switch replaces the plain descriptions by the names used in the Theory of Operations, with links to the papers. It is the same switch as in the <a href="../course/">course</a>.</p>
+<p>A cycle is reported only while the estimated rounding error stays small. Points where it does not are left grey.</p>
 <h2>Sources</h2>
-<p>The convergence region is classical: W. J. Thron, Proc. Amer. Math. Soc. 8 (1957); D. L. Shell, Proc. Amer. Math. Soc. 13 (1962); I. N. Baker and P. J. Rippon, Ann. Acad. Sci. Fenn. Ser. A I Math. 8 (1983). The real case goes back to Euler.</p>
+<p>The convergence region is classical: W. J. Thron, Proc. Amer. Math. Soc. 8 (1957); D. L. Shell, Proc. Amer. Math. Soc. 13 (1962); I. N. Baker and P. J. Rippon, Ann. Acad. Sci. Fenn. Ser. A I Math. 8 (1983). The real case goes back to Euler. The other operations and their constants are from my papers <a href="https://doi.org/10.5281/zenodo.23918161">The Eleven-Fold Way and the Master Formula</a> and <a href="https://doi.org/10.5281/zenodo.23009870">The Inverse Corridor</a>.</p>
 </div></main>
 <footer>Paweł Garycki · independent researcher · <a href="https://orcid.org/0009-0006-1172-6669">ORCID 0009-0006-1172-6669</a></footer>
 </div>
@@ -117,9 +138,9 @@ function knob(el,o){
 
 // Numerics of the Power Tower Explorer. z -> (1-t) z + t exp(L z), L = ln x, started at z = 1. Double precision.
 function core(){
-const {exp,cos,sin,log,hypot,atan2,PI,round,sqrt,min,max,floor}=Math;
+const {exp,cos,sin,log,hypot,atan2,PI,round,sqrt,min,max,floor,abs}=Math;
 // bound for the rounding error of the next term, given the error e of this one and the derivative g there
-const grow=(e,gr,gi,zr,zi,Lr,Li)=>{const G=hypot(gr,gi);return e*G+2.3e-16*(1+hypot(zr,zi)+G*(1+hypot(zr,zi)));};
+const grow=(e,gr,gi,zr,zi,Lr,Li)=>{const G=hypot(gr,gi);if(e*hypot(Lr,Li)>1e-2)return Infinity;return e*G+2.3e-16*(1+hypot(zr,zi)+G*(1+hypot(zr,zi)));};
 // how far rounding has spoiled the first n terms: true while the terms still have at least 3 correct digits
 function reliable(Lr,Li,t,n){let zr=1,zi=0,e=0;const s=1-t;for(let k=0;k<n;k++){const a=Lr*zr-Li*zi,b=Lr*zi+Li*zr;if(!(a<700))break;
   const x=t*exp(a),r=x*cos(b),i=x*sin(b);e=grow(e,s+Lr*r-Li*i,Lr*i+Li*r,zr,zi,Lr,Li);zr=s*zr+r;zi=s*zi+i;if(!(e<1e-3*(1+hypot(zr,zi))))return false;}return true;}
@@ -135,11 +156,12 @@ function classify(Lr,Li,t,N){
       for(let k=1;k<=p;k++){
         const a=Lr*ur-Li*ui,b=Lr*ui+Li*ur;if(!(a<700))return[2,0,n,0,zr,zi];const e=t*exp(a),er=e*cos(b),ei=e*sin(b);
         const gr=s+Lr*er-Li*ei,gi=Lr*ei+Li*er,m=mr*gr-mi*gi;mi=mr*gi+mi*gr;mr=m;
-        er0=grow(er0,gr,gi,ur,ui,Lr,Li);ur=s*ur+er;ui=s*ui+ei;
+        er0=grow(er0,gr,gi,ur,ui,Lr,Li);ur=s*ur+er;ui=s*ui+ei;if(!(er0<1e-3*(1+Math.abs(ur)+Math.abs(ui))))return[0,0,n,0,zr,zi];
         if(Math.abs(ur-zr)+Math.abs(ui-zi)<1e-6*(1+Math.abs(zr)+Math.abs(zi))){q=k;break;}
       }
       if(!(er0<1e-5*(1+Math.abs(zr)+Math.abs(zi))))return[0,0,n,0,zr,zi]; // rounding, not the tower, closed this cycle
-      return[1,q||p,n,hypot(mr,mi),zr,zi];
+      if(!q||!(hypot(mr,mi)<1))return[0,0,n,0,zr,zi]; // a cycle that does not attract cannot be where the terms end
+      return[1,q,n,hypot(mr,mi),zr,zi,mr,mi];
     }
     if(n===next){rr=zr;ri=zi;rn=n;next=floor(next*1.6)+1;}
   }
@@ -160,7 +182,7 @@ function finish(Lr,Li,t,N,z0,y0){
       if(!(Math.abs(zr-z0)+Math.abs(zi-y0)<.5))break;
       if(Math.abs(hr)+Math.abs(hi)<1e-12*(1+Math.abs(zr)+Math.abs(zi))){ok=true;break;}
     }
-    if(ok&&hypot(mr,mi)<1)return[1,p,N,hypot(mr,mi),zr,zi];
+    if(ok&&hypot(mr,mi)<1)return[1,p,N,hypot(mr,mi),zr,zi,mr,mi];
   }
   return[0,0,N,0,z0,y0];
 }
@@ -177,8 +199,8 @@ function colour(r,pal){
 const toL=(re,im,plane)=>plane==='ln'?[re,im]:[log(hypot(re,im)),atan2(im,re)];
 // job: {x0,y0,d (units per pixel),w,row0,rows,step,ss,plane,t,N,pal}
 function tile(j){
-  const W=Math.ceil(j.w/j.step),H=Math.ceil(j.rows/j.step),out=new Uint8ClampedArray(W*H*4),s=j.ss||1;
-  const at=(u,v)=>{const L=toL(j.x0+u*j.step*j.d,j.y0-(j.row0+v*j.step)*j.d,j.plane);return colour(classify(L[0],L[1],j.t,j.N),j.pal);};
+  const W=Math.ceil(j.w/j.step),H=Math.ceil(j.rows/j.step),out=new Uint8ClampedArray(W*H*4),s=j.ss||1,A=j.a?adv(j.a):null,br=j.a&&j.plane!=='ln'?2*PI*(j.a.b||0):0;
+  const at=(u,v)=>{const L=toL(j.x0+u*j.step*j.d,j.y0-(j.row0+v*j.step)*j.d,j.plane);if(A){L[1]+=br;return shade(A,L,j.t,A.run(L[0],L[1],j.t,j.N),j.a,j.pal);}return colour(classify(L[0],L[1],j.t,j.N),j.pal);};
   const one=new Float32Array(W*(H+2)*3),lo=s>1?-1:0,hi=s>1?H+1:H; // one sample per pixel, with a border row for the edge test
   for(let v=lo;v<hi;v++)for(let u=0;u<W;u++){const c=at(u+.5,v+.5),k=3*((v+1)*W+u);one[k]=c[0];one[k+1]=c[1];one[k+2]=c[2];}
   const df=(a,b)=>Math.abs(one[a]-one[b])+Math.abs(one[a+1]-one[b+1])+Math.abs(one[a+2]-one[b+2]);
@@ -190,13 +212,136 @@ function tile(j){
 }
 // curve where a fixed point is neutral: lambda = 1-(1-e^{i a})/t, L = lambda e^{-lambda}
 function neutral(t,n){const o=[];for(let i=0;i<=n;i++){const a=2*PI*i/n,x=1-(1-cos(a))/t,y=sin(a)/t,e=exp(-x),c=cos(y),s=sin(y);o.push([e*(x*c+y*s),e*(y*c-x*s)]);}return o;}
-return{classify,reliable,colour,tile,toL,neutral,PAL};
+// Advanced operations. a = {f, ...knobs}; every map F has an analytic derivative except the AGM. L = ln x, B = x. Damping: z -> (1-t) z + t F(z).
+//  M  z -> u2 z^u e^{c z^v} + w2 z^w + q,  c = s e^{i th} L, start 1        (value shown: x^z)
+//  D  z -> (x z)^{1-r} x^{r z},            start 1                          (value x^z)
+//  I  the inverse map of D, sheet k of Lambert's function, start 1          (value x^z)
+//  G  z -> AGM(z + x, z x),                start x
+//  S  z -> A^{-1}(A(z) + A(x)), A = d times e^{-i th} ln, start x
+const ADV0={f:'M',u:0,v:1,s:1,th:0,u2:1,ua:0,w:1,w2:0,wa:0,qr:0,qi:0,r:.5,ri:0,k:0,d:2};
+function adv(a){
+ const T2=2*PI;let Lr=0,Li=0,Br=0,Bi=0,cr=0,ci=0,F=0,Fi=0,G=0,Gi=0,K=0;
+ const c0=a.s*cos(a.th*PI/180),c1=a.s*sin(a.th*PI/180),U0=log(a.u2),U1=a.ua*PI/180,W0=a.w2*cos(a.wa*PI/180),W1=a.w2*sin(a.wa*PI/180);
+ const tower=a.f==='M'&&a.u===0&&a.v===1&&a.s===1&&a.th===0&&a.u2===1&&a.ua===0&&a.w2===0&&a.qr===0&&a.qi===0;
+ const petal=a.f==='M'&&a.u===1&&a.v>0&&a.u2===1&&a.ua===0&&a.w2===0&&a.qr===0&&a.qi===0;
+ const set=(p,q)=>{Lr=p;Li=q;const e=exp(min(p,709));Br=e*cos(q);Bi=q===0?0:e*sin(q);cr=c0*p-c1*q;ci=c0*q+c1*p;};
+ function M(x,y,D){
+  let l=0,m=0,P=1,Q=0;const zero=x===0&&y===0,nl=!(a.u===0&&(a.v===1||a.v===0)&&a.w2===0);
+  if(zero){if(a.u<0||a.v<0||(a.w2&&a.w<0))return false;P=a.v===0?1:0;if(a.u>0){F=a.qr;Fi=a.qi;if(a.w2&&a.w===0){F+=W0;Fi+=W1;}if(D){const one=a.u===1&&a.v>0;if(a.u<1||(a.u===1&&a.v===0)||(a.w2&&a.w>0&&a.w<=1)){G=Infinity;return true;}G=one?a.u2*cos(U1):0;Gi=one?a.u2*sin(U1):0;}return true;}}
+  else if(nl){l=.5*log(x*x+y*y);if(!isFinite(l))l=log(hypot(x,y));m=atan2(y,x);}
+  if(a.v===1){P=x;Q=y;}else if(a.v!==0&&!zero){const e=exp(a.v*l);if(!(e<1e300))return false;P=e*cos(a.v*m);Q=e*sin(a.v*m);}
+  const s=cr*P-ci*Q,t=cr*Q+ci*P,A=U0+a.u*l+s,b=U1+a.u*m+t;if(!(A<700))return false;
+  const e=exp(A);F=e*cos(b);Fi=b===0?0:e*sin(b);
+  if(D){K=a.u===0&&a.v===1?hypot(cr,ci):hypot(a.u+a.v*s,a.v*t)/hypot(x,y);if(a.u===0&&a.v===1){G=cr*F-ci*Fi;Gi=cr*Fi+ci*F;}else{const p=a.u+a.v*s,q=a.v*t,n=F*p-Fi*q,k=F*q+Fi*p,d=x*x+y*y;G=(n*x+k*y)/d;Gi=(k*x-n*y)/d;}}
+  if(a.w2){const e2=exp(a.w*l);if(!(e2<1e300))return false;const p=e2*cos(a.w*m),q=e2*sin(a.w*m),n=W0*p-W1*q,k=W0*q+W1*p;F+=n;Fi+=k;if(D){const d=x*x+y*y;G+=a.w*(n*x+k*y)/d;Gi+=a.w*(k*x-n*y)/d;}}
+  F+=a.qr;Fi+=a.qi;return true;}
+ function Dl(x,y,D){ // exponent (1-r)(L + ln z) + r L z
+  if(a.r===1&&a.ri===0){const s=Lr*x-Li*y,t=Lr*y+Li*x;if(!(s<700))return false;const e=exp(s);F=e*cos(t);Fi=t===0?0:e*sin(t);G=Lr*F-Li*Fi;Gi=Lr*Fi+Li*F;K=hypot(Lr,Li);return true;}
+  if(x===0&&y===0){if(a.r>=1)return false;F=Fi=0;if(D){if(a.r===0&&a.ri===0){G=Br;Gi=Bi;}else G=Infinity;}return true;}
+  const l=log(hypot(x,y))+Lr,m=atan2(y,x)+Li,o=1-a.r,s=Lr*x-Li*y,t=Lr*y+Li*x,A=o*l+a.ri*m+a.r*s-a.ri*t,b=o*m-a.ri*l+a.r*t+a.ri*s;
+  if(!(A<700))return false;const e=exp(A);F=e*cos(b);Fi=b===0?0:e*sin(b);
+  if(D){const d=x*x+y*y,p=(o*x-a.ri*y)/d+a.r*Lr-a.ri*Li,q=(-a.ri*x-o*y)/d+a.r*Li+a.ri*Lr;K=hypot(p,q);G=F*p-Fi*q;Gi=F*q+Fi*p;}return true;}
+ // Lambert W on sheet k from the principal logarithm (g,h) of its argument: w + Log w = g + ih + 2 pi i k
+ let w0=0,w1=0;
+ function lam(g,h,k){let x,y;const near=abs(g+1)<1.2&&(k===0||(k===-1&&h>0)||(k===1&&h<0))&&g<1;let dbl=false;
+  if(k===-1&&h>=PI-1e-15&&g<=-1){dbl=true;}
+  const H=dbl?h:h+T2*k;
+  if(near){const e=exp(g+1),pr=2*(e*cos(h)+1),pi=2*e*sin(h),q=hypot(pr,pi);if(q<1.2){let sr=sqrt(max(0,(q+pr)/2)),si=sqrt(max(0,(q-pr)/2));if(pi<0)si=-si;if(k!==0){sr=-sr;si=-si;}x=-1+sr-(sr*sr-si*si)/3;y=si-2*sr*si/3;}}
+  if(x===undefined){if(k===0&&g<0){const e=exp(g),p=e*cos(h),q=e*sin(h);x=p-(p*p-q*q);y=q-2*p*q;}else{const n=hypot(g,H);x=g-log(n||1e-300);y=H-atan2(H,g);if(dbl)y=0;}}
+  for(let i=0;i<40;i++){const n=x*x+y*y;if(n===0)break;const lr=.5*log(n),li=y===0&&x<0?(H<0&&!dbl?-PI:PI):atan2(y,x),p=1+g-lr,q=H-li,ur=x*p-y*q,ui=x*q+y*p,vr=1+x,d=vr*vr+y*y;if(d<1e-30)break;const X=(ur*vr+ui*y)/d,Y=(ui*vr-ur*y)/d,dd=abs(X-x)+abs(Y-y);x=X;y=Y;if(dd<4e-16*(1+abs(x)+abs(y)))break;}
+  w0=x;w1=y;}
+ const wrap=h=>{h-=T2*round(h/T2);return h<=-PI?h+T2:h;};
+ function In(x,y,D){
+  const o=1-a.r,oo=o*o+a.ri*a.ri;if(x===0&&y===0){if(oo<1e-20||(o/oo<=1&&(a.r||a.ri)))return false;F=Fi=0;if(a.r||a.ri)G=Gi=0;else{const e=exp(-Lr);G=e*cos(Li);Gi=-e*sin(Li);}return true;}const l=log(hypot(x,y)),m=atan2(y,x),d=x*x+y*y;
+  if(a.r===0&&a.ri===0){const e=exp(-Lr);if(!(e<1e300))return false;const p=e*cos(Li),q=-e*sin(Li);F=x*p-y*q;Fi=x*q+y*p;G=p;Gi=q;return true;}
+  const LL=Lr*Lr+Li*Li;if(LL===0)return false;
+  if(oo<1e-20){const lm=m+T2*a.k;F=(l*Lr+lm*Li)/LL;Fi=(lm*Lr-l*Li)/LL;const e=x*Lr-y*Li,f=x*Li+y*Lr,g=e*e+f*f;G=e/g;Gi=-f/g;return true;}
+  const nr=o/oo,ni=a.ri/oo,zr=nr-1,zi=ni,Zr=zr*Lr-zi*Li,Zi=zr*Li+zi*Lr,g=log(hypot(Zr,Zi))+nr*l-ni*m-Lr,h=wrap(atan2(Zi,Zr)+nr*m+ni*l-Li);
+  if(!isFinite(g)||g>1e15)return false;lam(g,h,a.k);const q=Zr*Zr+Zi*Zi;F=(w0*Zr+w1*Zi)/q;Fi=(w1*Zr-w0*Zi)/q;if(!isFinite(F))return false;
+  if(D){const er=x*(1+w0)-y*w1,ei=x*w1+y*(1+w0),dd=er*er+ei*ei,p=F*nr-Fi*ni,s=F*ni+Fi*nr;G=(p*er+s*ei)/dd;Gi=(s*er-p*ei)/dd;}return true;}
+ function agm(x,y){let p=x+Br,q=y+Bi,r=x*Br-y*Bi,s=x*Bi+y*Br;for(let i=0;i<60;i++){const X=.5*(p+r),Y=.5*(q+s),e=p*r-q*s,f=p*s+q*r,n=hypot(e,f);let g=sqrt(max(0,(n+e)/2)),h=sqrt(max(0,(n-e)/2));if(f<0)h=-h;const A=X-g,Bb=Y-h,Cc=X+g,Dd=Y+h;if(A*A+Bb*Bb>Cc*Cc+Dd*Dd){g=-g;h=-h;}p=X;q=Y;r=g;s=h;if(abs(p-r)+abs(q-s)<1e-15*(abs(p)+abs(q)))break;if(!(n<1e290))return false;}F=p;Fi=q;return true;}
+ function Ag(x,y,D){if(D){const h=1e-6*(1+hypot(x,y));if(!agm(x+h,y))return false;const p=F,q=Fi;if(!agm(x-h,y))return false;G=(p-F)/(2*h);Gi=(q-Fi)/(2*h);}return agm(x,y);}
+ let sing=false;const sc=cos(a.th*PI/180),ss=sin(a.th*PI/180);
+ function Ro(x,y,D){sing=false;let p=x,q=y,r=Br,s=Bi,gr=1,gi=0;
+  for(let i=0;i<a.d;i++){const n=p*p+q*q,k=r*r+s*s;if(n===0||k===0)return false;if(D){const e=(gr*p+gi*q)/n,f=(gi*p-gr*q)/n;gr=e*sc+f*ss;gi=f*sc-e*ss;}
+   const l=.5*log(n),m=atan2(q,p);p=l*sc+m*ss;q=m*sc-l*ss;let u=.5*log(k),v=atan2(s,r);if(i===0){u=Lr;v=Li;}r=u*sc+v*ss;s=v*sc-u*ss;}
+  p+=r;q+=s;for(let i=0;i<a.d;i++){const u=p*sc-q*ss,v=p*ss+q*sc;if(!(u<700))return false;const e=exp(u);if(e<1e-6)sing=true;p=e*cos(v);q=v===0?0:e*sin(v);if(D){const X=gr*p-gi*q,Y=gr*q+gi*p;gr=X*sc-Y*ss;gi=X*ss+Y*sc;}}
+  F=p;Fi=q;G=gr;Gi=gi;return true;}
+ const step={M,D:Dl,I:In,G:Ag,S:Ro}[a.f],own=a.f==='G'||a.f==='S';
+ const grow1=(e,x,y)=>{const g=hypot(G,Gi);if(e*max(K,F||Fi?min(1e300,g/hypot(F,Fi)):0)>1e-2)return Infinity;return e*g+2.3e-16*(1+hypot(F,Fi)+g*(1+hypot(x,y)));};
+ // one damped term with derivative; result in F, G
+ const full=(x,y,t)=>{K=0;if(!step(x,y,true))return false;if(t!==1){F=(1-t)*x+t*F;Fi=(1-t)*y+t*Fi;G=1-t+t*G;Gi*=t;}return true;};
+ const und=(n,x,y)=>[0,0,n,0,x,y,0,0,0];
+ function run(p,q,t,N){
+  if(tower){const r=classify(p,q,t,N);r[8]=0;return r;}
+  set(p,q);let x=own?Br:1,y=own?Bi:0,X=x,Y=y,rn=0,next=8;const s=1-t;
+  for(let n=1;n<=N;n++){
+   if(!step(x,y,false))return[2,0,n,0,x,y,0,0,0];
+   if(t===1){x=F;y=Fi;}else{x=s*x+t*F;y=s*y+t*Fi;}
+   if(!(abs(x)+abs(y)<1e300))return[2,0,n,0,x,y,0,0,0];
+   if(abs(x-X)+abs(y-Y)<1e-12*(1+abs(x)+abs(y))){
+    let u=x,v=y,mr=1,mi=0,er=0,k=0;const P=n-rn;
+    for(let j=1;j<=P;j++){const u0=u,v0=v;if(!full(u,v,t))return und(n,x,y);er=grow1(er,u0,v0);if(!(er<1e-3*(1+hypot(F,Fi))))return und(n,x,y);const m=mr*G-mi*Gi;mi=mr*Gi+mi*G;mr=m;u=F;v=Fi;if(abs(u-x)+abs(v-y)<1e-6*(1+abs(x)+abs(y))){k=j;break;}}
+    const m=hypot(mr,mi);if(!k||!(er<1e-5*(1+abs(x)+abs(y)))||!(m<1))return petal&&k===1&&m<1+1e-6?[1,1,n,1,x,y,1,0,1]:und(n,x,y);
+    return[1,k,n,m,x,y,mr,mi,k===1&&!own&&abs(x)+abs(y)<1e-9&&!(a.f==='M'&&(a.u===0||a.u===1)&&(a.v===0||a.v===1))&&!(a.ri===0&&a.r===0&&a.f!=='M')||sing?2:0];}
+   if(n===next){X=x;Y=y;rn=n;next=floor(next*1.6)+1;
+    if(petal){const h=hypot(x,y);if(h===0)return[1,1,n,1,0,0,1,0,1];const e=exp(a.v*log(h)),b=a.v*atan2(y,x),P=e*cos(b),Q=e*sin(b),w=a.v*(cr*P-ci*Q),z=a.v*(cr*Q+ci*P);if(-w/(w*w+z*z)>50)return[1,1,n,1,0,0,1,0,1];}} // attracting petal of the neutral fixed point 0
+  }
+  return fin(t,N,x,y);}
+ function fin(t,N,x0,y0){
+  for(let p=1;p<=8;p++){let x=x0,y=y0,ok=false,mr=1,mi=0;
+   for(let k=0;k<12;k++){let u=x,v=y;mr=1;mi=0;let bad=false;for(let j=0;j<p;j++){if(!full(u,v,t)){bad=true;break;}const m=mr*G-mi*Gi;mi=mr*Gi+mi*G;mr=m;u=F;v=Fi;}
+    if(bad)break;const f=u-x,g=v-y,d=mr-1,e=mi,D=d*d+e*e;if(!(D>1e-24))break;const h=(f*d+g*e)/D,i=(g*d-f*e)/D;x-=h;y-=i;if(!(abs(x-x0)+abs(y-y0)<.5*(1+abs(x0)+abs(y0))))break;if(abs(h)+abs(i)<1e-12*(1+abs(x)+abs(y))){ok=true;break;}}
+   const m=hypot(mr,mi);if(!ok||!(m<1))continue;
+   let u=x0,v=y0;for(let j=0;j<60*p;j++){if(!step(u,v,false)){u=NaN;break;}u=(1-t)*u+t*F;v=(1-t)*v+t*Fi;} // the orbit must really be closing in on it
+   if(hypot(u-x,v-y)<.999*hypot(x0-x,y0-y))return[1,p,N,m,x,y,mr,mi,0];}
+  return und(N,x0,y0);}
+ function orbit(p,q,t,n){set(p,q);let x=own?Br:1,y=own?Bi:0;const o=own?[]:[[x,y]];if(own)o.push([x,y]);for(let k=1;k<n;k++){if(!step(x,y,false))break;x=(1-t)*x+t*F;y=(1-t)*y+t*Fi;if(!(abs(x)+abs(y)<1e300))break;o.push([x,y]);}return o;}
+ function cycle(p,q,t,r){set(p,q);let x=r[4],y=r[5];const o=[[x,y]];for(let k=1;k<r[1]&&k<400;k++){if(!step(x,y,false))break;x=(1-t)*x+t*F;y=(1-t)*y+t*Fi;o.push([x,y]);}return o;}
+ function sure(p,q,t,n){set(p,q);let x=own?Br:1,y=own?Bi:0,e=0;for(let k=0;k<n;k++){if(!full(x,y,t))break;e=grow1(e,x,y);x=F;y=Fi;if(!(e<1e-3*(1+hypot(x,y))))return false;}return true;}
+ // where a fixed point is neutral (M without extra terms, u != 1, v != 0): m = 1-(1-e^{ia})/t, W = (m-u)/v, z = e^{W/(1-u)}, c = W z^{-v}
+ function curve(t,n){if(tower)return neutral(t,n);if(a.f!=='M'||a.u===1||a.v===0||a.w2||a.qr||a.qi||a.u2!==1||a.ua||a.s===0)return[];
+  const o=[],d=c0*c0+c1*c1;for(let i=0;i<=n;i++){const A=T2*i/n,W=(1-(1-cos(A))/t-a.u)/a.v,V=sin(A)/t/a.v,g=W/(1-a.u),h=V/(1-a.u);if(abs(h)>PI){o.push([NaN,NaN]);continue;}const e=exp(-a.v*g),x=e*cos(a.v*h),y=-e*sin(a.v*h),p=W*x-V*y,q=W*y+V*x;o.push([(p*c0+q*c1)/d,(q*c0-p*c1)/d]);}return o;}
+ const val=(p,q,z)=>{if(own)return z;const s=p*z[0]-q*z[1],t=p*z[1]+q*z[0];return s<700?[exp(s)*cos(t),t===0?0:exp(s)*sin(t)]:null;};
+ return{run,orbit,cycle,sure,curve,val,own,tower,lam:(g,h,k)=>{lam(g,h,k);return[w0,w1];},map:(p,q,x,y)=>{set(p,q);return step(x,y,true)?[F,Fi,G,Gi]:null;}};
+}
+/* ---------- what the colour shows ---------- */
+const hsl=(h,s,l)=>{h=(h%1+1)%1*6;const c=(1-abs(2*l-1))*s,x=c*(1-abs(h%2-1)),m=l-c/2,k=floor(h)%6;return[[c,x,0],[x,c,0],[0,c,x],[0,x,c],[x,0,c],[c,0,x]][k].map(v=>255*(v+m));};
+const wheel=(re,im)=>{const r=hypot(re,im);return hsl(atan2(im,re)/T_2+.6,.72,.5+.36*(2/PI)*Math.atan(.8*log(r+1e-300)));},T_2=2*PI;
+const RAMP=[[13,20,48],[46,74,140],[60,140,160],[150,195,120],[250,226,140]];
+const ramp=u=>{u=min(.9999,max(0,u||0))*4;const i=floor(u),f=u-i;return RAMP[i].map((v,k)=>v+(RAMP[i+1][k]-v)*f);};
+const prime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;};
+const shows=(p,f)=>f==='all'||p===1||(f==='prime'?prime(p):f==='comp'?!prime(p):p===+f);
+// (ln x)^{k-j} e_{k-j}(cycle); j = 0 is the multiplier of the plain tower. Levels past the last one use the last one.
+function invariant(L,pts,j){const k=pts.length,m=max(1,k-j),e=[[1,0]];for(const z of pts){for(let i=min(e.length,m);i>0;i--){const q=e[i]||[0,0],b=e[i-1];e[i]=[q[0]+b[0]*z[0]-b[1]*z[1],q[1]+b[0]*z[1]+b[1]*z[0]];}}let r=e[m];for(let i=0;i<m;i++)r=[r[0]*L[0]-r[1]*L[1],r[0]*L[1]+r[1]*L[0]];return r;}
+function shade(A,L,t,r,o,pal){ // o: {mode, only, j}
+ if(r[0]!==1)return colour(r,pal);
+ if(r[8]===1&&(o.mode==='period'||o.mode==='mult'||o.mode==='speed')){const k=min(1,log(r[2]/40)/log(20)),a=PAL[pal].per[0],b=pal==='night'?[70,58,34]:[190,200,214];if(o.mode==='period')return a.map((v,i)=>v+(b[i]-v)*max(0,k));if(o.mode==='speed')return ramp(0);}
+ if(o.only!=='all'&&!shows(r[1],o.only))return PAL[pal].und.map(v=>v*.45+(pal==='night'?14:138));
+ if(o.mode==='period')return colour(r,pal);
+ if(o.mode==='mult')return hsl(atan2(r[7],r[6])/T_2+.6,.72,.92-.62*r[3]);
+ if(o.mode==='speed')return ramp(r[3]===0?1:.42*Math.log10(1-log(r[3])/r[1]*20));
+ const c=r[1]===1?[[r[4],r[5]]]:A.cycle(L[0],L[1],t,r),k=c.length;let sx=0,sy=0;for(const z of c){sx+=z[0]/k;sy+=z[1]/k;}
+ if(o.mode==='limit')return wheel(sx,sy);
+ if(k>40&&(o.mode==='inv'||o.mode==='disc'))return PAL[pal].und; // too long a cycle for these
+ if(o.mode==='inv')return wheel(...invariant(L,c,o.j));
+ const lg=v=>.5+.5*(2/PI)*Math.atan(.6*log(v+1e-300));
+ if(o.mode==='near')return ramp(lg(min(...c.map(z=>hypot(z[0],z[1])))));
+ if(o.mode==='far')return ramp(lg(max(...c.map(z=>hypot(z[0],z[1])))));
+ if(k===1)return PAL[pal].und;
+ if(o.mode==='spread')return ramp(lg(max(...c.map(z=>hypot(z[0]-sx,z[1]-sy)))));
+ let p=1,q=0,g=0;for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){const x=c[i][0]-c[j][0],y=c[i][1]-c[j][1];g+=2*log(hypot(x,y));q+=2*atan2(y,x);}return wheel(exp(min(300,max(-300,g)))*cos(q),exp(min(300,max(-300,g)))*sin(q)); // discriminant
+}
+
+return{adv,ADV0,shade,invariant,ramp,hsl,classify,reliable,colour,tile,toL,neutral,PAL};
 }
 
 (function(){
 const C=core(),g=id=>document.getElementById(id),E=Math.E,PI=Math.PI,cv=g('map'),ov=g('over'),cx=cv.getContext('2d'),ox=ov.getContext('2d');
+const KEYS=[],MODES=[],ONLY=[['all','all'],['prime','prime periods'],['comp','composite periods'],...[2,3,4,5,6,7,8,9].map(n=>[String(n),'period '+n+' only'])];
 const HOME={base:{x:.6,y:0,w:9},ln:{x:0,y:0,w:14}};
-const S={plane:'base',x:.6,y:0,w:9,t:1,N:600,pal:'night',curve:true,p:[Math.SQRT2,0],L:[Math.log(Math.SQRT2),0]};
+const S={plane:'base',x:.6,y:0,w:9,t:1,N:600,pal:'night',curve:true,p:[Math.SQRT2,0],L:[Math.log(Math.SQRT2),0],adv:null};
+let A=null;const Le=()=>S.adv&&S.plane==='base'?[S.L[0],S.L[1]+2*PI*S.adv.b]:S.L; // the logarithm in use
 const PLACES=[['√2 → 2','base',.6,0,9,Math.SQRT2,0],['The number i','base',0,1,3,0,1],['Euler’s upper end','base',1.55,0,.5,Math.exp(1/E),0],['Euler’s lower end','base',.066,0,.3,.05,0],
  ['Period 3','base',-1.6,1.9,4.5,-2.5,2.2],['Period 4','base',2.9,1.3,3,3.2,1.25],['The coast','base',-.62,.62,1.5,-.62,.62],['Whole ln x map','ln',0,0,14,Math.SQRT2,0]];
 /* ---------- workers ---------- */
@@ -211,7 +356,7 @@ function pump(){
  else if(!ticking&&queue.length){ticking=true;setTimeout(()=>{ticking=false;const j=queue.shift();if(j){const r=C.tile(j);got({gen:j.gen,j,buf:r.buf,W:r.W,H:r.H});pump();}},0);}}
 function render(view,W,H,passes,tileFn,doneFn){
  gen++;queue=[];const d=view.w/W,x0=view.x-view.w/2,y0=view.y+H*d/2;onTile=tileFn;onDone=doneFn;
- for(const[step,ss]of passes){const rows=Math.max(step,Math.ceil(24/step)*step);const js=[];for(let r=0;r<H;r+=rows)js.push({gen,x0,y0,d,w:W,row0:r,rows:Math.min(rows,H-r),step,ss,plane:view.plane,t:view.t,N:view.N,pal:view.pal});
+ for(const[step,ss]of passes){const rows=Math.max(step,Math.ceil(24/step)*step);const js=[];for(let r=0;r<H;r+=rows)js.push({gen,x0,y0,d,w:W,row0:r,rows:Math.min(rows,H-r),step,ss,plane:view.plane,t:view.t,N:view.N,pal:view.pal,a:view.adv});
   js.sort((a,b)=>Math.abs(a.row0+rows/2-H/2)-Math.abs(b.row0+rows/2-H/2));queue.push(...js);}
  pump();return queue.length+busy;}
 const tmp=document.createElement('canvas'),tc=tmp.getContext('2d');
@@ -237,7 +382,7 @@ const ofL=(a,b)=>S.plane==='ln'?[a,b]:[Math.exp(a)*Math.cos(b),Math.exp(a)*Math.
 function overlay(){
  const k=cv.width/cv.getBoundingClientRect().width;ox.clearRect(0,0,ov.width,ov.height);
  const line=(w,c)=>{ox.lineWidth=w*k;ox.strokeStyle=c;ox.stroke();};const lt=S.pal==='night';
- if(S.curve){ox.beginPath();let pen=false,last=null;for(const[a,b]of C.neutral(S.t,4000)){if(S.plane==='base'&&Math.abs(b)>PI){pen=false;continue;}const q=toPx(...ofL(a,b));if(!(Math.abs(q[0])<1e6&&Math.abs(q[1])<1e6)){pen=false;continue;}
+ if(S.curve){ox.beginPath();let pen=false,last=null;for(const[a,b0]of A?A.curve(S.t,4000):C.neutral(S.t,4000)){const b=b0-(A&&S.plane==='base'?2*PI*S.adv.b:0);if(S.plane==='base'&&Math.abs(b)>PI){pen=false;continue;}const q=toPx(...ofL(a,b));if(!(Math.abs(q[0])<1e6&&Math.abs(q[1])<1e6)){pen=false;continue;}
    if(last&&Math.hypot(q[0]-last[0],q[1]-last[1])>cv.width)pen=false;pen?ox.lineTo(...q):ox.moveTo(...q);pen=true;last=q;}line(1.4,lt?'rgba(255,255,255,.85)':'rgba(20,28,40,.8)');}
  const q=toPx(...(S.plane==='ln'?S.L:S.p));ox.beginPath();ox.arc(q[0],q[1],6*k,0,7);line(4,'#10151c');line(2,'#fff');}
 /* ---------- knobs ---------- */
@@ -254,6 +399,7 @@ function orbit(n){const[a,b]=S.L,t=S.t;let r=1,i=0;const o=[];for(let k=0;k<n;k+
 function tell(typed){
  if(!typed){g('xr').value=num(S.p[0]);g('xi').value=num(S.p[1]);}
  KM.set(absx());KA.set(angle());g('mv').textContent=+absx().toPrecision(4);g('av').textContent=+angle().toFixed(2)+'°';
+ if(A&&!(A.tower&&!S.adv.b))return tellA();
  const r=C.classify(S.L[0],S.L[1],S.t,20000),real=S.L[1]===0,o=orbit(400);let v,w,s='';
  const sure=r[0]!==2||real||C.reliable(S.L[0],S.L[1],S.t,r[2]);if(!sure)r[0]=0;
  const word=S.t<1?'The damped iteration':'The tower';
@@ -275,17 +421,30 @@ function plot(o,real,r){
   if(o0[0]>0&&o0[0]<W)s+=`<line x1="${o0[0]}" x2="${o0[0]}" y1="0" y2="${H}" stroke="${c('--rule')}"/>`;if(o0[1]>0&&o0[1]<H)s+=`<line y1="${o0[1]}" y2="${o0[1]}" x1="0" x2="${W}" stroke="${c('--rule')}"/>`;lab='The first '+keep.length+' terms in the complex plane. The open circle is the first.';}
  const f=q=>q[0].toFixed(1)+','+q[1].toFixed(1);s+=`<polyline fill="none" stroke="${c('--math')}" stroke-opacity=".45" points="${P.map(f).join(' ')}"/>`+P.map((q,i)=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i?2.4:4}" fill="${i?c('--math'):c('--card')}" stroke="${c('--math')}"/>`).join('');
  g('orbit').innerHTML=s;g('onote').textContent=lab;}
+function tellA(){ // any operation of the Advanced panel
+ const L=Le(),r=A.run(L[0],L[1],S.t,20000),o=A.orbit(L[0],L[1],S.t,400),real=o.every(z=>Math.abs(z[1])<1e-13*(1+Math.abs(z[0])));let v,w,s='';
+ const show=(z,i)=>{const y=A.own?null:A.val(L[0],L[1],z);return'z = '+cn(...z)+(y?'\n  xᶻ = '+cn(...y):'')+'\n';};
+ if(r[0]===2&&!real&&!A.sure(L[0],L[1],S.t,r[2]))r[0]=0;
+ if(r[0]===1&&r[1]===1){v='Converges';w=r[8]===1?'The terms creep towards one number, slower and slower: the fixed point there is neutral.':'The terms settle on one number.';s=show([r[4],r[5]]);}
+ else if(r[0]===1){v='Cycle of '+r[1];w='The terms end up visiting '+r[1]+' numbers in turn.';s=A.cycle(L[0],L[1],S.t,r).slice(0,8).map(show).join('');if(r[1]>8)s+='…\n';}
+ else if(r[0]===2){v='Out of range';w='After '+(r[2]-1)+' terms the next one cannot be computed: too large, or a logarithm of zero. That alone does not prove divergence.';}
+ else{v='Not decided';w='No limit and no cycle found that rounding errors leave in no doubt.';}
+ if(r[0]===1&&!r[8]){s+='multiplier '+(r[3]<1e-12?'below 1e-12':cn(+r[6].toPrecision(6),+r[7].toPrecision(6)));if(r[3]>=1e-12)s+='\nsize '+r[3].toPrecision(6);}
+ g('verdict').textContent=v;g('why').textContent=w;g('out').textContent=s.trim();plot(o,real,r);}
 /* ---------- state ---------- */
 function pick(a,b){if(S.plane==='ln'){S.L=[a,b];S.p=[Math.exp(a)*Math.cos(b),Math.exp(a)*Math.sin(b)];}else{if(a===0&&b===0)return;S.p=[a,b];S.L=C.toL(a,b,'base');}
  tell();overlay();hash();}
 let ht;function hash(){clearTimeout(ht);ht=setTimeout(()=>{try{history.replaceState(null,'','#'+view());}catch(e){}},300);}
-const view=()=>['m='+S.plane,'c='+S.x+','+S.y,'w='+S.w,'t='+S.t,'n='+S.N,'k='+S.pal,'l='+S.L[0]+','+S.L[1]].join('&');
+const view=()=>['m='+S.plane,'c='+S.x+','+S.y,'w='+S.w,'t='+S.t,'n='+S.N,'k='+S.pal,'l='+S.L[0]+','+S.L[1]].join('&')+(S.adv?'&a='+KEYS.map(k=>S.adv[k]).join():'');
 function load(){const q=new URLSearchParams(location.hash.slice(1)),n=(k,i)=>{const v=parseFloat((q.get(k)||'').split(',')[i||0]);return isFinite(v)?v:null;};
  if(q.get('m')==='ln'||q.get('m')==='base')S.plane=q.get('m');if(n('c')!==null&&n('c',1)!==null&&n('w')>0){S.x=n('c');S.y=n('c',1);S.w=Math.min(60,Math.max(1e-11,n('w')));}
  if(n('t')>=.05&&n('t')<=1)S.t=n('t');if([300,600,2000,8000].includes(n('n')))S.N=n('n');if(C.PAL[q.get('k')]&&Object.hasOwn(C.PAL,q.get('k')))S.pal=q.get('k');
- if(n('l')!==null&&n('l',1)!==null){S.L=[n('l'),n('l',1)];S.p=[Math.exp(S.L[0])*Math.cos(S.L[1]),Math.exp(S.L[0])*Math.sin(S.L[1])];}}
+ if(n('l')!==null&&n('l',1)!==null){S.L=[n('l'),n('l',1)];S.p=[Math.exp(S.L[0])*Math.cos(S.L[1]),Math.exp(S.L[0])*Math.sin(S.L[1])];}
+ setA(readA(q.get('a')));panel();}
 function sync(){g('pb').setAttribute('aria-pressed',S.plane==='base');g('pl').setAttribute('aria-pressed',S.plane==='ln');KT.set(S.t);g('tv').textContent=S.t;g('N').value=S.N;g('pal').value=S.pal;g('curve').checked=S.curve;
- const rgb=a=>'rgb('+a.map(Math.round).join()+')',P=C.PAL[S.pal];g('legend').innerHTML=P.per.map((c,i)=>`<span><i style="background:${rgb(c)}"></i>${i?(i===8?'9 or more':i+1):'converges (period 1)'}</span>`).join('')+`<span><i style="background:${rgb(P.esc[0])}"></i>out of range</span><span><i style="background:${rgb(P.und)}"></i>not decided</span>`;}
+ const rgb=a=>'rgb('+a.map(Math.round).join()+')',P=C.PAL[S.pal];g('places').hidden=!!(A&&!A.tower);const od=`<span><i style="background:${rgb(P.esc[0])}"></i>out of range</span><span><i style="background:${rgb(P.und)}"></i>not decided</span>`;
+ if(S.adv&&S.adv.mode!=='period'){const m=MODES.find(q=>q[0]===S.adv.mode),n=24,cs=[...Array(n+1)].map((_,i)=>rgb(m[3]?C.hsl(i/n,.72,.5):C.ramp(i/n))).join();g('legend').innerHTML=`<span><i class="gr" style="background:linear-gradient(90deg,${cs})"></i>${m[2]}</span>`+od;return;}
+ g('legend').innerHTML=P.per.map((c,i)=>`<span><i style="background:${rgb(c)}"></i>${i?(i===8?'9 or more':i+1):'converges (period 1)'}</span>`).join('')+od;}
 let dt;const later=ms=>{clearTimeout(dt);dt=setTimeout(draw,ms);};
 function zoom(f,px,py){const W=cv.width,d=S.w/W,w=Math.min(60,Math.max(1e-11,S.w*f)),d2=w/W;px=px??W/2;py=py??cv.height/2;S.x+=(px-W/2)*(d-d2);S.y-=(py-cv.height/2)*(d-d2);S.w=w;preview();later(140);hash();}
 let raf=0;function preview(){if(raf||saving)return;raf=requestAnimationFrame(()=>{raf=0;if(!shown||shown.plane!==S.plane)return;gen++;queue=[];if(!preview.src||preview.of!==shown){preview.src=document.createElement('canvas');preview.src.width=cv.width;preview.src.height=cv.height;preview.src.getContext('2d').drawImage(cv,0,0);preview.of=shown;preview.v={...shown};}
@@ -302,7 +461,7 @@ cv.addEventListener('keydown',e=>{const s=S.w*.1,m={ArrowLeft:[-s,0],ArrowRight:
 g('zin').onclick=()=>zoom(.6);g('zout').onclick=()=>zoom(1/.6);
 function go(p){Object.assign(S,{plane:p[1],x:p[2],y:p[3],w:p[4]});S.p=[p[5],p[6]];S.L=C.toL(p[5],p[6],'base');shown=null;sync();tell();draw();hash();}
 g('places').innerHTML=PLACES.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');g('places').onclick=e=>{const b=e.target.closest('button');if(b)go(PLACES[b.dataset.i]);};
-function plane(p){if(S.plane===p)return;S.plane=p;Object.assign(S,HOME[p]);shown=null;if(p==='base'&&Math.abs(S.L[1])>PI)S.L=C.toL(...S.p,'base');sync();tell();draw();hash();}
+function plane(p){if(S.plane===p)return;S.plane=p;Object.assign(S,HOME[p]);if(S.adv){setA({...S.adv,b:0});panel();}shown=null;if(p==='base'&&Math.abs(S.L[1])>PI)S.L=C.toL(...S.p,'base');sync();tell();draw();hash();}
 g('pb').onclick=()=>plane('base');g('pl').onclick=()=>plane('ln');g('reset').onclick=()=>{Object.assign(S,HOME[S.plane]);draw();hash();};
 g('N').onchange=e=>{S.N=+e.target.value;draw();hash();};g('pal').onchange=e=>{S.pal=e.target.value;sync();draw();hash();};g('curve').onchange=e=>{S.curve=e.target.checked;overlay();};
 for(const id of['xr','xi'])g(id).addEventListener('input',()=>{const f=s=>s.trim()===''?0:Number(s.trim().replace(',','.').replace('−','-')),a=f(g('xr').value),b=f(g('xi').value);if(!isFinite(a)||!isFinite(b)||(a===0&&b===0)){g('verdict').textContent='Enter a number other than 0';g('why').textContent=g('out').textContent=g('onote').textContent='';g('orbit').innerHTML='';return;}
@@ -313,11 +472,60 @@ g('save').onclick=()=>{if(saving){saving=false;gen++;queue=[];g('save').textCont
  clearTimeout(dt);const W=+g('size').value,H=Math.round(W*cv.height/cv.width),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');let done=0;saving=true;g('save').textContent='Cancel';
  const n=Math.ceil(H/24);render({...S},W,H,[[1,2]],m=>{blit(x,m);done++;status('Computing the picture: '+Math.round(100*done/n)+' %');},()=>c.toBlob(b=>{if(!saving)return;saving=false;g('save').textContent='Save picture';if(b){give(b,`power-tower_${S.plane}_${S.x.toPrecision(6)}_${S.y.toPrecision(6)}_w${S.w.toPrecision(3)}_t${S.t}.png`);status('Picture saved.');}else status('This browser could not make a picture of that size.');draw2();}));};
 function draw2(){const s=g('status').textContent;setTimeout(()=>{if(g('status').textContent===s)draw();},1500);}
-g('csv').onclick=()=>{const o=orbit(400);give(new Blob(['# x = '+S.p.join(' + i*')+', ln x = '+S.L.join(' + i*')+', step t = '+S.t+'\nterm,re,im\n'+o.map((z,i)=>[i+1,...z].join()).join('\n')+'\n'],{type:'text/csv'}),'power-tower-terms.csv');};
+g('csv').onclick=()=>{const L=Le(),o=A?A.orbit(L[0],L[1],S.t,400):orbit(400);give(new Blob(['# x = '+S.p.join(' + i*')+', ln x = '+S.L.join(' + i*')+', step t = '+S.t+(A?', operation '+KEYS.map(k=>k+'='+S.adv[k]).join(' '):'')+'\nterm,re,im\n'+o.map((z,i)=>[i+1,...z].join()).join('\n')+'\n'],{type:'text/csv'}),'power-tower-terms.csv');};
 g('link').onclick=async()=>{clearTimeout(ht);const u=location.href.split('#')[0]+'#'+view();try{history.replaceState(null,'','#'+view());}catch(e){}let ok=false;try{await navigator.clipboard.writeText(u);ok=true;}catch(e){}g('link').textContent=ok?'Copied':'Copy it from the address bar';setTimeout(()=>g('link').textContent='Copy link to this view',2000);};
 let rs;new ResizeObserver(()=>{clearTimeout(rs);rs=setTimeout(()=>{const r=cv.getBoundingClientRect(),k=Math.min(window.devicePixelRatio||1,2);if(Math.abs(r.width*k-cv.width)>1||Math.abs(r.height*k-cv.height)>1)draw();},150);}).observe(cv);
 addEventListener('hashchange',()=>{load();shown=null;sync();tell();draw();});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>tell(true));
+/* ---------- advanced ---------- */
+const NUM={u:[-1,2,.01],v:[-1,2,.01],s:[-2,2,.01],th:[-180,180,.5],u2:[.1,3,.01],ua:[-180,180,.5],w:[-1,2,.01],w2:[0,2,.01],wa:[-180,180,.5],qr:[-2,2,.01],qi:[-2,2,.01],r:[0,1,.01],ri:[-1,1,.01],k:[-3,3,1],d:[2,4,1],b:[-3,3,1],j:[0,5,1]};
+KEYS.push('f',...Object.keys(NUM),'mode','only');
+const D0={...C.ADV0,b:0,j:0,mode:'period',only:'all'},doi=(n,t)=>`<a href="https://doi.org/10.5281/zenodo.${n}">${t}</a>`,E11=doi(23918161,'M11'),XZ='xᶻ is shown beside each term z.';
+// id, plain name, name in the Theory, settings, view of the ln x map, what it does, what the Theory calls it
+const OPS=[
+ ['tower','Power tower','Right caterpillar tetration (RCT)',{},[0,0,14],'Brackets from the top. The map you started with.','Rank four with the brackets leaning right. '+E11],
+ ['nest','Nested roots','Nestrootation (RCN)',{s:-1},[0,0,14],'The x-th root, with the root’s degree again a root: v becomes x^(1/v). '+XZ,'The right caterpillar with the base inverted. '+doi(23417263,'M03')+', '+E11],
+ ['pyr','Self-power, repeated','Pyramidation (PYR)',{u:1},[0,0,14],'Start with v = x and keep replacing v by vᵛ. '+XZ+' The shade shows how long it takes to creep to 1.','The progressing diagonal; its fixed point is neutral. '+E11],
+ ['prr','Self-root, repeated','Rootpyramidation (PRR)',{u:1,s:-1},[0,0,14],'Start with v = x and keep replacing v by v^(1/v). '+XZ,'The diagonal with the base inverted. '+E11],
+ ['left','Tower bracketed from the bottom','Left caterpillar tetration (LCT)',{u:1,v:0},[0,0,14],'((xˣ)ˣ)ˣ…: v becomes vˣ. Simple on purpose: compare it with the power tower.','Rank four with the brackets leaning left. '+E11],
+ ['half','Brackets halfway','Half-Caterpillar (HCt)',{u:.5,v:.5},[-1,0,12],'Between the two bracketings: half of the exponent goes to each side.','u = v = ½ in the Master formula. '+doi(23811277,'M51b')+', '+E11],
+ ['rot','Tower turned by 90°','Base rotor, θ = 90°',{th:90},[0,0,14],'The logarithm of x is turned in the plane before each step.','c = e^(iθ) ln B; θ = 180° is base inversion. '+E11],
+ ['own','Shape your own','Master formula',{u:.3,v:.8,th:20},[0,0,14],'Any mixture. Turn the knobs; the names above are special settings.','H → u₂H^u₁B^(v₂H^v₁) + w₂H^w₁ + z. '+E11+', '+doi(23690438,'F11')],
+ ['dial','Which number is the base?','Operand chirality r, Cpow at ½',{f:'D',r:.5},[0,0,14],'At 0 the last result is the base, at 1 it is the exponent, at ½ both numbers play the same part. '+XZ,'The fluent power; r = ½ is Cpow. '+doi(23803656,'M04')+', '+doi(23009870,'F27')],
+ ['inv','The same dial, undone','Inverse Corridor',{f:'I',r:.5},[0,0,14],'The inverse steps, from the x-th root (0) towards the logarithm (1). Between them stands Lambert’s function; k chooses its sheet.','Root, Lambert and logarithm in one family. '+doi(23009870,'F27')],
+ ['agm','Average of sum and product','Ascent of AGM-Op',{f:'G'},[-2,0,14],'Each step takes the arithmetic–geometric mean of z + x and z·x.','The half rank between + and ×, climbed by the last result. '+doi(23880834,'M21g')],
+ ['room','Addition behind logarithms','Symmetric Core, room d',{f:'S',d:3},[0,0,14],'Take d logarithms, add, and undo them. One logarithm would give multiplication.','Rooms of the Symmetric Core: d = 2 is Apow, d = 3 is Atow₃; θ is the circular TrigCore. '+doi(23878177,'M13')+', '+doi(23180553,'F28')]];
+MODES.push(['period','period'],['limit','limit, or centre of the cycle','direction of the number; brighter = larger',1],['mult','multiplier','direction of the multiplier; paler = smaller',1],['speed','speed of approach','slow … fast'],['near','smallest term of the cycle','small … large'],['far','largest term of the cycle','small … large'],['spread','width of the cycle','narrow … wide'],['disc','product of squared differences','direction of the number; brighter = larger',1],['inv','cycle invariant','direction of the number; brighter = larger',1]);
+const TN={mult:'multiplier λ',disc:'discriminant Δ',inv:'invariant Λ₋ⱼ',spread:'cycle spread'},same=(p,q)=>Object.keys(NUM).every(k=>k==='b'||k==='j'||p[k]===q[k])&&p.f===q.f;
+const opOf=a=>a.f==='M'?(OPS.find(o=>!o[3].f&&o[0]!=='own'&&same({...D0,...o[3]},a))||OPS[7]):OPS.find(o=>o[3].f===a.f);
+function readA(s){if(!s)return null;const v=s.split(','),a={...D0};if(v.length!==KEYS.length)return null;KEYS.forEach((k,i)=>{if(NUM[k]){const n=parseFloat(v[i]);if(isFinite(n))a[k]=Math.min(NUM[k][1],Math.max(NUM[k][0],k==='k'||k==='d'||k==='b'||k==='j'?Math.round(n):n));}});
+ if('MDIGS'.includes(v[0])&&v[0].length===1)a.f=v[0];if(MODES.some(m=>m[0]===v[KEYS.length-2]))a.mode=v[KEYS.length-2];if(ONLY.some(m=>m[0]===v[KEYS.length-1]))a.only=v[KEYS.length-1];if(a.f==='I')a.r=Math.min(.95,a.r);return a;}
+const setA=a=>{S.adv=a;A=a?C.adv(a):null;};
+let tax=false;try{tax=localStorage.getItem('hyp-tax')==='on';}catch(e){}{const q=/[?&]taxonomy=(on|off)/.exec(location.search);if(q)tax=q[1]==='on';}
+const n2=v=>String(+(+v).toFixed(3)).replace('-','−');
+function formula(a){const e=(v,z)=>v===0?'':v===1?z:v===.5?'√'+z:v===-1?'1/'+z:z+'^'+n2(v);
+ if(a.f==='M'){const c=(a.s===1?'':a.s===-1?'−':n2(a.s)+'·')+(a.th?'e^('+n2(a.th)+'°i)·':''),p=e(a.v,'z')||'1',P=c+p==='1'?'x':'x^('+c+p+')',H=e(a.u,'z');let s=(a.u2!==1||a.ua?'u₂·':'')+(H?H+'·':'')+P;if(a.w2)s+=' + w₂·'+(e(a.w,'z')||'1');if(a.qr||a.qi)s+=' + q';return'z → '+s+', from z = 1';}
+ const r=n2(a.r)+(a.ri?(a.ri<0?' − ':' + ')+n2(Math.abs(a.ri))+'i':'');
+ if(a.f==='D')return'z → (x·z)^(1−r) · x^(r·z), r = '+r+', from z = 1';if(a.f==='I')return'z → the number whose step (x·z)^(1−r) · x^(r·z) gives z back, r = '+r+', from z = 1';
+ return a.f==='G'?'z → AGM(z + x, z·x), from z = x':'z → '+'exp '.repeat(a.d)+'('+'ln '.repeat(a.d)+'z + '+'ln '.repeat(a.d)+'x)'+(a.th?', each turned by '+n2(a.th)+'°':'')+', from z = x';}
+let made='';function knobs(){const a=S.adv,o=[],m=[];
+ if(a.f==='M'){o.push(['u',tax?'u₁ = u':'Power outside'],['v',tax?'v₁ = v':'Power in the exponent'],['s',tax?'s, size of v₂':'Factor in the exponent'],['th',tax?'Base rotor θ':'Turn of ln x','°']);m.push(['u2','Size of u₂'],['ua','Angle of u₂','°'],['w2','Size of w₂'],['wa','Angle of w₂','°'],['w',tax?'w₁':'Power beside w₂'],['qr','q, real part'],['qi','q, imaginary']);}
+ if(a.f==='D'||a.f==='I')o.push(['r',tax?'Chirality Re r':'Dial r'],['ri',tax?'Chirality Im r':'Imaginary part of r']);if(a.f==='I')o.push(['k','Sheet k']);
+ if(a.f==='S')o.push(['d',tax?'Room d':'Logarithms d'],['th',tax?'Phase θ':'Turn','°']);if(S.plane==='base')o.push(['b',tax?'Branch b of ln B':'Sheet of ln x']);
+ const l=a.mode==='inv'?[['j',tax?'Level j':'Level']]:[],key=JSON.stringify([o,m,l]),all=[['ak',o],['ak2',m],['ak3',l]];
+ if(key!==made){made=key;for(const[id,ks]of all){g(id).innerHTML=ks.map(q=>`<div class="lab"><div id="k_${q[0]}"></div><span>${q[1]}</span><span id="v_${q[0]}"></span></div>`).join('');
+  for(const q of ks){const k=q[0],R=NUM[k];g('k_'+k).kn=knob(g('k_'+k),{label:q[1],min:R[0],max:k==='r'&&a.f==='I'?.95:R[1],step:R[2],wrap:!!q[2],start:(opOf(a)[0]==='own'?OPS[0][3][k]:opOf(a)[3][k])??D0[k],input:v=>{setA({...S.adv,[k]:q[2]&&v===-180?180:v});panel();if(k!=='j')tell();overlay();later(140);hash();}});}}}
+ for(const[,ks]of all)for(const q of ks){g('k_'+q[0]).kn.set(a[q[0]]);g('v_'+q[0]).textContent=n2(a[q[0]])+(q[2]||'');}
+ g('more').hidden=!m.length;}
+function panel(){const on=!!S.adv;document.body.classList.toggle('advon',on);g('adv').hidden=!on;g('advb').setAttribute('aria-expanded',on);g('tax').setAttribute('aria-checked',tax);if(!on){sync0();return;}
+ const o=opOf(S.adv),i=tax?2:1;g('op').innerHTML=OPS.map(q=>`<option value="${q[0]}">${q[i]}</option>`).join('');g('op').value=o[0];g('mode').innerHTML=MODES.map(m=>`<option value="${m[0]}">${tax&&TN[m[0]]||m[1]}</option>`).join('');g('mode').value=S.adv.mode;g('only').innerHTML=ONLY.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');g('only').value=S.adv.only;
+ g('form').innerHTML=sup(formula(S.adv));g('what').innerHTML=sup(tax?o[6]:o[5]);knobs();sync0();}
+const sup=s=>s.replace(/\^\(((?:[^()]|\([^()]*\))*)\)/g,'<sup>$1</sup>').replace(/\^([\wθ₀-₉−.]+)/g,'<sup>$1</sup>'),sync0=()=>sync();
+function choose(id){const o=OPS.find(q=>q[0]===id),k=S.adv;setA({...D0,...o[3],mode:k.mode,only:k.only,j:k.j});if(S.plane==='ln')Object.assign(S,{x:o[4][0],y:o[4][1],w:o[4][2]});else Object.assign(S,HOME.base);shown=null;panel();tell();draw();hash();}
+g('op').onchange=e=>choose(e.target.value);g('areset').onclick=()=>{const o=opOf(S.adv);choose(o[0]==='own'?'tower':o[0]);};
+g('mode').onchange=e=>{setA({...S.adv,mode:e.target.value});panel();draw();hash();};g('only').onchange=e=>{setA({...S.adv,only:e.target.value});draw();hash();};
+g('tax').onclick=()=>{tax=!tax;try{localStorage.setItem('hyp-tax',tax?'on':'off');}catch(e){}made='';panel();};
+g('advb').onclick=()=>{setA(S.adv?null:{...D0});shown=null;panel();tell();draw();hash();}; // closing it brings the plain tower back
 load();sync();tell();draw();window.PTE={S,idle:()=>!queue.length&&!busy&&!saving,workers:()=>pool.length};
 })();
 
