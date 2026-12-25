@@ -9,4 +9,4 @@ Maintained by the SpaceGames (Out There) session. Other sessions do not edit it.
 - `game.css`: the style of those pages, with the same colours and fonts as `index.html`.
 - Card pictures: `<name>.jpg`, 900 × 563 (16:10), under 300 KB. Only the designer's own or approved art.
 - `play` in an entry of `pages.json`: the address of a game that can be played here; it becomes the first button.
-- `tribes-arcade/play/`: the built game, put there by `TribesArcade/tools/site.py` of the SpaceGames repository, never edited by hand. The PDF, the card and the card's text come from the same tool.
+- **No playable games here for now** (the author, 25 Dec 2026): presentations only. A demo follows when a game is good enough and part of it runs on a server. `tribes-arcade/play/` is only a page that leads to the presentation. The PDF, the card and the card's text come from `TribesArcade/tools/site.py` of the SpaceGames repository.
