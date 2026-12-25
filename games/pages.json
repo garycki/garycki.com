@@ -63,16 +63,24 @@
    "tag": "Computer game · own design · play it here",
    "card": "tribes-arcade.jpg",
    "pdf": "tribes-arcade-presentation.pdf",
-   "pitch": "The world ended some time ago. Eleven tribes are still on their way somewhere, each carrying one thing that was too heavy to bring: a door, a barn, a hive, a tree in a bathtub. Lead one of them through ruins, drowned towns, thin ice and burning grass. Each day two ways lie ahead, and the one you pass by goes on without you. At the end the road is told back to you as a saga of what you really did.",
+   "pitch": "The world ended some time ago. Eleven tribes are still on their way somewhere, each carrying one thing that was too heavy to bring: a door, a barn, a hive, a tree in a bathtub. Lead one of them through ruins, drowned towns, thin ice and burning grass. Each day two ways lie ahead, and the one you pass by goes on without you. At the end the road is told back to you as a saga of what you really did, and the journal goes into the Box. New: the Road to Å, the week in which it all fell.",
    "facts": [
     "1 player, half an hour a road or less",
     "On foot, under water, and by sled, horse, raft or school bus: an action game in 3D",
-    "Eleven roads, 123 places, twenty-four friends, forty-six endings; every land has one law of its own",
+    "Twelve roads, 140 places, twenty-six friends, fifty-one endings, four trains; every land has one law of its own",
+    "Also in the presentation: A Supreme, a small music game about a musician without a memory, and a first word about our new tools for music",
     "Plays in the browser, on a computer or a phone; nothing to install",
     "First version, free. For adults and older teenagers: violence and blood (the blood can be hidden)"
    ],
    "cred": "Design: Paweł Garycki, in the world of the board game Tribes. Pictures of places and faces are AI-generated; everything that moves is made in code.",
-   "play": "tribes-arcade/play/"
+   "play": "tribes-arcade/play/",
+   "show": {
+    "img": "a-supreme.jpg",
+    "alt": "A misted window high above a dark city at night. A bright line has been drawn across the glass, and a second one follows it from outside.",
+    "title": "Also new: A Supreme, and tools for music",
+    "text": "A Supreme is a small music game for one. You are a musician and do not remember more than that. A finger on the misted window is a note; and then somebody draws back, from the outside, on the ninth floor. Twelve evenings, a concert, and some free jazz. It exists as a first version and is still being tried out. And an announcement: we have a synthesizer, a filter and a codec of our own, all three based on Paweł Garycki’s mathematical theory. The codec has reached 512 to 1, with some loss, so far on calm music only, measured against uncompressed stereo sound. We are considering where to take them first.",
+    "caption": "A Supreme: your line, and the one that comes from outside."
+   }
   },
   "sum-of-giants": {
    "title": "Sum of Giants",
