@@ -186,15 +186,33 @@
   },
   "rss-imager": {
    "section": "tools",
-   "title": "The RSS Imager",
-   "tag": "Tool · the Real Solar System, rendered",
+   "title": "RSS Space",
+   "tag": "Tool · the other worlds, computed",
    "card": "rss-imager.jpg",
-   "pdf": "the-real-solar-system-rendered.pdf",
-   "pitch": "The Real Solar System, rendered: the Sun, planets, moons, asteroids and comets drawn from public survey data and physics, from orbit down to eye height and below the ice. None of the pictures is a photograph.",
+   "pdf": "rss-space.pdf",
+   "pitch": "The Real Solar System beyond the Earth: the Sun, the planets, moons, asteroids and comets, from orbit down to the stones at your feet. Drawn from spacecraft maps and physics. None of the pictures is a photograph.",
    "facts": [
-    "Draws the worlds of Heliopause, Spacewalkers!, OUT THERE and Pioneers"
+    "Stand on the Moon, Mars, Io, Europa or Pluto, float inside Saturn’s ring, look up under the ice",
+    "Says what is measured, what is worked out and what is guessed",
+    "Draws the worlds of Heliopause, Spacewalkers!, OUT THERE and Pioneers",
+    "Open to collaboration and licensing"
    ],
    "cred": "Paweł Garycki."
+  },
+  "rss-earth": {
+   "section": "tools",
+   "title": "RSS Earth",
+   "tag": "Tool · the Earth, computed",
+   "card": "rss-earth.jpg",
+   "pdf": "rss-earth.pdf",
+   "pitch": "The Earth’s part of the Real Solar System. Stand anywhere, in any season, at any hour: forests made of their own trees, rivers, coasts and snow, towns in the manner of their region, and railways. One true line over the Alps can be driven from end to end. None of the pictures is a photograph.",
+   "facts": [
+    "Over forty kinds of plants and twenty-one kinds of water, each where it belongs",
+    "The Semmering railway: the real track, tunnels, viaducts and about ten thousand houses in their true places",
+    "The world’s main railways on the ground, where the maps put them",
+    "Works inside Heliopause; open to collaboration and licensing"
+   ],
+   "cred": "Paweł Garycki. Railway data © OpenStreetMap contributors, Overture Maps Foundation; Copernicus DEM; ESA WorldCover. Full credits in the presentation."
   },
   "heliopause": {
    "title": "Heliopause",
