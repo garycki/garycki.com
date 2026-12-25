@@ -31,6 +31,7 @@
    "cred": "Design: Paweł Garycki · playtesting: Mateusz Garycki."
   },
   "galaxy-suite": {
+   "section": "tools",
    "title": "The Galaxy suite",
    "tag": "Tool · science visualisation",
    "card": "galaxy-suite.jpg",
@@ -185,6 +186,7 @@
    ]
   },
   "rss-imager": {
+   "section": "tools",
    "title": "The RSS Imager",
    "tag": "Tool · the Real Solar System, rendered",
    "card": "rss-imager.jpg",

@@ -13,9 +13,11 @@ Everything here is public. The private research archive is the Hyperoperations r
 - DNS: Cloudflare (plan in Hyperoperations `docs/DNS_PLAN.md`). Never touch MX or email TXT records.
 
 ## Ownership of sections
-- Games (`<section id="v-games">` in index.html, the `games/` folder, and the Games card text on the home view): maintained
-  by the SpaceGames session. Other sessions do not edit them.
-- Mathematics, Library, Results, Learn, works.json: maintained by the Hyperoperations session.
-- Exception, by the author's wish (22 Dec 2026): the mathematical tools also have cards in Games under Science tools, between
-  `<!--tools-->` and `<!--/tools-->`. The Hyperoperations session maintains them (`site_tools/install.py` there); keep the markers.
+- Games and Tools (`<section id="v-games">` and `<section id="v-tools">` in index.html, the `games/` folder, and the Games and
+  Tools cards on the home view): maintained by the SpaceGames session. Other sessions do not edit them.
+- Mathematics, Library, Results, Learn, works.json, `mathematics/`: maintained by the Hyperoperations session.
+- In Tools, the cards between `<!--tools-->` and `<!--/tools-->` are the mathematical tools; the Hyperoperations session maintains
+  them (`site_tools/install.py` there); keep the markers. The Mathematics view has its own pair of the same markers.
+- A tool gets a card only when what the visitor sees is good (the author, 25 Dec 2026). The pages of the renderers stay in `games/`
+  ("section": "tools" in `games/pages.json`), so that their old addresses keep working.
 - Literatura: maintained by the literature session.
