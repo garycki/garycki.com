@@ -47,12 +47,35 @@ const capped=(B,z)=>min(z+1,B);
 /* the ladder's middle bracketing between (..(B^B)^B)..and B^(B^..): the exponent H -> H^(1-t) B^(H^t) */
 function mid(t,B,h){let U=1;for(let i=1;i<h;i++)U=pow(U,1-t)*pow(B,pow(U,t));return pow(B,U);}
 /* ---------- complex */
-const C={mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],exp:a=>{const e=exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])];},log:a=>[log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])]};
+const C={mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],exp:a=>{const e=exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])];},div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];},log:a=>[log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])]};
 function orbit(b,n){const l=C.log(b),o=[[1,0]];let z=[1,0];for(let i=0;i<n;i++){z=C.exp(C.mul(l,z));if(!isFinite(z[0])||!isFinite(z[1])||z[0]*z[0]+z[1]*z[1]>1e60){o.push(null);break;}o.push(z);}return o;}
 /* period of the principal tower: 0 = escapes, p = settles on a p-cycle, -1 = undecided */
 function period(b,n=300,P=12){const l=C.log(b);let z=[1,0];for(let i=0;i<n;i++){z=C.exp(C.mul(l,z));if(!(abs(z[0])<1e30&&abs(z[1])<1e30))return 0;}const s=z;for(let p=1;p<=P;p++){z=C.exp(C.mul(l,z));if(!(abs(z[0])<1e30))return 0;if(Math.hypot(z[0]-s[0],z[1]-s[1])<1e-5*(1+Math.hypot(s[0],s[1])))return p;}return -1;}
+/* ---------- the two branches after chapter 14 */
+/* every n-th term of the exponential series, from x^r/r! on */
+function sect(n,r,x){let t=1,s=0;for(let j=0;j<400;j++){if(j)t*=x/j;if(j%n===r)s+=t;if(j>abs(x)+20&&abs(t)<1e-18)break;}return s;}
+/* all branches of W for complex z, by Halley's method */
+function Wk(k,z){z=[z[0],z[1]+0];/* -0 would choose the wrong side of the cut */if(z[0]===0&&z[1]===0)return k?[-Infinity,0]:[0,0];const d=[E*z[0]+1,E*z[1]],near=(k===0&&z[0]<-.3&&Math.hypot(...z)<1.5)||Math.hypot(...d)<.6&&(k===0||(k===-1&&z[1]>=0)||(k===1&&z[1]<0));let w;
+ if(near){const r=sqrt(2*Math.hypot(...d)),a=Math.atan2(d[1],d[0])/2,g=k===0?1:-1;w=[-1+g*r*Math.cos(a),g*r*Math.sin(a)];}
+ else if(k===0&&Math.hypot(...z)<1.5){w=C.log([1+z[0],z[1]]);}
+ else{const l=C.log(z);l[1]+=2*PI*k;const m=C.log(l);w=[l[0]-m[0],l[1]-m[1]];}
+ for(let i=0;i<100;i++){const e=C.exp(w),v=C.mul(w,e),f=[v[0]-z[0],v[1]-z[1]],p=[w[0]+1,w[1]];if(Math.hypot(...p)<1e-13)break;const c=C.div(C.mul([w[0]+2,w[1]],f),[2*p[0],2*p[1]]),h=C.mul(e,p),dl=C.div(f,[h[0]-c[0],h[1]-c[1]]);w=[w[0]-dl[0],w[1]-dl[1]];if(Math.hypot(...dl)<1e-15*(1+Math.hypot(...w)))break;}return w;}
+/* the base whose fixed point e^t has multiplier t = size * e^(2 pi i turn) */
+function lnbase(size,turn){const t=[size*Math.cos(2*PI*turn),size*Math.sin(2*PI*turn)];return C.mul(t,C.exp([-t[0],-t[1]]));}
+const baseOf=(size,turn)=>C.exp(lnbase(size,turn));
+/* orbit of z -> e^(l z) from 1, l given; null at the end if it leaves */
+function orbitL(l,n){const o=[[1,0]];let z=[1,0];for(let i=0;i<n;i++){z=C.exp(C.mul(l,z));if(!(abs(z[0])<1e30&&abs(z[1])<1e30)){o.push(null);break;}o.push(z);}return o;}
+/* multiplier of the q-cycle born where t = (1+eps) e^(2 pi i p/q): the orbit itself finds it */
+function born(p,q,eps){const l=lnbase(1+eps,p/q);let z=[1,0];for(let i=0;i<400000;i++)z=C.exp(C.mul(l,z));let m=[1,0];for(let i=0;i<q;i++){z=C.exp(C.mul(l,z));m=C.mul(m,C.mul(l,z));}return m[0];}
+/* part of the way: y -> y^(1-t) (B^y)^t */
+const part=(t,B,n)=>{let y=1;for(let i=0;i<n;i++)y=pow(y,1-t)*pow(B,t*y);return y;};
+const mult=B=>-Wk(0,[-log(B),0])[0];
+const tcrit=B=>{const w=Wk(0,[-log(B),0]);return 2*(1+w[0])/((w[0]+1)**2+w[1]**2);};
+/* clocks of the four steps and the speed of regular tetration: ln q (f^n(y)-L)/(f^n)'(y) */
+const slope=(k,B,x)=>[pow(B,x)*log(B),x*log(B),log(x)][k];
+function speed(B,y){const L=fixLow(B),q=log(L),lb=log(B);let d=1;for(let i=0;i<2000&&abs(y-L)>1e-7;i++){y=pow(B,y);d*=y*lb;}return log(q)*(y-L)/d*(1+(y-L)*lb/(2*(q-1)));}
 const EU=exp(1/E),EL=exp(-E);
-const X={W,Wm,H,tet,trees,treeLog,treeText,fixLow,fixHigh,ssrt,cycle2,slin,tlin,regular,tetr,room,chart,unit,K3,Cpow,M3,Apow,swap:swapL,dial,logmean,AM,GM,run,lim,AGM,SHM,AGMOp,SHO,M32,capped,mid,C,orbit,period,EU,EL,bisect};
+const X={W,Wm,H,tet,trees,treeLog,treeText,fixLow,fixHigh,ssrt,cycle2,slin,tlin,regular,tetr,room,chart,unit,K3,Cpow,M3,Apow,swap:swapL,dial,logmean,AM,GM,run,lim,AGM,SHM,AGMOp,SHO,M32,capped,mid,C,orbit,period,EU,EL,bisect,sect,Wk,lnbase,baseOf,orbitL,born,part,mult,tcrit,slope,speed};
 if(typeof module!=='undefined')module.exports=X;else root.Core=X;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -213,6 +236,44 @@ W.map=c=>{const ND=[
   const col=[[0,'l2',[[1.5,2],[.5,3],[.5,4]]],[1,'lm',[[1.5,0],[1.5,1],[1.5,2],[1.5,3],[1.5,4],[1.5,5]]],[2,'l1',[[2.5,0],[1.9,1],[2.5,1.5],[1.9,2],[2.5,3],[2.5,4]]]];col.forEach(q=>p.poly(q[2],q[1]));
   ND.forEach(n=>{const wide=n[1]===-1,x=wide?p.X(0)+cw*.55:p.X(n[1])+4,w=wide?cw*1.9:cw-8,h=wide?34:n[0]===1.5?26:38,g=sv('g',{class:'nd '+n[7],tabindex:0,role:'button','aria-pressed':n===cur,'aria-label':n[3]});g.append(sv('rect',{x,y:p.Y(n[0])-h/2,width:w,height:h,rx:7}));const lab={'exp(ln a · ln b)':nar?'e^(ln a·ln b)':n[2],'exp √(ab ln a ln b)':nar?'e^√(…)':n[2],'ln ln ln a + ln ln ln b, then exp three times':nar?'three logs':'three logarithms','needs real heights':nar?'at rank 4':'commutative, rank 4','AGM(a + b, ab)':nar?'AGM':n[2],'max(a, b) + 1':nar?'max + 1':n[2]}[n[2]]||n[2];const t=sv('text',{x:x+w/2,y:p.Y(n[0])+4.5,'text-anchor':'middle'},lab);t.style.fontSize=nar?'11.5px':'14px';g.append(t);g.onclick=()=>go(P,n,g);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(P,n,g);}};p.s.append(g);});});
  c.legend([['s2','addition seen through logarithms'],['muted','the ladder of repetition'],['s1','repetition made commutative']]);const R=c.read(),pick=()=>{const g=[...P.box.querySelectorAll('.nd')][ND.indexOf(cur)];go(P,cur,g);};pick();D.addEventListener('tax',pick);};
+/* ===== the two branches */
+const cx=(z,d=4)=>abs(z[1])<.5*pow(10,-d)?f(z[0],d):`${f(z[0],d)} ${z[1]<0?'−':'+'} ${f(abs(z[1]),d)}<i>i</i>`;
+const disc=p=>{const q=[];for(let i=0;i<=120;i++)q.push([Math.cos(i*Math.PI/60),Math.sin(i*Math.PI/60)]);p.poly(q,'lm');};
+/* 16. functions that come back: rates on the circle, and turning by a part of a step */
+W.turn=c=>{let n={v:4},k={v:1},a={v:1};const th=()=>{const j=((k.v%n.v)+n.v)%n.v;return 2*Math.PI*(2*j>n.v?j-n.v:j)/n.v;},g=(x,s)=>exp(Math.cos(th())*x)*Math.cos(Math.sin(th())*x+s*th());
+ const Q=plot(c,{square:230,x:[-1.25,1.25],y:[-1.25,1.25],bare:true,ml:12,mb:12,label:'The n roots of unity on the circle; the chosen rate is marked'},p=>{disc(p);for(let j=0;j<n.v;j++)p.dot(Math.cos(2*Math.PI*j/n.v),Math.sin(2*Math.PI*j/n.v),'dm',4.5);p.poly([[0,0],[Math.cos(th()),Math.sin(th())]],'l1');p.dot(Math.cos(th()),Math.sin(th()),'d1',7);});
+ const P=plot(c,{h:270,x:[-6,6],y:[-3,3],xl:'x',label:'The function and its derivative of the chosen order'},p=>{p.path(x=>g(x,0),'l1',-6,6,500);p.path(x=>g(x,a.v),'l2',-6,6,500);});
+ c.legend([['s1','the function'],['s2','its derivative of the chosen order']]);const R=c.read(),go=()=>{if(k.v>=n.v)k.set(n.v-1,1);Q.render();P.render();const A=Math.cos(th()),B=abs(Math.sin(th())),o=k.v?n.v/gcd(k.v,n.v):1,z=abs(A)<1e-12,y=B<1e-12;
+  R.innerHTML=`<i>f</i> = ${z?'':`e<sup>${abs(A-1)<1e-12?'':abs(A+1)<1e-12?'−':f(A,3)}<i>x</i></sup>`}${y?'':` cos(${abs(B-1)<1e-12?'':f(B,3)+' '}<i>x</i>)`}. It comes back after <b>${o}</b> derivative${o>1?'s':''}. Each one turns the rate by ${f(abs(th())*180/Math.PI,1)}°; order ${f(a.v,2)} turns it by ${f(abs(th())*a.v*180/Math.PI,1)}°.`;};
+ n=c.knob('<i>n</i>',1,12,1,4,go);k=c.knob('which root',0,11,1,1,go);a=c.knob('order of the derivative',0,12,.05,1,go);c.chips('Go to',[['sine and cosine',()=>{n.set(4,1);k.set(1,1);a.set(1,1);go();}],['three steps',()=>{n.set(3,1);k.set(1,1);a.set(1,1);go();}],['half a derivative',()=>{n.set(4,1);k.set(1,1);a.set(.5,1);go();}]]);go();};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* 17. four ways to measure change */
+W.lens=c=>{const F=[['2 + 3<i>x</i>',x=>2+3*x,()=>3,'line'],['2 · 1.5<sup><i>x</i></sup>',x=>2*pow(1.5,x),x=>2*pow(1.5,x)*log(1.5),''],['3 + 2 ln <i>x</i>',x=>3+2*log(x),x=>2/x,''],['2<i>x</i><sup>1.5</sup>',x=>2*pow(x,1.5),x=>3*sqrt(x),''],['<i>x</i><sup><i>x</i></sup>',x=>pow(x,x),x=>pow(x,x)*(1+log(x)),'']];let i=3,m=3,x={v:2};
+ const M=[['both by adding',0,0],['value by multiplying',0,1],['number by multiplying',1,0],['both by multiplying',1,1]],X=v=>M[m][1]?log(v):v,Xi=v=>M[m][1]?exp(v):v,Y=v=>M[m][2]?log(v):v,g=u=>Y(F[i][1](Xi(u)));
+ const P=plot(c,{h:320,ml:44,x:()=>[X(1),X(6)],y:()=>{const a=g(X(1)),b=g(X(6)),d=(b-a)*.08;return[a-d,b+d];},label:'The curve on the chosen paper with its tangent'},p=>{const u=X(x.v),h=(g(u+1e-5)-g(u-1e-5))/2e-5;p.path(v=>g(u)+h*(v-u),'lm dash');p.path(g,'l1',undefined,undefined,300);p.dot(u,g(u),'d1',6.5);p.text(p.lim[1],p.lim[2],M[m][1]?'ln x':'x',{an:'end',dx:-4,dy:-8});p.text(p.lim[0],p.lim[3],M[m][2]?'ln f':'f',{dx:7,dy:15});});
+ const R=c.read(),go=()=>{P.render();const v=F[i][1](x.v),d=F[i][2](x.v),r=[['<i>f′</i>',d],['<i>f′</i>&thinsp;/&thinsp;<i>f</i>',d/v],['<i>x f′</i>',x.v*d],['<i>x f′</i>&thinsp;/&thinsp;<i>f</i>',x.v*d/v]],con=[0,1,2,3,-1][i];R.innerHTML=`<p>At <i>x</i> = ${f(x.v,2)} the value is ${f(v,3)}.</p><table><tbody>${r.map((q,j)=>`<tr${j===m?' style="font-weight:700"':''}><th scope="row">${M[j][0]}</th><td>${q[0]}</td><td class="n">${f(q[1],4)}</td><td>${j===con?'<span class="ok">constant</span>':''}</td></tr>`).join('')}</tbody></table>`;};
+ x=c.knob('<i>x</i>',1,6,.01,2,go);const A=c.chips('Function',F.map((q,j)=>[q[0],b=>{i=j;press(A,b);go();},j===i]));const w=c.fig.querySelector('.wbody'),d=el('div','chips','<span>Paper</span>');w.append(d);const B=M.map((q,j)=>{const b=el('button','',q[0]);b.type='button';b.setAttribute('aria-pressed',j===m);b.onclick=()=>{m=j;press(B,b);go();};d.append(b);return b;});go();};
+/* 18. the clock of a step */
+W.clock=c=>{const r=Math.SQRT2,sl=y=>C.bisect(h=>C.tetr(r,h),-1.9,40,y),S=[['<i>y</i> + 1',(y,s)=>y+s,()=>1,[1,1,8]],['2<i>y</i>',(y,s)=>y*pow(2,s),y=>y*log(2),[1,1,20]],['<i>y</i><sup>2</sup>',(y,s)=>pow(y,pow(2,s)),y=>y*log(y)*log(2),[1.3,1.05,30]],['√2<sup><i>y</i></sup>',(y,s)=>C.tetr(r,sl(y)+s),y=>C.speed(r,y),[1,1,2.1]]];let i=3,y={v:1},s={v:.5};
+ const P=plot(c,{h:310,ml:42,x:[0,4],y:()=>{const q=S[i],b=min(q[3][2],q[1](y.v,4)),a=y.v;return[a-(b-a)*.06,b+(b-a)*.06];},xl:'steps',label:'Whole steps as dots, the clock fills in the rest'},p=>{const q=S[i],h=i===3?sl(y.v):0,g=i===3?u=>C.tetr(r,h+u):u=>q[1](y.v,u),v=q[2](g(s.v));p.path(u=>g(s.v)+v*(u-s.v),'l2 dash');p.path(g,'l1');for(let k=0;k<=4;k++)p.dot(k,g(k),'dm',5);p.dot(s.v,g(s.v),'d1',7);});
+ c.legend([['s1','the value as the clock runs'],['s2','its speed at the marked moment']]);const R=c.read(),go=()=>{P.render();const q=S[i],z=q[1](y.v,s.v);R.innerHTML=`After ${f(s.v,2)} steps: <b>${f(z,5)}</b>. Speed there: ${f(q[2](z),5)} per step.`;};
+ y=c.knob('start',1,1.9,.01,1,go);s=c.knob('steps',0,4,.05,.5,go);const B=c.chips('Step',S.map((q,j)=>[q[0],b=>{i=j;press(B,b);y.set(q[3][0],1);go();},j===i]));go();};
+/* 19. inside and on the rim of the central bulb */
+W.bulb=c=>{let a={v:1/3},m={v:.95},info={};const col=()=>{const l=C.lnbase(m.v,a.v),o=C.orbitL(l,6000),gone=o[o.length-1]===null,q=o.filter(Boolean);let p=0;if(!gone){const z=q[q.length-1];for(let k=1;k<=60;k++){const u=q[q.length-1-k];if(Math.hypot(u[0]-z[0],u[1]-z[1])<1e-7){p=k;break;}}}info={l,q,gone,p};};col();
+ const P=plot(c,{square:420,x:()=>rng(0),y:()=>rng(1),label:'The values of the tower in the plane'},p=>{const N=min(info.q.length,info.gone?40:260),o=info.q.slice(0,N);p.poly(o,'lm thin');o.forEach((z,i)=>p.dot(z[0],z[1],'dm',2.4));const L=C.C.exp([m.v*Math.cos(2*Math.PI*a.v),m.v*Math.sin(2*Math.PI*a.v)]);p.dot(L[0],L[1],'d1',6);if(info.p>1)info.q.slice(-info.p).forEach(z=>p.dot(z[0],z[1],'d2',6));});
+ function rng(i){const L=C.C.exp([m.v*Math.cos(2*Math.PI*a.v),m.v*Math.sin(2*Math.PI*a.v)]);let r=.4;info.q.slice(0,200).forEach(z=>{r=max(r,min(3.2,max(abs(z[0]-L[0]),abs(z[1]-L[1]))));});return[L[i]-r*1.06,L[i]+r*1.06];}
+ c.legend([['muted','the values'],['s1','the fixed point'],['s2','the cycle']]);const R=c.read(),go=()=>{col();P.render();R.innerHTML=`Base <b>${cx(C.C.exp(info.l))}</b>. `+(info.gone?'The tower leaves every bound.':info.p===1?`It converges, gaining ${f(-Math.log10(m.v),3)} digits per step.`:info.p>1?`It settles on a cycle of <b>${info.p}</b> numbers.`:abs(m.v-1)<1e-9?'On the rim: the approach is slower than any fixed ratio, or there is none.':'No decision after 6000 steps.');};
+ a=c.knob('angle, in turns',0,1,.001,1/3,go,4);m=c.knob('size of the multiplier',.05,1.1,.005,.95,go);const to=(t,s)=>()=>{a.set(t,1);m.set(s,1);go();};c.chips('Go to',[['inside, 1/3',to(1/3,.95)],['born at 1/3',to(1/3,1.02)],['born at 2/5',to(2/5,1.01)],['born at 1/2',to(1/2,1.05)],['the base <i>i</i>',()=>{const w=C.Wk(0,[0,-Math.PI/2]),t=[-w[0],-w[1]];a.set((Math.atan2(t[1],t[0])/2/Math.PI+1)%1,1);m.set(Math.hypot(...t),1);go();}]]);go();};
+/* 20. going only part of the way */
+W.partway=c=>{let B={v:.04},t={v:.5};const N=24,run=s=>{const o=[1];for(let i=0;i<N;i++){const y=o[i],v=pow(y,1-s)*pow(B.v,s*y);o.push(v);if(v>1e3)break;}return o;};
+ const P=plot(c,{h:320,x:[0,N],y:()=>[0,B.v<1?1.08:max(1.6,min(6,C.fixLow(B.v)*1.12||6))],xl:'steps',label:'The full steps and the shorter steps'},p=>{const u=run(1),w=run(t.v),L=C.fixLow(B.v);if(isFinite(L))p.poly([[0,L],[N,L]],'lm dash');p.poly(u.map((y,i)=>[i,y]),'l2 thin');u.forEach((y,i)=>p.dot(i,y,'d2',3.2));p.poly(w.map((y,i)=>[i,y]),'l1');w.forEach((y,i)=>p.dot(i,y,'d1',4));});
+ c.legend([['s1','part of the way'],['s2','the full step'],['muted','the fixed point']]);const R=c.read(),go=()=>{P.render();if(B.v>C.EU){R.innerHTML='Above e<sup>1/e</sup> there is no fixed point on the line, and from 1 the values grow at every setting.';return;}const q=C.mult(B.v),mm=1-t.v*(1-q);R.innerHTML=`Fixed point <b>${f(C.fixLow(B.v),6)}</b>. Multiplier of the full step: ${f(q,4)}. At <i>t</i> = ${f(t.v,3)}: <b>${f(mm,4)}</b>, so it ${abs(mm)<1?'attracts':'repels'}.${q<0?` Best setting: <i>t</i> = 1/(1 − <i>q</i>) = ${f(1/(1-q),4)}.`:''}`;};
+ B=c.knob('base <i>B</i>',.001,1.5,.001,.04,go,4);t=c.knob('part <i>t</i>',.02,1,.001,.5,go,4);const bt=b=>()=>{B.set(b,1);t.set(.5,1);go();};c.chips('Base',[['0.04',bt(.04)],['0.001',bt(.001)],['½',bt(.5)],['√2',bt(Math.SQRT2)]]);const d=el('div','chips','<span>Part</span>');c.fig.querySelector('.wbody').append(d);[['halfway',()=>t.set(.5)],['best setting',()=>{const q=C.mult(min(B.v,C.EU));t.set(q<0?1/(1-q):1);}],['full step',()=>t.set(1)]].forEach(([n,h])=>{const b=el('button','',n);b.type='button';b.onclick=h;d.append(b);});go();};
+/* 21. every logarithm of a base */
+W.sheets=c=>{let x={v:Math.SQRT2},y={v:0},n={v:0};const KS=[-3,-2,-1,0,1,2,3];const lam=()=>{const l=C.C.log([x.v,y.v]);return[l[0],l[1]+2*Math.PI*n.v];},T=()=>{const l=lam();return KS.map(k=>{const w=C.Wk(k,[-l[0],-l[1]]);return[-w[0],-w[1]];});};
+ const P=plot(c,{h:360,x:[-2,6],y:[-22,22],xl:'Re t',yl:'Im t',label:'Multipliers of the fixed points; the oval is the unit circle'},p=>{const q=[];for(let i=0;i<=120;i++)q.push([Math.cos(i*Math.PI/60),Math.sin(i*Math.PI/60)]);p.poly(q,'l1');T().forEach(t=>{const s=Math.hypot(...t)<1;p.dot(t[0],t[1],s?'d1':'dm',s?7:5);});});
+ c.legend([['s1','attracts: inside the unit circle'],['muted','repels']]);const R=c.read(),go=()=>{P.render();const l=lam(),o=C.orbitL(l,3000),z=o[o.length-1],z2=o[o.length-2],a=T().filter(t=>Math.hypot(...t)<1).length,exact=n.v&&abs(x.v-1)<1e-9&&abs(y.v)<1e-9;R.innerHTML=`Logarithm used: <b>${cx(l)}</b>. Attracting fixed points: <b>${a}</b>. `+(exact?'Here every value of the tower is exactly 1, although 1 repels.':z===null?'The tower leaves every bound.':Math.hypot(z[0]-z2[0],z[1]-z2[1])<1e-8?`The tower converges to ${cx(z)}.`:'The tower does not settle on one number.');};
+ x=c.knob('real part of <i>b</i>',-2,3,.01,Math.SQRT2,go,4);y=c.knob('imaginary part',-2,2,.01,0,go);n=c.knob('turns added',-3,3,1,0,go);const to=(a,b,k)=>()=>{x.set(a,1);y.set(b,1);n.set(k,1);go();};c.chips('Go to',[['√2',to(Math.SQRT2,0,0)],['√2, one turn more',to(Math.SQRT2,0,1)],['<i>i</i>',to(0,1,0)],['1, one turn more',to(1,0,1)]]);go();};
 /* ===== result pages */
 /* the tower behind an integer: [a,k] or null */
 function towerOf(n){for(let k=2;;k++){let v=2n,ok=true;for(let i=1;i<k;i++){if(v>4096n){ok=false;break;}v=2n**v;}if(!ok||v>n)return null;let lo=2n,hi=n;const T=a=>{let r=a;for(let i=1;i<k;i++){if(Number(r)*Math.log2(Number(a))>4096)return n+1n;r=a**r;}return r;};while(lo<hi){const m=(lo+hi)/2n;T(m)<n?lo=m+1n:hi=m;}if(T(lo)===n)return[lo,k];}}
@@ -259,6 +320,7 @@ const pr=$$('details.proof'),bp=$('#b-proofs')||D.createElement('button');if(!pr
 bp.addEventListener('click',()=>{const o=bp.getAttribute('aria-pressed')!=='true';pr.forEach(d=>d.open=o);bp.setAttribute('aria-pressed',o);bp.textContent=o?'Close proofs':'Open proofs';});
 addEventListener('beforeprint',()=>pr.forEach(d=>d.open=true));
 const m=$('.menu')||{},wide=matchMedia('(min-width:1080px)'),fit=()=>{m.open=wide.matches;};fit();wide.addEventListener('change',fit);
+const sd=$('.side'),cu=$('.side [aria-current]');if(sd&&cu&&wide.matches)[sd,...$$('.side *')].forEach(e=>{if(e.scrollHeight>e.clientHeight+4&&/auto|scroll/.test(getComputedStyle(e).overflowY))e.scrollTop=Math.max(0,cu.getBoundingClientRect().top-e.getBoundingClientRect().top-e.clientHeight/2);});
 /* questions */
 const done=store.get('done',{});
 function wire(q,cb,saved){const ex=$('.ex',q),inp=$('input',q);
