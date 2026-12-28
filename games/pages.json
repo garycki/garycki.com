@@ -269,11 +269,12 @@
    "facts": [
     "In preparation; not yet open to the public. Single player, in the browser, made for the computer and the phone",
     "Total freedom: there is no list of places. The game reads the ground wherever you touch, finds its wildest stretch and says what a line would cost",
-    "Already running: bridges hundreds of metres above the valley, long tunnels, high speed lines, zigzag climbs up a wall, train ferries",
+    "Already running: bridges hundreds of metres above the valley, long tunnels, high speed lines, zigzag climbs up a wall, train ferries, fjords and narrow straits",
+    "Already running: dream routes. Name two places, forget the money, and go straight there: Bergen to Trondheim in under two hours, India to China over the mountains, through the Darién where no road goes",
     "Already running: electric, diesel, battery and steam trains, a fire to keep, gales on the bridge, sandstorms, great cold, and a load of old explosives",
-    "Already running: the conductor’s round, with sleepers, two people for one seat, a runaway without a ticket and a goat; and the walk along the roofs",
+    "Already running: the conductor’s round, with sleepers, two people for one seat, a runaway without a ticket and a goat; a day when somebody has unscrewed the brake handle, a day with a burning parcel, and three robbers to be out-punched; and the walk along the roofs",
     "Beyond the Earth: the Moon and Mars already, each with its own weight, air and light. Titan is planned",
-    "In the making: fjords and narrow straits, dream routes from end to end, more trouble aboard, chases and fights, a western, and lines through fantasy lands and the ruins of our own"
+    "In the making: more trouble aboard, chases and fights, riders beside the train, and lines through fantasy lands and the ruins of our own"
    ],
    "cred": "Game design: Paweł Garycki.",
    "minor": [
@@ -288,9 +289,19 @@
     "text": "Every picture here is from the game as it runs today, nothing painted over; in some the buttons are hidden.",
     "more": [
      {
+      "img": "surrail/fjord.webp",
+      "alt": "A white train high above a fjord on a hanging bridge that bends towards the mountain",
+      "caption": "Bergen to Trondheim, straight there: 430 km in 1.9 hours. The third fjord bridge on the way hangs 400 metres above the water. Your own money is not asked for."
+     },
+     {
       "img": "surrail/goat.webp",
       "alt": "Inside a coach: an old passenger, a goat in the aisle and a ticket with one corner left",
       "caption": "The conductor’s round. “He has eaten it. Only this corner is left.” Punch the corner, or write a fine?"
+     },
+     {
+      "img": "surrail/robbers.webp",
+      "alt": "A masked robber in a wide hat in the aisle of a coach; the passengers have their hands up",
+      "caption": "“This aisle is too narrow for the two of us.” The conductor is armed with a ticket punch."
      },
      {
       "img": "surrail/roof.webp",
