@@ -260,6 +260,61 @@
     }
    ]
   },
+  "surrail": {
+   "title": "Surrail",
+   "tag": "Railways of the impossible · own design",
+   "card": "surrail.jpg",
+   "card_alt": "A red express on a suspension bridge high over a Himalayan valley",
+   "pitch": "A railway game in which nothing is impossible, only expensive. Touch any place on the Earth, the Moon or Mars and lay a line there: high through the Himalaya, under a mountain, over a strait by ship. Then ride what you have built: in the cab, as the conductor whose passenger’s goat has just eaten the ticket, or on the roof of a goods train that will not stop. It is not another simulator. It is a surreal journey told in scenes, and the dull kilometres are cut.",
+   "facts": [
+    "In preparation; not yet open to the public. Single player, in the browser, made for the computer and the phone",
+    "Total freedom: there is no list of places. The game reads the ground wherever you touch, finds its wildest stretch and says what a line would cost",
+    "Already running: bridges hundreds of metres above the valley, long tunnels, high speed lines, zigzag climbs up a wall, train ferries",
+    "Already running: electric, diesel, battery and steam trains, a fire to keep, gales on the bridge, sandstorms, great cold, and a load of old explosives",
+    "Already running: the conductor’s round, with sleepers, two people for one seat, a runaway without a ticket and a goat; and the walk along the roofs",
+    "Beyond the Earth: the Moon and Mars already, each with its own weight, air and light. Titan is planned",
+    "In the making: fjords and narrow straits, dream routes from end to end, more trouble aboard, chases and fights, a western, and lines through fantasy lands and the ruins of our own"
+   ],
+   "cred": "Game design: Paweł Garycki.",
+   "minor": [
+    "The great shapes of the land come from public maps; single hills, streams, villages and small craters are grown by the game. Prices are our estimates, on the Moon and Mars our guesses.",
+    "Data: Natural Earth; Tilezen (GMTED2010, ETOPO1); ESA WorldCover 2021; NASA Blue Marble and Black Marble; heights and maps of the Moon and Mars from NASA and USGS; names from the IAU gazetteer (USGS)."
+   ],
+   "show": {
+    "img": "surrail/ferry.webp",
+    "alt": "A white train ferry with four red funnels in the evening light, a steam engine on its deck",
+    "caption": "Where the water is too wide, the train goes to sea. Gibraltar costs 226 million by ship and 1,729 million without one; the ship takes 28 minutes longer.",
+    "title": "Rides that nobody should be able to take",
+    "text": "Every picture here is from the game as it runs today, nothing painted over; in some the buttons are hidden.",
+    "more": [
+     {
+      "img": "surrail/goat.webp",
+      "alt": "Inside a coach: an old passenger, a goat in the aisle and a ticket with one corner left",
+      "caption": "The conductor’s round. “He has eaten it. Only this corner is left.” Punch the corner, or write a fine?"
+     },
+     {
+      "img": "surrail/roof.webp",
+      "alt": "View along the roofs of a moving goods train towards a tunnel; red text says: lie down before it",
+      "caption": "The air hose has burst and the regulator is jammed open. Five brake wheels, five roofs, and a tunnel in 100 metres."
+     },
+     {
+      "img": "surrail/piers.webp",
+      "alt": "Looking up at a very tall bridge curving across the sky",
+      "caption": "The hardest stretch is never the bargain. It is the reason to build."
+     },
+     {
+      "img": "surrail/mars.webp",
+      "alt": "A green train on Mars before a low sun with a blue glow",
+      "caption": "Evening on Mars. The dust that makes its day the colour of butterscotch turns the sunset blue."
+     },
+     {
+      "img": "surrail/moon.webp",
+      "alt": "A white train in a cutting on the Moon under a black sky full of stars",
+      "caption": "The Moon, near the landing place of Apollo 15: a sixth of the weight, three times the way to stop, and outside no sound at all."
+     }
+    ]
+   }
+  },
   "outthere": {
    "title": "OUT THERE",
    "tag": "Digital edition · with Massimo Borghi",

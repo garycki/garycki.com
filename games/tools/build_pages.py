@@ -57,16 +57,13 @@ PAGE = '''<!DOCTYPE html>
     <p class="pitch">{pitch}</p>
     {facts}
     {cred}
-    <p class="actions">{play}<a class="{pdfbtn}" href="{pdf}" download>Download the presentation (PDF, {size})</a>{also}</p>
+    {actions}
     <div class="share" aria-label="Share this page"><span>Share</span>
       <a data-s="x" rel="noopener" target="_blank">X</a><a data-s="bsky" rel="noopener" target="_blank">Bluesky</a><a data-s="fb" rel="noopener" target="_blank">Facebook</a><a data-s="li" rel="noopener" target="_blank">LinkedIn</a><a data-s="rd" rel="noopener" target="_blank">Reddit</a><button type="button" data-s="copy">Copy link</button>
     </div>
   </div>
 </section>
-{show}<section class="deck" aria-label="The presentation, page by page">
-{figs}
-</section>
-<p class="foot"><a href="{pdf}" download>Download the presentation (PDF, {size})</a> · <a href="../index.html#{sec}">All {sec}</a></p>
+{show}{deck}<p class="foot">{getpdf}<a href="../index.html#{sec}">All {sec}</a></p>
 </main>
 </div>
 <script>
@@ -82,9 +79,10 @@ var b=document.querySelector('.share button');b.addEventListener('click',functio
 '''
 
 def build(slug, g):
-    names = slides(slug, g['pdf'])
+    pdf = g.get('pdf')   # a game without a presentation yet has only its pictures ("show")
+    names = slides(slug, pdf) if pdf else []
     n = len(names)
-    v = V(g['pdf'])
+    v = V(pdf) if pdf else ''
     figs = '\n'.join(f'<figure id="p{i}"><img src="{slug}/{nm}?v={v}" alt="Page {i} of {n}" loading="{"eager" if i < 3 else "lazy"}" width="1600" height="900"><figcaption><a href="#p{i}">{i}</a> / {n}</figcaption></figure>'
                      for i, nm in enumerate(names, 1))
     facts = ('<ul class="facts">' + ''.join(f'<li>{E(f)}</li>' for f in g.get('facts', [])) + '</ul>') if g.get('facts') else ''
@@ -101,10 +99,15 @@ def build(slug, g):
         more = ''.join('\n' + wide(p) for p in S.get('more', [])) + (f'\n<p class="label">{E(S["label"])}</p>' if S.get('label') else '')
         show = f'<section class="deck" aria-label="New pictures"><figure><img src="{g["show"]["img"]}?v={V(g["show"]["img"])}" alt="{E(g["show"]["alt"])}" width="{w}" height="{h}"><figcaption class="long">{E(g["show"]["caption"])}</figcaption></figure>{more}</section>\n'
         show = (f'<section class="deck">{news}</section>\n' if news else '') + show
-    size = os.path.getsize(os.path.join(G, g['pdf'])) / 1e6
+    also = ''.join(f' <a class="btn alt" href="{E(a["href"])}">{E(a["text"])}</a>' for a in g.get('also', [])); play = f'<a class="btn" href="{E(g["play"])}">Play in the browser</a> ' if g.get('play') else ''; deck = getpdf = ''
+    if pdf:
+        href, size = pdf + '?v=' + v, f'{os.path.getsize(os.path.join(G, pdf)) / 1e6:.1f} MB'
+        actions = f'<p class="actions">{play}<a class="{"btn alt" if play else "btn"}" href="{href}" download>Download the presentation (PDF, {size})</a>{also}</p>'
+        deck = f'<section class="deck" aria-label="The presentation, page by page">\n{figs}\n</section>\n'; getpdf = f'<a href="{href}" download>Download the presentation (PDF, {size})</a> · '
+    else: actions = f'<p class="actions">{play}{also}</p>' if play or also else ''
     sec = g.get('section', 'games')   # "section": "tools" for the pages of the Tools view
     page = PAGE.format(sec=sec, Sec=sec.capitalize(), title=E(g['title']), desc=E(g['pitch'][:280]), base=CFG['base'], card=g['card'].split('?')[0] + '?v=' + V(g['card']), slug=slug, card_alt=E(g.get('card_alt', '')), tag=E(g['tag']),
-                       pitch=E(g['pitch']), facts=facts, cred=cred, pdf=g['pdf'] + '?v=' + v, also=''.join(f' <a class="btn alt" href="{E(a["href"])}">{E(a["text"])}</a>' for a in g.get('also', [])), play=f'<a class="btn" href="{E(g["play"])}">Play in the browser</a> ' if g.get('play') else '', pdfbtn='btn alt' if g.get('play') else 'btn', size=f'{size:.1f} MB', figs=figs, show=show)
+                       pitch=E(g['pitch']), facts=facts, cred=cred, actions=actions, deck=deck, getpdf=getpdf, show=show)
     open(os.path.join(G, slug + '.html'), 'w', encoding='utf-8').write(page)
     print(f'{slug}: {n} pages, {sum(os.path.getsize(os.path.join(G, slug, x)) for x in names) / 1e6:.1f} MB of pictures')
 
