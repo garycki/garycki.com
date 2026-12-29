@@ -381,6 +381,44 @@
     "Stars and planets: published astronomy as of 2026. Lettering in the presentation: EB Garamond (SIL Open Font License)."
    ]
   },
+  "landing-party": {
+   "title": "The Landing Party",
+   "tag": "New small game · own design",
+   "card": "landing-party.jpg",
+   "card_alt": "Four people in white suits walk toward a shuttle on a cold, stony plain, under a green aurora",
+   "pdf": "landing-party-presentation.pdf",
+   "pitch": "Four people, a day or two of air, and a world nobody has walked on. Choose who goes, follow a glint of metal or a low call across the map, go down one room farther than is wise, and be back at the shuttle before the air is gone. Only what comes home counts. In testing; not yet open to the public.",
+   "facts": [
+    "One player, on a phone or a computer. No account, and no name asked",
+    "One world takes about ten minutes; a voyage of three worlds about half an hour; a campaign is twenty voyages",
+    "Seven are willing and four fit. Each has a skill, and a dream that only another world can grant",
+    "The odds are shown before every try, as a ring round the face of whoever tries",
+    "The skies are real: 45 stars and sunless bodies near and far. Every world, and everything alive on it, is invented",
+    "At the end the ship’s planner, a program, has made the same landing with the same four, and you see how it did"
+   ],
+   "show": {
+    "img": "landing-party-land.webp",
+    "alt": "Four people in suits walk across an orange, stony plain toward a shuttle on four legs",
+    "caption": "The way back is part of the way.",
+    "more": [
+     {
+      "img": "landing-party-cave.webp",
+      "alt": "Four people in suits walk down into a cave of blue ice",
+      "caption": "Each room is worth more than the last, and farther from the light."
+     },
+     {
+      "img": "landing-party-ruin.webp",
+      "alt": "Four people in suits walk through a ruined town, under one tall tower still standing",
+      "caption": "Somebody lived here. What is written on the walls can be read, a little."
+     }
+    ]
+   },
+   "cred": "Design: Paweł Garycki.",
+   "minor": [
+    "Pictures: landscapes, towns, ruins, caves, suits, vehicles and maps are drawn by the game’s own programs, written with AI assistance (Claude Code). The portraits and the animals in the presentation were made with AI tools; each page that shows them says so. No real person is shown.",
+    "Lettering in the presentation: EB Garamond (SIL Open Font License)."
+   ]
+  },
   "interference": {
    "title": "Interference",
    "tag": "Computer game after the novel · own design",
