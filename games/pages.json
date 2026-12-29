@@ -181,8 +181,32 @@
    "minor": [
     "Additional creatures: Art Dittus, Pandora Extended, a fan extension on BoardGameGeek, used with his permission. The ten Wreck creatures: The Wreck of the B.S.M. Pandora by Jim Dunnigan (SPI). The Flying Monster creature: an unknown contributor.",
     "Voyage and Wreck have long been played together: SPI’s own magazine published how to link the two games, and fans have joined them ever since. This edition brings ten of the Wreck’s creatures to the Voyage in that spirit.",
-    "The Flying Monster creature may be replaced by the edition’s own on request."
-   ]
+    "The Flying Monster creature may be replaced by the edition’s own on request.",
+    "Landscapes, planets and rooms: drawn by the game’s own programs, written with AI assistance. The crew and creature figures in the presentation were made with an image model from our own designs."
+   ],
+   "show": {
+    "img": "pandora-airs.webp",
+    "alt": "The same green hills and river in six upright strips, each with a sky of another colour.",
+    "caption": "One land under six airs: breathable, thin, corrosive, poisonous, none, fog.",
+    "more": [
+     {
+      "img": "pandora-land.webp",
+      "alt": "A river between banded hills in a wooded plain.",
+      "caption": "A landing area as the crew sees it coming in, built from its own map."
+     },
+     {
+      "img": "pandora-cave.webp",
+      "alt": "A cave with large blue and violet crystals.",
+      "caption": "Caves are walked chamber by chamber, and the way back grows longer."
+     },
+     {
+      "img": "pandora-wreck.webp",
+      "alt": "A dark, frosted ship’s corridor with a hole torn in its end wall.",
+      "caption": "A dead ship: stars where the wall should be."
+     }
+    ]
+   },
+   "card_alt": "A volcano streaked with lava before a purple alien city, under a violet sky"
   },
   "rss-imager": {
    "section": "tools",
@@ -378,22 +402,32 @@
    ],
    "show": {
     "img": "explorers-floater.webp",
-    "alt": "An orange and grey airship among tall clouds under a planet’s rings",
+    "alt": "An orange airship before a thunderstorm, with pale drifting creatures below it and a planet’s rings above.",
     "caption": "Every height has its own wind: the floater steers by rising and sinking.",
     "more": [
      {
+      "img": "explorers-ice.webp",
+      "alt": "Two astronauts with lamps on the shore of black water in an ice cave, under hanging creatures that glow blue and orange.",
+      "caption": "Under the ice the tide pushes the air in and draws it back. Be in the hall when the water leaves it."
+     },
+     {
       "img": "explorers-wood.webp",
-      "alt": "Left, a wood of closed silver shutters in white light; right, the same wood open and dark in orange light",
+      "alt": "Left, a wood of closed silver shutters in white light; right, the same wood open and dark in orange light.",
       "caption": "One wood, two hours apart. It opens only while one of Algol’s stars covers another."
      },
      {
       "img": "explorers-town.webp",
-      "alt": "Towers shaped like mushrooms on green ground, one of them lit with signs",
+      "alt": "Towers shaped like mushrooms on green ground, one of them lit with signs.",
       "caption": "A town that speaks in lights. What it means is not what you would think first."
      },
      {
+      "img": "explorers-empty.webp",
+      "alt": "Broken towers of a deserted town above still water in low sunlight.",
+      "caption": "Somebody left. No lamp in any window, and no word about why."
+     },
+     {
       "img": "explorers-middle.webp",
-      "alt": "A black disc ringed by stars whose light is drawn out into arcs",
+      "alt": "A black disc ringed by stars whose light is drawn out into arcs.",
       "caption": "The end of the long road: the black hole at the middle of the Galaxy."
      }
     ]
