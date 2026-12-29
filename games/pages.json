@@ -264,7 +264,7 @@
    "title": "Surrail",
    "tag": "Railways of the impossible · own design",
    "card": "surrail.jpg",
-   "card_alt": "A red express on a suspension bridge high over a Himalayan valley",
+   "card_alt": "A white train on a long curved bridge high over a fjord",
    "pitch": "A railway game in which nothing is impossible, only expensive. Touch any place on the Earth, the Moon or Mars and lay a line there: high through the Himalaya, under a mountain, over a strait by ship. Then ride what you have built: in the cab, as the conductor whose passenger’s goat has just eaten the ticket, or on the roof of a goods train that will not stop. It is not another simulator. It is a surreal journey told in scenes, and the dull kilometres are cut.",
    "facts": [
     "In preparation; not yet open to the public. Single player, in the browser, made for the computer and the phone",
@@ -295,13 +295,13 @@
      },
      {
       "img": "surrail/goat.webp",
-      "alt": "Inside a coach: an old passenger, a goat in the aisle and a ticket with one corner left",
+      "alt": "Inside a coach high above a fjord: a mother and a child at the window, and a goat in the aisle",
       "caption": "The conductor’s round. “He has eaten it. Only this corner is left.” Punch the corner, or write a fine?"
      },
      {
       "img": "surrail/robbers.webp",
-      "alt": "A masked robber in a wide hat in the aisle of a coach; the passengers have their hands up",
-      "caption": "“This aisle is too narrow for the two of us.” The conductor is armed with a ticket punch."
+      "alt": "A robber in a wide hat, a red scarf over the face, in the aisle of a coach; the passengers have their hands up",
+      "caption": "“Hands up! This is a robbery.” The conductor is armed with a ticket punch."
      },
      {
       "img": "surrail/roof.webp",
