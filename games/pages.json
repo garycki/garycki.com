@@ -64,16 +64,16 @@
    "tag": "Computer game · own design · in development",
    "card": "tribes-arcade.jpg",
    "pdf": "tribes-arcade-presentation.pdf",
-   "pitch": "The world ended some time ago. Eleven tribes are still on their way somewhere, each carrying one thing that was too heavy to bring: a door, a barn, a hive, a tree in a bathtub. Lead one of them through ruins, drowned towns, thin ice and burning grass. Each day two ways lie ahead, and the one you pass by goes on without you. At the end the road is told back to you as a saga of what you really did, and the journal goes into the Box. New: the Road to Å, the week in which it all fell.",
+   "pitch": "The world ended some time ago. Eleven tribes are still on their way somewhere, each carrying one thing that was too heavy to bring: a door, a barn, a hive, a tree in a bathtub. Lead one of them through ruins, drowned towns, thin ice and burning grass. Each day two ways lie ahead, and the one you pass by goes on without you. At the end the road is told back to you as a saga of what you really did, and the journal goes into the Box. New: before every road, the story of somebody who went first: a caretaker in Gdańsk, a climber, the driver of the last train, and an elephant.",
    "facts": [
-    "1 player, half an hour a road or less",
-    "On foot, under water, and by sled, horse, raft or school bus: an action game in 3D",
-    "Twelve roads, 140 places, twenty-six friends, fifty-one endings, four trains; every land has one law of its own",
+    "1 player; about half an hour a road, and for the longest one an evening or two",
+    "On foot, under water, by sled, horse, raft, train or school bus, and on four feet: an action game in 3D",
+    "Eleven lands, twelve roads, 228 places, twenty-six friends and more than fifty endings; every land has one law of its own",
     "Also in the presentation: A Supreme, a small music game about a musician without a memory, and a first word about our new tools for music",
-    "Runs in the browser, on a computer or a phone",
+    "Runs in the browser, on a computer or a phone, in English and Polish",
     "In preparation; not yet open to the public. For adults and older teenagers: violence and blood (the blood can be hidden)"
    ],
-   "cred": "Design: Paweł Garycki, in the world of the board game Tribes. Pictures of places and faces are AI-generated; everything that moves is made in code.",
+   "cred": "Design: Paweł Garycki, in the world of the board game Tribes. The still pictures of places and faces beside the text are AI-generated. Everything that moves, the elephants above too, is drawn by our own code while one plays.",
    "show": {
     "img": "a-supreme.jpg",
     "alt": "A misted window high above a dark city at night. A bright line has been drawn across the glass, and a second one follows it from outside.",
