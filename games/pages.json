@@ -222,6 +222,8 @@
    "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks. Then go: launch from real pads, choose where to land, drive, sail, fly on your own arms over Titan, dive to the floor of Europa’s ocean, and build a base where you land. The ground follows survey data where there is any: Mars as stony as the landers found it, the Earth with its own forests, towns and waters. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic Canvases.",
    "facts": [
     "In preparation; not yet open to the public. Single player, in the browser: agency, missions, expeditions, people and a six-chapter story",
+    "New: the Moon on foot. Land from 620 m up, climb down the ladder and walk, all without a cut, with the first sounds and music of the game",
+    "New: a training ground on the Earth, where what the hands learn is not taught again on the Moon",
     "54 worlds and 83 landing places, rendered by our own programs from public data",
     "New: orbiters, landing software and better legs find a safer spot to land. A harder place pays more, and help never lowers the prize",
     "An arcade career of forty years, from the first orbit to the edge of the Solar System, joins launch, landing, driving, diving and bases into missions",
@@ -234,17 +236,38 @@
      "text": "How Heliopause is being made →",
      "href": "heliopause-how-it-is-made.html"
     }
-   ]
+   ],
+   "show": {
+    "img": "heliopause-new/moon.webp",
+    "alt": "Two astronauts in white suits before a golden lander on the grey ground of the Moon",
+    "caption": "Taurus-Littrow, the Moon. Earth asks one question; the clues lie as far away as the air allows.",
+    "title": "New: out of the hatch",
+    "text": "Pictures from the game as it runs today, with the buttons hidden.",
+    "more": [
+     {
+      "img": "heliopause-new/earth.webp",
+      "alt": "Two people in space suits on black ash under a blue sky, a spidery practice lander behind them",
+      "caption": "First on the Earth: a plain of black volcanic ash, where lunar crews once trained. This one is grown anew."
+     },
+     {
+      "img": "heliopause-new/trainer.webp",
+      "alt": "A practice lander on thin legs coming down between two small craters",
+      "caption": "The practice lander. The computer flies to its point; whether that point is any good is for you to see."
+     }
+    ]
+   }
   },
   "heliopause-how-it-is-made": {
    "title": "How Heliopause is being made",
    "tag": "Portfolio · game design, architecture, data",
    "card": "heliopause-making.jpg",
    "pdf": "heliopause-how-it-is-made.pdf",
-   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that play every journey before it is offered, physics checked against known numbers, and a picture that goes from public planetary data to a footstep on any pixel of 27 worlds. New in December 2026: woods and stones that fade by measure instead of at a fixed distance, a landing flown by the computer and decided by the crew, ways to know the ground before going down, and a forty-year career that can be replayed scene by scene. Seven project folders share one repository, its tools and its pictures.",
+   "pitch": "How a Solar System game is being made: a deterministic engine that replays any moment, content kept as data under a closed rules language, bots that play every journey before it is offered, physics checked against known numbers, and a picture that goes from public planetary data to a footstep on any pixel of 27 worlds. New in December 2026: ground that the graphics card draws as one walks, by the same rules as before, woods and stones that fade by measure instead of at a fixed distance, a landing flown by the computer and decided by the crew, ways to know the ground before going down, and a forty-year career that can be replayed scene by scene. Seven project folders share one repository, its tools and its pictures.",
    "facts": [
     "Deterministic engine: a seed and an action log rebuild any game; reports replay exactly",
     "Ten automated test suites; bots play whole careers and tune each journey to its level",
+    "The Moon drawn as one walks: 2.1 million triangles and 25,565 stones in one view on a computer, about a million triangles on a phone; every large stone one sees is one the rules know",
+    "A hundred descents by each of four bots: nobody at the controls lands well 2 times, a careful pilot 95, a hasty one 83",
     "Measured remains: each tree goes at its own distance and the far land keeps its share of the light. One temperate view draws 11,754 trees instead of 1,636; over 15 views the drawing time was 0.84 to 1.26 of what it was",
     "Stones by a published law: at Viking 1 the brightness out to 45 m is within 1.4% of a view with every stone of 2 cm or more drawn",
     "Checked against known numbers: a powered descent to the Moon of 2,037 m/s in 12.8 minutes; 9.3–9.4 km/s to a low orbit from a still Earth; waves of 2.4 m in a 10 m/s wind",
