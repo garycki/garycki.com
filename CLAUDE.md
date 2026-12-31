@@ -1,7 +1,9 @@
 # CLAUDE.md — garycki.com (public repository)
 
 Everything here is public. The private research archive is the Hyperoperations repository.
-- The author's email address never appears on the site as plain text. No personal data of other private persons.
+- The author's email address never appears on the site as plain text (the button between `<!--mail-->` markers decodes it on a click).
+- `mathematics/citations.html` and the text between `/*cited*/` markers are generated in Hyperoperations (`site_citations/`); do not edit by hand.
+- No personal data of other private persons.
 - Physics stays off the site for now (works flagged `"x": true` in works.json are hidden unless the reader opts in);
   no Millennium disclaimer.
 - KARDA: never copy or quote its text; poems by title only. Book texts are never displayed; images may be used.

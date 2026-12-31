@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Citations · Paweł Garycki</title>
+<meta name="description" content="Papers and books that cite the work of Paweł Garycki on hyperoperations and tetration, ordered by how much each does with the result it cites, with thanks to their authors.">
+<link rel="canonical" href="https://garycki.com/mathematics/citations.html"><meta name="author" content="Paweł Garycki">
+<meta property="og:title" content="Citations · Paweł Garycki"><meta property="og:description" content="Papers and books that cite the work of Paweł Garycki on hyperoperations and tetration, ordered by how much each does with the result it cites, with thanks to their authors."><meta property="og:url" content="https://garycki.com/mathematics/citations.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--paper:#f6f7f9;--ink:#17202b;--muted:#56606c;--rule:#d9dee5;--math:#2f5d8a;--card:#fff;--display:"Archivo",system-ui,sans-serif;--body:"Literata",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#11161d;--ink:#e7ebf0;--muted:#9aa4b1;--rule:#26303c;--math:#86b4e0;--card:#171e27;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--body);padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:720px;margin:0 auto}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--math);outline-offset:3px}
+header{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:500 15px var(--display)}
+header .name{font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}header a{text-decoration:none;color:var(--muted)}
+h1,h2{font-family:var(--display);line-height:1.2;text-wrap:balance}h1{font-size:clamp(26px,5vw,36px);margin:34px 0 8px}h2{font-size:20px;margin:32px 0 8px}
+.kick{font:500 12px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:30px}
+.lede{font-size:18px;color:var(--muted)}
+.thm{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--math);border-radius:6px;padding:14px 18px;margin:14px 0}
+.thm p{margin:.5em 0}.thm .lab{font:600 14px var(--display);color:var(--math)}
+.eq{font:17px var(--mono);margin:10px 0;overflow-x:auto;white-space:nowrap}@media (max-width:640px){.eq{font-size:15px;white-space:normal}}
+dl.facts{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;font-size:15.5px;border-top:1px solid var(--rule);padding-top:12px}
+dl.facts dt{font:500 13px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:3px}dl.facts dd{margin:0;overflow-wrap:anywhere;min-width:0}
+.calc{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.calc label{font-size:16px;margin-right:14px;display:inline-block;margin-bottom:8px}.calc input{width:6.5em;font:500 16px var(--mono);padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+.out{font:15px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}.out b{color:var(--math)}
+pre.cite{font:13px/1.5 var(--mono);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;overflow-x:auto}
+.plot svg{width:100%;height:auto;display:block}.plot text{font:12px var(--mono);fill:var(--muted)}input[type=range]{width:100%;accent-color:var(--math)}.verdict{font:600 16px var(--display);margin:8px 0 2px}
+.small{font-size:14.5px;color:var(--muted)}footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+i.v{font-style:italic;font-family:var(--body)}
+
+nav.sub{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 0}nav.sub a{font:500 14px var(--display);color:var(--muted);text-decoration:none;padding:6px 12px;border:1px solid var(--rule);border-radius:99px;background:var(--card)}
+nav.sub a[aria-current="page"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.dots{color:var(--math);letter-spacing:2px;font-size:13px;white-space:nowrap}
+.scale,.count{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}.scale li,.count li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.count a{text-decoration:none}.count a:hover{text-decoration:underline}.count b{font:500 14px var(--mono);color:var(--math);margin-right:8px}.count ul{margin:4px 0 0;padding-left:20px;color:var(--muted)}
+.cit{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin:16px 0;scroll-margin-top:16px}
+.cit h3{font:700 19px/1.25 var(--display);margin:4px 0 6px;overflow-wrap:anywhere}.cit h3 a{color:var(--math);text-decoration:none}.cit h3 a:hover{text-decoration:underline}
+.lv{font:500 13.5px var(--display);color:var(--muted);margin:0}.pc{font:500 13.5px var(--mono);color:var(--math)}
+.by{font-size:14.5px;color:var(--muted);margin:0 0 8px}.cit ul{padding-left:20px;margin:8px 0}.cit li{margin:5px 0}
+.th{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-weight:600}
+.count li:target,.cit:target{outline:2px solid var(--math);outline-offset:3px}
+.mailb{font:500 15px var(--display);color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:6px 14px;cursor:pointer}
+</style></head><body><div class="wrap">
+<header><a class="name" href="../index.html">Paweł Garycki</a><a href="../index.html#mathematics">Mathematics</a></header>
+<nav class="sub" aria-label="Mathematics"><a href="../index.html#mathematics">Overview</a><a href="course/">Course</a><a href="../index.html#manifold">Explore</a><a href="../index.html#results">Results</a><a href="citations.html" aria-current="page">Citations</a><a href="../index.html#library">Library</a></nav>
+<main><h1>Citations</h1>
+<p class="lede">Work by others that cites mine. The theory has been public since May 2026, and every one of these authors came to it early. I am grateful to each of them.</p>
+<p>The list runs from the deepest use of a result to the lightest. The four dots say how much the citing text does with my paper. They do not grade the citing work itself.</p>
+<ul class="scale"><li><span class="dots" role="img" aria-label="4 of 4">●●●●</span> <strong>Builds on it</strong>: answers a question from the paper, or proves something new starting from its theorems.</li><li><span class="dots" role="img" aria-label="3 of 4">●●●○</span> <strong>Engages with it</strong>: states a result, and places its own work beside it.</li><li><span class="dots" role="img" aria-label="2 of 4">●●○○</span> <strong>Refers to it</strong>: points the reader to a particular theorem.</li><li><span class="dots" role="img" aria-label="1 of 4">●○○○</span> <strong>Lists it</strong>: names the paper as a source, without using its results.</li></ul>
+<h2>The citing works, with thanks</h2>
+<article class="cit" id="exponential-cycles"><p class="lv"><span class="dots" role="img" aria-label="4 of 4">●●●●</span> Builds on it · cites <a class="pc" href="https://doi.org/10.5281/zenodo.24187676">F30</a> <a class="pc" href="https://doi.org/10.5281/zenodo.24153432">M35e</a></p>
+<h3><a href="https://cuberoot.me/papers/exponential-relations/exponential-relations-v1.pdf">Exponential cycles and super-roots over towers of smaller systems</a></h3>
+<p class="by">Author not named in the paper · 26 December 2026<br>Research draft, version 1, 9 pages, with a Lean formalisation. Describes itself as AI-assisted and not peer reviewed.</p>
+<ul><li><b>Answers a question from F30.</b> Section 6.8 asks which cycles of period three or more of <i>z</i> ↦ e<sup>λ<i>z</i></sup> have only rational points. Theorem 5.1 answers: none, for any complex parameter. The proof is short and elementary.</li><li><b>Finds what remains when the points need only be real.</b> The one such family of cycles has period three and points <i>d</i>, −2<i>d</i>, 4<i>d</i> with <i>d</i> = 2<sup>−4/3</sup>.</li><li><b>Carries M35e from functions to numbers,</b> which was an open problem there. This part rests on a separate manuscript of December 2026, taken as a hypothesis.</li></ul>
+<p class="th">To whoever wrote this: thank you. An open problem is an invitation, and you accepted it, settled it, and went on to a theorem I had not asked for. I would gladly thank you by name.</p></article>
+<article class="cit" id="what-lamberts-w-cannot-solve"><p class="lv"><span class="dots" role="img" aria-label="3 of 4">●●●○</span> Engages with it · cites <a class="pc" href="https://doi.org/10.5281/zenodo.23343841">M35d</a></p>
+<h3><a href="https://doi.org/10.5281/zenodo.25635580">What Lambert’s W cannot solve</a></h3>
+<p class="by">Pavel V. Kramarenko-Byrd · 25 December 2026<br>Preprint on Zenodo.</p>
+<ul><li>Asks which equations in <i>x</i>, <i>u</i> and e<sup><i>u</i></sup> can be solved with Lambert’s W alone, and shows that the r-Lambert function and the inverse Langevin function cannot be reached. It sets this beside M35d, whose towers allow those functions and still do not reach the cycles of period two.</li></ul>
+<p class="th">My thanks to Pavel V. Kramarenko-Byrd for reading M35d closely enough to state exactly where its rules differ from theirs. The two papers draw the same border from its two sides.</p></article>
+<article class="cit" id="when-one-inverse-function-helps-another"><p class="lv"><span class="dots" role="img" aria-label="3 of 4">●●●○</span> Engages with it · cites <a class="pc" href="https://doi.org/10.5281/zenodo.24153432">M35e</a></p>
+<h3><a href="https://doi.org/10.5281/zenodo.25639699">When one inverse function helps another</a></h3>
+<p class="by">Pavel V. Kramarenko-Byrd · 25 December 2026<br>Preprint on Zenodo.</p>
+<ul><li>Decides when the solution of one equation with a single exponential helps to solve another. It describes Theorem 1.1 of M35e as the complementary question: there all such solutions are free, and a cycle of period two or more is still out of reach unless one adds a step for that very cycle.</li></ul>
+<p class="th">A second thank-you to the same author, for a second paper on the same day and for a summary of Theorem 1.1 that I could not have put more clearly.</p></article>
+<article class="cit" id="grothendieck-book-iv"><p class="lv"><span class="dots" role="img" aria-label="2 of 4">●●○○</span> Refers to it · cites <a class="pc" href="https://doi.org/10.5281/zenodo.23979587">S12</a></p>
+<h3><a href="https://hexagonmath.org/abs/2612.03003">The algebraic geometry of Alexander Grothendieck and its development, Book IV: The Detour through Combinatorial Geometry</a></h3>
+<p class="by">Coordinated by Floris Alderliefste · version 2, December 2026<br>Book of 2151 pages, hexagon:2612.03003v2. Declared as primarily AI-generated.</p>
+<ul><li>Page 1463 sends the reader to Theorem 4.6 of S12 for the Euler equation and its logarithmic limit, and to Proposition 4.10 with Theorem 4.11 for the torus. The theorem numbers are exact.</li></ul>
+<p class="th">My thanks to Floris Alderliefste and everyone behind this enormous project, for finding a place for these theorems in the story of projective structures, and for pointing to the exact theorem and page.</p></article>
+<article class="cit" id="delannoy-audit"><p class="lv"><span class="dots" role="img" aria-label="1 of 4">●○○○</span> Lists it · cites <a class="pc" href="https://doi.org/10.5281/zenodo.24310702">M10</a></p>
+<h3><a href="https://toi-etch-flap.com/theory-of-infinity/papers/delannoy-crossovers-galois-envelopes/downloads/Charmley_Konrad_2026_Delannoy_Crossovers_Primary_Source_Audit_58pp.pdf">Central Delannoy Trans-Series Crossovers: Primary-Source Historical Audit</a></h3>
+<p class="by">From the Theory of Infinity project of Ryan E. S. Charmley and Steve Konrad · December 2026<br>Self-published, 58 pages. The title is shortened here.</p>
+<ul><li>Lists M10 (version 1.0) as source 97, for the reference to Weyl’s paper of 1927. No result of M10 is used.</li></ul>
+<p class="th">My thanks to the project for naming the place where the reference was found. Many texts leave that out.</p></article>
+<article class="cit" id="spinor-audit"><p class="lv"><span class="dots" role="img" aria-label="1 of 4">●○○○</span> Lists it · cites <a class="pc" href="https://doi.org/10.5281/zenodo.24310702">M10</a></p>
+<h3><a href="https://toi-etch-flap.com/theory-of-infinity/papers/clavius-spectral-topology/downloads/Spinor_Holonomy_and_Pisot_Hyperplanes_Genealogy_Audit.pdf">Historical Genealogy, Novelty Audit, and Cross-Disciplinary Synthesis of the Riemann-Spinor, Posynomial-Pisot, Fuss-Catalan, and Kadec-Kreiss Operator Architecture</a></h3>
+<p class="by">From the Theory of Infinity project of Ryan E. S. Charmley and Steve Konrad · December 2026<br>Self-published, 41 pages.</p>
+<ul><li>Lists M10 (version 1.0) as source 64, for the reference to Langer’s paper of 1931. No result of M10 is used.</li></ul>
+<p class="th">Thank you once more to the same project, for the same care with sources.</p></article>
+<h2>By paper</h2>
+<ul class="count"><li id="M35e"><b>M35e</b><a href="https://doi.org/10.5281/zenodo.24153432">Each Period and Each Height Its Own Special Function</a><ul><li style="border:0;padding:2px 0"><a href="#exponential-cycles">Exponential cycles and super-roots over towers of smaller systems</a> <span class="dots" role="img" aria-label="4 of 4">●●●●</span></li><li style="border:0;padding:2px 0"><a href="#when-one-inverse-function-helps-another">When one inverse function helps another</a> <span class="dots" role="img" aria-label="3 of 4">●●●○</span></li></ul></li><li id="F30"><b>F30</b><a href="https://doi.org/10.5281/zenodo.24187676">New Numbers on the Ladder</a><ul><li style="border:0;padding:2px 0"><a href="#exponential-cycles">Exponential cycles and super-roots over towers of smaller systems</a> <span class="dots" role="img" aria-label="4 of 4">●●●●</span></li></ul></li><li id="M35d"><b>M35d</b><a href="https://doi.org/10.5281/zenodo.23343841">The Solvability Line of Tetration</a><ul><li style="border:0;padding:2px 0"><a href="#what-lamberts-w-cannot-solve">What Lambert’s W cannot solve</a> <span class="dots" role="img" aria-label="3 of 4">●●●○</span></li></ul></li><li id="S12"><b>S12</b><a href="https://doi.org/10.5281/zenodo.23979587">Synthesis XII: The One Connection and Its Reach</a><ul><li style="border:0;padding:2px 0"><a href="#grothendieck-book-iv">The algebraic geometry of Alexander Grothendieck and its development, Book IV</a> <span class="dots" role="img" aria-label="2 of 4">●●○○</span></li></ul></li><li id="M10"><b>M10</b><a href="https://doi.org/10.5281/zenodo.24310702">Hyperderivatives</a><ul><li style="border:0;padding:2px 0"><a href="#delannoy-audit">Central Delannoy Trans-Series Crossovers</a> <span class="dots" role="img" aria-label="1 of 4">●○○○</span></li><li style="border:0;padding:2px 0"><a href="#spinor-audit">Historical Genealogy, Novelty Audit, and Cross-Disciplinary Synthesis of the Riemann-Spinor, Posynomial-Pisot, Fuss-Catalan, and Kadec-Kreiss Operator Architecture</a> <span class="dots" role="img" aria-label="1 of 4">●○○○</span></li></ul></li></ul>
+<h2>Is one missing?</h2>
+<p>Most of these texts are too new for the citation indexes, so I look for them by hand. Last checked on 31 December 2026. If you have cited one of my papers, or used one and want to talk about it, please write to me: <button type="button" class="mailb" data-k="85.77.68.95.45.8.40.55.47.29.8.25.16.174.228.225.248">Show my e-mail address</button><noscript> (the address needs JavaScript)</noscript></p>
+<p class="small">My own papers citing one another are not counted.</p>
+</main>
+<footer>Paweł Garycki · independent researcher · <a href="https://orcid.org/0009-0006-1172-6669">ORCID 0009-0006-1172-6669</a></footer>
+</div><script>document.addEventListener('click',e=>{const b=e.target.closest('.mailb');if(!b||!e.isTrusted)return;const t=b.dataset.k.split('.').map((n,i)=>String.fromCharCode(n^(37+i*7))).join(''),a=document.createElement('a');a.href='mai'+'lto:'+t;a.textContent=t;b.replaceWith(a);a.focus();});</script></body></html>
