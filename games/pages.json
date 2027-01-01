@@ -108,12 +108,13 @@
    "facts": [
     "1 player",
     "An evening per act; three acts",
-    "In preparation; not yet open to the public. The story of King Gerun is complete from beginning to end; the campaigns of three rival kings are in draft",
+    "In preparation; not yet open to the public. The stories of all four kings can be played from beginning to end, and so can the lives of people who are not in the book",
+    "In English and in Polish",
     "Every view of the land, towns and people is drawn by the game’s own code"
    ],
    "cred": "Novel, world and game design: Paweł Garycki. After Rycerz Rouginu (The Knight of Rougin).",
    "minor": [
-    "One illustration in the presentation is ai-generated (DALL·E), marked on its page."
+    "No picture in the presentation is ai-generated. In the game itself a few ai-generated plates from the illustrated edition stand beside the drawn view."
    ],
    "card_alt": "A ship carried by birds over the mountains"
   },
@@ -125,7 +126,7 @@
    "pitch": "A space-race game of exploration and settlement, co-designed by Massimo Borghi and Paweł Garycki. The computer handles every lookup, draw and calculation and shows the real odds before each risky step, so players spend their time on decisions: which rockets to build, which risks to take, and where in the Solar System to go next.",
    "facts": [
     "In preparation; not yet open to the public. The full Pioneers ruleset with its solo opponent runs in private playtest builds",
-    "Nearly every card is being redrawn as a computer render: 280 missions, 244 discoveries on the ground, 32 caves, 149 astronauts, and the rockets, modules and suits are done; landmarks and spacewalks are on their way. The far places are the rewards: the further you fly, the more stunning the view.",
+    "Nearly every card has a new picture. Computer renders show 280 missions, 244 discoveries on the ground, 240 landmarks, 321 spacewalks, 32 caves and 149 astronauts. The far places are the rewards: the further you fly, the more stunning the view.",
     "Art of the Pioneers expansion by Massimo Borghi"
    ],
    "show": {
@@ -248,10 +249,12 @@
    "pitch": "The Solar System game of planning and of being there. Run a space agency, with its hardware, programmes, crews and risks. Then go: launch from real pads, choose where to land, drive, sail, fly on your own arms over Titan, dive to the floor of Europa’s ocean, and build a base where you land. The ground follows survey data where there is any: Mars as stony as the landers found it, the Earth with its own forests, towns and waters. It brings together what the other projects grow, from OUT THERE and Pioneers to Spacewalkers! and Galactic Canvases.",
    "facts": [
     "In preparation; not yet open to the public. Single player, in the browser: agency, missions, expeditions, people and a six-chapter story",
-    "New: the Moon on foot. Land from 620 m up, climb down the ladder and walk, all without a cut, with the first sounds and music of the game",
-    "New: a training ground on the Earth, where what the hands learn is not taught again on the Moon",
+    "New: no list of landing places has to be followed. Turn the Moon, Mars, Mercury or Callisto, touch any spot, land there and walk out",
+    "New: Mars comes down its own way, under three parachutes that have to be let go in time",
+    "The Moon on foot. Land from 620 m up, climb down the ladder and walk, all without a cut, with the first sounds and music of the game",
+    "A training ground on the Earth, where what the hands learn is not taught again on the Moon",
     "54 worlds and 83 landing places, rendered by our own programs from public data",
-    "New: orbiters, landing software and better legs find a safer spot to land. A harder place pays more, and help never lowers the prize",
+    "Orbiters, landing software and better legs find a safer spot to land. A harder place pays more, and help never lowers the prize",
     "An arcade career of forty years, from the first orbit to the edge of the Solar System, joins launch, landing, driving, diving and bases into missions",
     "On the Earth, over forty kinds of plant by climate and season, 21 kinds of water and four ways of building a town",
     "Bots play first: in the agency game, the balance bot brings a crewed Moon landing home 97% of the time"
@@ -264,12 +267,27 @@
     }
    ],
    "show": {
-    "img": "heliopause-new/moon.webp",
-    "alt": "Two astronauts in white suits before a golden lander on the grey ground of the Moon",
-    "caption": "Taurus-Littrow, the Moon. Earth asks one question; the clues lie as far away as the air allows.",
-    "title": "New: out of the hatch",
-    "text": "Pictures from the game as it runs today, with the buttons hidden.",
+    "img": "heliopause-new/mars-ground.webp",
+    "alt": "Two astronauts and a rover beside a white lander on the stony red ground of Mars",
+    "caption": "Jezero, Mars. The stones lie as densely as the landers found them.",
+    "title": "New: Mars, and any place you touch",
+    "text": "Pictures from the game as it runs today. Except on the globe, the buttons are hidden.",
     "more": [
+     {
+      "img": "heliopause-new/mars-chutes.webp",
+      "alt": "A white lander hanging under three orange and white parachutes in the dusty sky of Mars",
+      "caption": "The way down. Parachutes cost no fuel, but they drift with the wind. The crew decides when to let go."
+     },
+     {
+      "img": "heliopause-new/mars-globe.webp",
+      "alt": "Mars as a globe with a marked spot, and a card that says what is known there",
+      "caption": "Where shall we land? The crew has its favourites. Any other place is as good as your reasons for it."
+     },
+     {
+      "img": "heliopause-new/moon.webp",
+      "alt": "Two astronauts in white suits before a golden lander on the grey ground of the Moon",
+      "caption": "Taurus-Littrow, the Moon. Earth asks one question; the clues lie as far away as the air allows."
+     },
      {
       "img": "heliopause-new/earth.webp",
       "alt": "Two people in space suits on black ash under a blue sky, a spidery practice lander behind them",
@@ -487,9 +505,8 @@
    "pitch": "August 2008. Longinus, a student of astronomy, counts the moons of Jupiter from a field path, and before midnight something dark stands in front of the Moon. He is asked to come along, forty years there by Earth’s clocks. On the way he is given a voice that only he can hear. It never lies about a fact, and what it advises always works. Decide what he says, whom he tells, and what he works out with pencil and paper. The last page tells which of the decisions were his.",
    "facts": [
     "Players: 1",
-    "Play time: about an hour for the first stretch",
-    "Status: in preparation; not yet open to the public. The first stretch, from the Earth to a second planet, is complete; ten endings",
-    "Nineteen sums with real physics stand in the story, from the light of Jupiter to the weight of a planet",
+    "Status: in preparation; not yet open to the public. The whole story, in four acts, can be played from beginning to end, in English and in Polish",
+    "Ninety-one questions with real physics stand in the story, from the light of Jupiter to the weight of a planet; a pencil is enough for all of them",
     "Every picture is computed by the game’s own code while one plays"
    ],
    "cred": "Novel, world and game design: Paweł Garycki. After Interference (Ingerencja). Code and wording written with AI."
